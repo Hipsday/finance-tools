@@ -152,4 +152,249 @@
     document.querySelector("[data-contact-status]").textContent="Your email app should open with your message. If it does not, contact hello@berryfinancetools.com.";
     location.href=`mailto:hello@berryfinancetools.com?subject=${subject}&body=${body}`;
   });
+
+  const simulator = document.querySelector("[data-simulator]");
+  if (simulator) {
+    const stocks = {
+      AAPL: { name: "Apple", price: 192.53 },
+      MSFT: { name: "Microsoft", price: 417.88 },
+      NVDA: { name: "Nvidia", price: 118.42 },
+      TSLA: { name: "Tesla", price: 248.50 },
+      AMZN: { name: "Amazon", price: 186.21 },
+      GOOGL: { name: "Google", price: 174.35 }
+    };
+    const storageKey = "finance-tools-investment-simulator";
+    const initialPrices = Object.fromEntries(Object.entries(stocks).map(([ticker, stock]) => [ticker, stock.price]));
+    const freshState = () => ({
+      cash: 100000,
+      holdings: {},
+      prices: { ...initialPrices },
+      previousPrices: { ...initialPrices },
+      marketDay: 1,
+      transactions: []
+    });
+    const storageStatus = simulator.querySelector("[data-storage-status]");
+    const tradeForm = simulator.querySelector("[data-trade-form]");
+    const stockSelect = simulator.querySelector("[data-stock-select]");
+    const quantityInput = tradeForm.elements.quantity;
+    const tradeError = simulator.querySelector("[data-trade-error]");
+    const tradeStatus = simulator.querySelector("[data-trade-status]");
+    let storageAvailable = true;
+    let state = freshState();
+    const validAmount = (value) => Number.isFinite(value) && value >= 0;
+    const readState = () => {
+      let saved;
+      try {
+        saved = localStorage.getItem(storageKey);
+      } catch (error) {
+        storageAvailable = false;
+        storageStatus.textContent = "Browser storage is unavailable. Your changes remain only until you leave or refresh this page.";
+        console.warn("The saved simulator portfolio could not be read in this browser.", error);
+        return;
+      }
+      if (!saved) return;
+      try {
+        const parsed = JSON.parse(saved);
+        if (!parsed || !validAmount(parsed.cash) || !parsed.holdings || !parsed.prices || !parsed.previousPrices || !Number.isInteger(parsed.marketDay) || parsed.marketDay < 1 || !Array.isArray(parsed.transactions)) {
+          throw new Error("Saved simulator data has an invalid format.");
+        }
+        state.cash = parsed.cash;
+        state.marketDay = parsed.marketDay;
+        for (const ticker of Object.keys(stocks)) {
+          const price = parsed.prices[ticker];
+          const previousPrice = parsed.previousPrices[ticker];
+          const holding = parsed.holdings[ticker] || {};
+          if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(previousPrice) || previousPrice <= 0 || !validAmount(holding.shares || 0) || !validAmount(holding.costBasis || 0)) {
+            throw new Error(`Saved simulator data for ${ticker} has an invalid value.`);
+          }
+          state.prices[ticker] = price;
+          state.previousPrices[ticker] = previousPrice;
+          if (holding.shares > 0) state.holdings[ticker] = { shares: holding.shares, costBasis: holding.costBasis };
+        }
+        state.transactions = parsed.transactions.filter((transaction) =>
+          transaction && ["buy", "sell"].includes(transaction.side) &&
+          Object.hasOwn(stocks, transaction.ticker) &&
+          Number.isInteger(transaction.shares) && transaction.shares > 0 &&
+          Number.isFinite(transaction.price) && transaction.price > 0 &&
+          Number.isFinite(transaction.total) && transaction.total > 0 &&
+          typeof transaction.time === "string"
+        ).slice(0, 100);
+      } catch (error) {
+        storageStatus.textContent = "Saved portfolio data could not be loaded. A fresh practice portfolio is ready; try resetting browser storage if this continues.";
+        console.warn("The saved simulator portfolio could not be loaded.", error);
+        state = freshState();
+      }
+    };
+    const saveState = () => {
+      if (!storageAvailable) return false;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+        storageStatus.textContent = "Your portfolio is saved in this browser only. Prices are illustrative—not live quotes.";
+        return true;
+      } catch (error) {
+        storageAvailable = false;
+        storageStatus.textContent = "Browser storage is unavailable. Your changes remain only until you leave or refresh this page.";
+        console.warn("The simulator portfolio could not be saved in this browser.", error);
+        return false;
+      }
+    };
+    const money = (amount) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
+    const signedMoney = (amount) => `${amount > 0 ? "+" : amount < 0 ? "−" : ""}${money(Math.abs(amount))}`;
+    const movementPercent = (ticker) => ((state.prices[ticker] / state.previousPrices[ticker]) - 1) * 100;
+    const movementClass = (value) => value > 0 ? "is-positive" : value < 0 ? "is-negative" : "is-neutral";
+    const stockName = (ticker) => `${stocks[ticker].name} (${ticker})`;
+    const addCell = (row, value, className = "") => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      if (className) cell.className = className;
+      row.append(cell);
+      return cell;
+    };
+    const render = () => {
+      const invested = Object.entries(state.holdings).reduce((sum, [ticker, holding]) => sum + holding.shares * state.prices[ticker], 0);
+      const portfolioValue = state.cash + invested;
+      const profitLoss = portfolioValue - 100000;
+      const performance = (profitLoss / 100000) * 100;
+      simulator.querySelector("[data-total-value]").textContent = money(portfolioValue);
+      simulator.querySelector("[data-cash-balance]").textContent = money(state.cash);
+      simulator.querySelector("[data-invested-value]").textContent = money(invested);
+      const pnl = simulator.querySelector("[data-total-pnl]");
+      pnl.textContent = signedMoney(profitLoss);
+      pnl.className = movementClass(profitLoss);
+      const performanceOutput = simulator.querySelector("[data-performance]");
+      performanceOutput.textContent = `${performance > 0 ? "+" : ""}${performance.toFixed(2)}% since starting`;
+      performanceOutput.className = movementClass(performance);
+      simulator.querySelector("[data-market-day]").textContent = String(state.marketDay);
+
+      const marketRows = simulator.querySelector("[data-market-rows]");
+      marketRows.replaceChildren();
+      const dailyMovements = Object.keys(stocks).map((ticker) => ({ ticker, change: movementPercent(ticker) }));
+      dailyMovements.forEach(({ ticker, change }) => {
+        const row = document.createElement("tr");
+        addCell(row, stockName(ticker), "company-cell");
+        addCell(row, money(state.prices[ticker]));
+        addCell(row, `${change > 0 ? "+" : ""}${change.toFixed(2)}%`, movementClass(change));
+        addCell(row, String(state.holdings[ticker]?.shares || 0));
+        marketRows.append(row);
+      });
+
+      const averageChange = dailyMovements.reduce((sum, item) => sum + item.change, 0) / dailyMovements.length;
+      const best = dailyMovements.reduce((current, item) => item.change > current.change ? item : current);
+      const worst = dailyMovements.reduce((current, item) => item.change < current.change ? item : current);
+      simulator.querySelector("[data-market-summary]").textContent = state.marketDay === 1
+        ? "Starting prices are illustrative. Refresh to generate a new, simulated trading session."
+        : `The six-stock watchlist moved an average of ${averageChange > 0 ? "+" : ""}${averageChange.toFixed(2)}% this session. Short-term changes can go either way.`;
+      const bestOutput = simulator.querySelector("[data-best-performer]");
+      bestOutput.textContent = `${best.ticker} ${best.change > 0 ? "+" : ""}${best.change.toFixed(2)}%`;
+      bestOutput.className = movementClass(best.change);
+      const worstOutput = simulator.querySelector("[data-worst-performer]");
+      worstOutput.textContent = `${worst.ticker} ${worst.change > 0 ? "+" : ""}${worst.change.toFixed(2)}%`;
+      worstOutput.className = movementClass(worst.change);
+
+      const holdingsRows = simulator.querySelector("[data-holdings-rows]");
+      holdingsRows.replaceChildren();
+      const heldPositions = Object.entries(state.holdings).filter(([, holding]) => holding.shares > 0);
+      simulator.querySelector("[data-holdings-empty]").hidden = heldPositions.length > 0;
+      heldPositions.forEach(([ticker, holding]) => {
+        const row = document.createElement("tr");
+        const value = holding.shares * state.prices[ticker];
+        const gainLoss = value - holding.costBasis;
+        addCell(row, stockName(ticker), "company-cell");
+        addCell(row, String(holding.shares));
+        addCell(row, money(holding.costBasis / holding.shares));
+        addCell(row, money(value));
+        addCell(row, signedMoney(gainLoss), movementClass(gainLoss));
+        holdingsRows.append(row);
+      });
+
+      const transactionRows = simulator.querySelector("[data-transaction-rows]");
+      transactionRows.replaceChildren();
+      simulator.querySelector("[data-history-empty]").hidden = state.transactions.length > 0;
+      state.transactions.forEach((transaction) => {
+        const row = document.createElement("tr");
+        addCell(row, new Date(transaction.time).toLocaleString());
+        addCell(row, transaction.side === "buy" ? "Buy" : "Sell", transaction.side === "buy" ? "trade-buy" : "trade-sell");
+        addCell(row, stockName(transaction.ticker), "company-cell");
+        addCell(row, String(transaction.shares));
+        addCell(row, money(transaction.price));
+        addCell(row, money(transaction.total));
+        transactionRows.append(row);
+      });
+      updateOrderEstimate();
+    };
+    const updateOrderEstimate = () => {
+      const ticker = stockSelect.value;
+      const quantity = Number(quantityInput.value);
+      simulator.querySelector("[data-order-value]").textContent = money((stocks[ticker] ? state.prices[ticker] : 0) * (Number.isFinite(quantity) && quantity > 0 ? quantity : 0));
+    };
+    Object.entries(stocks).forEach(([ticker, stock]) => {
+      const option = document.createElement("option");
+      option.value = ticker;
+      option.textContent = `${stock.name} (${ticker})`;
+      stockSelect.append(option);
+    });
+    readState();
+    render();
+    tradeForm.addEventListener("input", updateOrderEstimate);
+    tradeForm.addEventListener("change", updateOrderEstimate);
+    tradeForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      tradeError.textContent = "";
+      tradeStatus.textContent = "";
+      const ticker = stockSelect.value;
+      const shares = Number(quantityInput.value);
+      if (!Object.hasOwn(stocks, ticker) || !Number.isInteger(shares) || shares < 1 || shares > 1000000) {
+        tradeError.textContent = "Enter a whole number of shares between 1 and 1,000,000.";
+        quantityInput.focus();
+        return;
+      }
+      const side = event.submitter?.value;
+      const total = shares * state.prices[ticker];
+      const holding = state.holdings[ticker] || { shares: 0, costBasis: 0 };
+      if (side === "buy") {
+        if (total > state.cash) {
+          tradeError.textContent = "You do not have enough virtual cash for this order.";
+          return;
+        }
+        state.cash = Math.max(0, state.cash - total);
+        state.holdings[ticker] = { shares: holding.shares + shares, costBasis: holding.costBasis + total };
+      } else if (side === "sell") {
+        if (shares > holding.shares) {
+          tradeError.textContent = `You only own ${holding.shares} ${ticker} share${holding.shares === 1 ? "" : "s"}.`;
+          return;
+        }
+        state.cash += total;
+        const remainingShares = holding.shares - shares;
+        if (remainingShares) state.holdings[ticker] = { shares: remainingShares, costBasis: holding.costBasis * (remainingShares / holding.shares) };
+        else delete state.holdings[ticker];
+      } else {
+        tradeError.textContent = "Choose whether to buy or sell shares.";
+        return;
+      }
+      state.transactions.unshift({ side, ticker, shares, price: state.prices[ticker], total, time: new Date().toISOString() });
+      state.transactions = state.transactions.slice(0, 100);
+      tradeStatus.textContent = `${side === "buy" ? "Bought" : "Sold"} ${shares} ${ticker} share${shares === 1 ? "" : "s"} at ${money(state.prices[ticker])} per share.`;
+      render();
+      saveState();
+    });
+    simulator.querySelector("[data-refresh-market]").addEventListener("click", () => {
+      state.previousPrices = { ...state.prices };
+      Object.keys(stocks).forEach((ticker) => {
+        const dailyMove = (Math.random() - 0.5) * 0.05;
+        state.prices[ticker] = Math.max(1, Math.round(state.prices[ticker] * (1 + dailyMove) * 100) / 100);
+      });
+      state.marketDay++;
+      tradeStatus.textContent = `Simulated market session ${state.marketDay} is ready. Prices are fictional and for practice only.`;
+      render();
+      saveState();
+    });
+    simulator.querySelector("[data-reset-portfolio]").addEventListener("click", () => {
+      if (!window.confirm("Reset your virtual cash, holdings, simulated prices, and transaction history?")) return;
+      state = freshState();
+      tradeError.textContent = "";
+      tradeStatus.textContent = "Portfolio reset. Your virtual starting cash is $100,000.";
+      render();
+      saveState();
+    });
+  }
 })();
