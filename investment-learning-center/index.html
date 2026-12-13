@@ -39,6 +39,47 @@
       <article class="metric-card"><span>Total profit / loss</span><strong data-total-pnl>$0.00</strong><small data-performance>0.00% since starting</small></article>
     </div>
 
+    <section class="portfolio-learning-dashboard" aria-label="Portfolio learning tools">
+      <section class="panel health-panel" aria-labelledby="portfolio-health-title">
+        <div class="panel-title-row"><div><span class="eyebrow">Portfolio health</span><h3 id="portfolio-health-title">Portfolio Health Score</h3></div><div class="overall-score-wrap"><span class="overall-score-label">Overall Investment Score</span><span class="overall-score"><strong data-score-overall>60</strong><span>/100</span></span></div></div>
+        <p class="panel-intro">Learning estimates based on this fictional portfolio. Higher scores indicate healthier habits in this simplified model.</p>
+        <div class="health-score-grid">
+          <article class="health-score-card"><span>Risk Score</span><strong data-score-risk>100/100</strong><small data-risk-estimate>Estimated portfolio risk: 0% · lower risk is better</small></article>
+          <article class="health-score-card"><span>Diversification Score</span><strong data-score-diversification>0/100</strong><small data-diversification-detail>No stocks held yet</small></article>
+          <article class="health-score-card"><span>Cash Reserve Score</span><strong data-score-cash>100/100</strong><small data-cash-reserve-detail>Based on a 20% learning reserve reference</small></article>
+        </div>
+        <p class="score-method-note">Overall score weights risk management at 35%, diversification at 40%, and cash reserve at 25%. The 20% cash reserve is a learning reference, not a universal rule. Risk score rewards lower modeled risk; the Risk Goal below tracks estimated risk directly. This simplified estimate is not a real-world risk assessment or investment advice.</p>
+      </section>
+
+      <div class="learning-dashboard-grid">
+        <section class="panel goals-panel" aria-labelledby="goals-title">
+          <div class="panel-title-row"><div><span class="eyebrow">Your next milestones</span><h3 id="goals-title">Learning goals</h3></div></div>
+          <article class="goal-card"><div class="goal-heading"><strong>Beginner Goal</strong><span data-goal-beginner-status>In progress</span></div><p>Reach $120,000 portfolio value.</p><progress data-goal-beginner max="120000" value="100000" aria-label="Progress toward $120,000 portfolio value"></progress><small data-goal-beginner-detail>$100,000 of $120,000</small></article>
+          <article class="goal-card"><div class="goal-heading"><strong>Diversification Goal</strong><span data-goal-diversification-status>In progress</span></div><p>Own at least 3 different fictional stocks.</p><progress data-goal-diversification max="3" value="0" aria-label="Progress toward owning three fictional stocks"></progress><small data-goal-diversification-detail>0 of 3 companies</small></article>
+          <article class="goal-card"><div class="goal-heading"><strong>Risk Goal</strong><span data-goal-risk-status>In progress</span></div><p>Keep estimated portfolio risk below 70%. Lower is better.</p><progress data-goal-risk max="100" value="100" aria-label="Risk management progress; lower estimated risk is better"></progress><small data-goal-risk-detail>Estimated risk: 0% · goal: below 70%</small></article>
+        </section>
+
+        <section class="panel analysis-panel" aria-labelledby="analysis-title">
+          <div class="panel-title-row"><div><span class="eyebrow">Based on your activity</span><h3 id="analysis-title">Personalized Portfolio Analysis</h3></div></div>
+          <div class="analysis-insights" data-portfolio-analysis aria-live="polite"></div>
+          <p class="analysis-disclaimer">Educational feedback from your local simulator data, not a recommendation to buy or sell.</p>
+        </section>
+
+        <section class="panel achievements-panel" aria-labelledby="achievements-title">
+          <div class="panel-title-row"><div><span class="eyebrow">Keep learning as you go</span><h3 id="achievements-title">Achievements</h3></div></div>
+          <div class="achievement-list" data-achievements></div>
+          <p class="score-method-note">“Long-Term Investor” means advancing 10 simulated sessions; it does not represent actual time invested.</p>
+        </section>
+
+        <section class="panel learning-tip-panel" aria-labelledby="learning-tip-title">
+          <span class="eyebrow">A useful thought for this moment</span>
+          <h3 id="learning-tip-title" data-learning-tip-title>Before your first trade</h3>
+          <p data-learning-tip>Explore the company profiles and decide what amount of virtual cash you want to keep available. There is no need to rush into a trade.</p>
+          <p class="score-method-note">Tips respond to your simulated trades and economic scenarios. They are prompts for learning, not personal financial advice.</p>
+        </section>
+      </div>
+    </section>
+
     <div class="market-summary panel">
       <div><span class="eyebrow">Simulated session <span data-market-day>1</span></span><h3>Market snapshot</h3></div>
       <p data-market-summary>Refresh the market to see how prices move. Each refresh simulates one trading session.</p>

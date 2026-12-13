@@ -211,6 +211,13 @@
         growthPotential: "High"
       }
     };
+    const achievementDefinitions = [
+      { id: "first-trade", title: "First Trade", description: "Complete your first simulated buy or sell." },
+      { id: "first-profit", title: "First Profit", description: "See portfolio value rise above $100,000." },
+      { id: "three-stocks", title: "Own 3 Different Stocks", description: "Hold at least three different fictional companies." },
+      { id: "portfolio-110k", title: "Portfolio Above $110,000", description: "Reach a simulated portfolio value above $110,000." },
+      { id: "long-term-investor", title: "Long-Term Investor", description: "Advance through 10 simulated market sessions." }
+    ];
     const economicEvents = [
       { title: "The Mirrored Ledger", category: "Asset bubble", description: "Crowds chase a fashionable store of value because recent prices keep rising. Buyers borrow more and begin treating yesterday's gains as proof of tomorrow's.", stockShock: 5, cashShock: -1.2, housingShock: 2.5, livingCostShock: 1.2, stocks: "Optimism lifts broad share prices, but valuations grow more fragile.", cash: "Rising prices modestly erode what idle cash can buy.", realEstate: "Easy optimism spills into property demand.", livingCosts: "Popular goods and services become a little more expensive.", lesson: "A rising price is not the same as a rising underlying value. Notice leverage and concentration before a crowd gets carried away." },
       { title: "Borrowed Skyline", category: "Housing boom", description: "Lenders loosen terms while households compete for limited homes. Construction cannot keep pace, and buyers stretch their budgets to get in.", stockShock: 2, cashShock: -2, housingShock: 7, livingCostShock: 2.5, stocks: "Construction and consumer optimism lift the simulated market.", cash: "Higher housing and service costs reduce cash purchasing power.", realEstate: "Rapid demand pushes the housing index sharply higher.", livingCosts: "Rents, repairs, and local services rise with demand.", lesson: "A booming asset can make borrowing feel safe. Consider affordability if prices or income later move the other way." },
@@ -247,6 +254,7 @@
       cashPowerIndex: 100,
       housingIndex: 100,
       livingCostIndex: 100,
+      achievements: {},
       transactions: []
     });
     const storageStatus = simulator.querySelector("[data-storage-status]");
@@ -293,6 +301,8 @@
         state.cashPowerIndex = cashPowerIndex;
         state.housingIndex = housingIndex;
         state.livingCostIndex = livingCostIndex;
+        const savedAchievements = parsed.achievements && typeof parsed.achievements === "object" && !Array.isArray(parsed.achievements) ? parsed.achievements : {};
+        state.achievements = Object.fromEntries(achievementDefinitions.map(({ id }) => [id, savedAchievements[id] === true]));
         for (const ticker of Object.keys(stocks)) {
           const price = parsed.prices[ticker];
           const previousPrice = parsed.previousPrices[ticker];
@@ -439,11 +449,131 @@
       row.append(cell);
       return cell;
     };
+    const showLearningTip = (title, message) => {
+      simulator.querySelector("[data-learning-tip-title]").textContent = title;
+      simulator.querySelector("[data-learning-tip]").textContent = message;
+    };
+    const updatePortfolioHealth = (portfolioValue, invested, positions) => {
+      const investedShare = portfolioValue > 0 ? invested / portfolioValue : 0;
+      const riskByValue = positions.reduce((sum, [, holding]) => {
+        const riskWeight = stocks[holding.ticker].risk === "High" ? 75 : 45;
+        return sum + holding.value * riskWeight;
+      }, 0);
+      const weightedRisk = invested > 0 ? riskByValue / invested : 0;
+      const concentration = invested > 0
+        ? positions.reduce((sum, [, holding]) => sum + Math.pow(holding.value / invested, 2), 0)
+        : 0;
+      const portfolioRisk = Math.round(Math.min(100, investedShare * (weightedRisk + concentration * 45)));
+      const riskScore = 100 - portfolioRisk;
+      const diversification = positions.length
+        ? Math.round(Math.min(positions.length / 3, 1) * 70 + (positions.length > 1 ? ((1 - concentration) / (1 - 1 / positions.length)) * 30 : 0))
+        : 0;
+      const cashShare = portfolioValue > 0 ? state.cash / portfolioValue : 0;
+      const cashScore = Math.round(Math.min(100, cashShare / 0.2 * 100));
+      const overallScore = Math.round(riskScore * 0.35 + diversification * 0.4 + cashScore * 0.25);
+      simulator.querySelector("[data-score-overall]").textContent = String(overallScore);
+      simulator.querySelector("[data-score-risk]").textContent = `${riskScore}/100`;
+      simulator.querySelector("[data-risk-estimate]").textContent = `Estimated portfolio risk: ${portfolioRisk}% · lower is better`;
+      simulator.querySelector("[data-score-diversification]").textContent = `${diversification}/100`;
+      simulator.querySelector("[data-diversification-detail]").textContent = `${positions.length} of 3 target companies held`;
+      simulator.querySelector("[data-score-cash]").textContent = `${cashScore}/100`;
+      simulator.querySelector("[data-cash-reserve-detail]").textContent = `${(cashShare * 100).toFixed(1)}% of portfolio in cash · 20% reference`;
+
+      const beginnerProgress = simulator.querySelector("[data-goal-beginner]");
+      beginnerProgress.value = Math.min(portfolioValue, 120000);
+      simulator.querySelector("[data-goal-beginner-status]").textContent = portfolioValue >= 120000 ? "Achieved" : "In progress";
+      simulator.querySelector("[data-goal-beginner-detail]").textContent = `${money(portfolioValue)} of $120,000`;
+      const diversificationProgress = simulator.querySelector("[data-goal-diversification]");
+      diversificationProgress.value = Math.min(positions.length, 3);
+      simulator.querySelector("[data-goal-diversification-status]").textContent = positions.length >= 3 ? "Achieved" : "In progress";
+      simulator.querySelector("[data-goal-diversification-detail]").textContent = `${Math.min(positions.length, 3)} of 3 companies`;
+      const riskProgress = simulator.querySelector("[data-goal-risk]");
+      riskProgress.value = 100 - portfolioRisk;
+      simulator.querySelector("[data-goal-risk-status]").textContent = portfolioRisk < 70 ? "Achieved" : "In progress";
+      simulator.querySelector("[data-goal-risk-detail]").textContent = portfolioRisk < 70
+        ? `Estimated risk: ${portfolioRisk}% · below the 70% goal`
+        : `Estimated risk: ${portfolioRisk}% · goal: below 70%`;
+      return { portfolioRisk, riskScore, diversification, cashScore, overallScore };
+    };
+    const updateAchievements = (portfolioValue, positions) => {
+      const qualifies = {
+        "first-trade": state.transactions.length > 0,
+        "first-profit": portfolioValue > 100000,
+        "three-stocks": positions.length >= 3,
+        "portfolio-110k": portfolioValue > 110000,
+        "long-term-investor": state.marketDay - 1 >= 10
+      };
+      const list = simulator.querySelector("[data-achievements]");
+      list.replaceChildren();
+      let newlyEarned = false;
+      achievementDefinitions.forEach((achievement) => {
+        const earned = state.achievements[achievement.id] || qualifies[achievement.id];
+        if (earned && !state.achievements[achievement.id]) {
+          state.achievements[achievement.id] = true;
+          newlyEarned = true;
+        }
+        const card = document.createElement("article");
+        card.className = `achievement-card${earned ? " earned" : ""}`;
+        const details = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = achievement.title;
+        const description = document.createElement("p");
+        description.textContent = achievement.description;
+        details.append(title, description);
+        const status = document.createElement("span");
+        status.className = "achievement-status";
+        status.textContent = earned ? "Earned" : "In progress";
+        card.append(details, status);
+        list.append(card);
+      });
+      return newlyEarned;
+    };
+    const updatePortfolioAnalysis = (portfolioValue, positions, health) => {
+      const analysis = simulator.querySelector("[data-portfolio-analysis]");
+      analysis.replaceChildren();
+      const insight = (text) => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        analysis.append(paragraph);
+      };
+      const invested = positions.reduce((sum, [, holding]) => sum + holding.value, 0);
+      const cashShare = portfolioValue > 0 ? state.cash / portfolioValue : 0;
+      if (!positions.length) {
+        insight("You have no stock positions yet. Review the fictional company profiles and consider your learning goals before placing a practice trade.");
+      } else {
+        const largest = positions.reduce((current, position) => position[1].value > current[1].value ? position : current);
+        const largestShare = invested > 0 ? largest[1].value / invested * 100 : 0;
+        if (positions.length === 1) {
+          insight(`Your portfolio holds one company, ${stocks[largest[0]].name}. A single-company position can make results depend heavily on that business.`);
+        } else {
+          insight(`You hold ${positions.length} different companies. Your largest position is ${stocks[largest[0]].name} at ${largestShare.toFixed(1)}% of invested assets.`);
+        }
+        const highRiskShare = invested > 0
+          ? positions.reduce((sum, [ticker, holding]) => sum + (stocks[ticker].risk === "High" ? holding.value : 0), 0) / invested
+          : 0;
+        if (highRiskShare >= 0.5) {
+          insight(`${(highRiskShare * 100).toFixed(1)}% of invested assets are in companies with a high fictional risk label. These labels are teaching assumptions, not predictions.`);
+        }
+      }
+      insight(cashShare < 0.2
+        ? `Cash is ${(cashShare * 100).toFixed(1)}% of your portfolio, below the simulator's 20% reserve reference. Consider how much flexibility you want to keep.`
+        : `Cash is ${(cashShare * 100).toFixed(1)}% of your portfolio. A reserve can provide flexibility, while cash may not keep pace with rising living costs.`);
+      const buys = state.transactions.filter((transaction) => transaction.side === "buy").length;
+      const sells = state.transactions.length - buys;
+      insight(state.transactions.length
+        ? `Your history shows ${buys} buy${buys === 1 ? "" : "s"} and ${sells} sell${sells === 1 ? "" : "s"}. Before another trade, check how it fits your goals rather than reacting only to a short-term move.`
+        : "There are no trades in your history yet. You can use the simulation to practice a plan without investing real money.");
+      if (health.overallScore >= 75) insight("Your current learning scores show strengths across more than one portfolio measure. Keep reviewing them as market scenarios change.");
+      else if (positions.length) insight("Your score highlights trade-offs among company risk, concentration, and cash reserves; it is a learning aid, not a grade.");
+    };
     const render = () => {
       const invested = Object.entries(state.holdings).reduce((sum, [ticker, holding]) => sum + holding.shares * state.prices[ticker], 0);
       const portfolioValue = state.cash + invested;
       const profitLoss = portfolioValue - 100000;
       const performance = (profitLoss / 100000) * 100;
+      const positions = Object.entries(state.holdings)
+        .filter(([, holding]) => holding.shares > 0)
+        .map(([ticker, holding]) => [ticker, { ...holding, value: holding.shares * state.prices[ticker], ticker }]);
       simulator.querySelector("[data-total-value]").textContent = money(portfolioValue);
       simulator.querySelector("[data-cash-balance]").textContent = money(state.cash);
       simulator.querySelector("[data-invested-value]").textContent = money(invested);
@@ -455,6 +585,9 @@
       performanceOutput.className = movementClass(performance);
       simulator.querySelector("[data-market-day]").textContent = String(state.marketDay);
       updateEventDisplay();
+      const health = updatePortfolioHealth(portfolioValue, invested, positions);
+      const newlyEarned = updateAchievements(portfolioValue, positions);
+      updatePortfolioAnalysis(portfolioValue, positions, health);
 
       const marketRows = simulator.querySelector("[data-market-rows]");
       marketRows.replaceChildren();
@@ -515,6 +648,7 @@
         transactionRows.append(row);
       });
       updateOrderEstimate();
+      return newlyEarned;
     };
     const updateOrderEstimate = () => {
       const ticker = stockSelect.value;
@@ -529,11 +663,11 @@
     });
     renderEventLibrary();
     readState();
-    render();
+    const newAchievementsOnLoad = render();
     if (migrationRequired && saveState()) {
       storageStatus.textContent = "The market now features fictional companies. A new $100,000 portfolio is ready; previous holdings were not transferred.";
       tradeStatus.textContent = "The fictional market has launched. Your previous practice holdings were not transferred.";
-    }
+    } else if (newAchievementsOnLoad) saveState();
     tradeForm.addEventListener("input", updateOrderEstimate);
     tradeForm.addEventListener("change", updateOrderEstimate);
     tradeForm.addEventListener("submit", (event) => {
@@ -574,6 +708,19 @@
       state.transactions = state.transactions.slice(0, 100);
       tradeStatus.textContent = `${side === "buy" ? "Bought" : "Sold"} ${shares} ${ticker} share${shares === 1 ? "" : "s"} at ${money(state.prices[ticker])} per share.`;
       render();
+      if (side === "buy") {
+        const portfolioValue = state.cash + Object.entries(state.holdings).reduce((sum, [symbol, item]) => sum + item.shares * state.prices[symbol], 0);
+        const cashShare = portfolioValue > 0 ? state.cash / portfolioValue : 0;
+        if (cashShare < 0.2) {
+          showLearningTip("Cash reserve check", `This ${stockName(ticker)} purchase leaves ${(cashShare * 100).toFixed(1)}% of the simulated portfolio in cash. Consider how a reserve affects flexibility.`);
+        } else if (stocks[ticker].risk === "High") {
+          showLearningTip("Company risk label", `${stockName(ticker)} has a high fictional risk label. A label is not a forecast; consider concentration and how much uncertainty fits your learning plan.`);
+        } else {
+          showLearningTip("After a buy", `You added ${stockName(ticker)}. Review its share of your holdings and the reason for the trade before making another decision.`);
+        }
+      } else {
+        showLearningTip("After a sale", `You sold ${stockName(ticker)}. Notice how the sale changed your cash reserve and company mix; real-world trades can also involve fees and taxes.`);
+      }
       saveState();
     });
     simulator.querySelector("[data-refresh-market]").addEventListener("click", () => {
@@ -589,6 +736,18 @@
       state.livingCostIndex = Math.max(1, Math.round(state.livingCostIndex * (1 + event.livingCostShock / 100) * 100) / 100);
       state.marketDay++;
       tradeStatus.textContent = `Simulated session ${state.marketDay}: ${event.title}. Review the event and your portfolio before the next refresh.`;
+      const eventTips = {
+        "Asset bubble": "Fast price gains can encourage investors to chase a trend. Compare expectations with evidence and think about concentration.",
+        "Market crash": "A sharp simulated decline is a chance to review risk and time horizon, not a forecast or an automatic instruction to trade.",
+        "Inflation shock": "The nominal cash balance stays the same while the purchasing-power index changes. Consider how rising costs affect real value.",
+        "Housing boom": "A rising housing index does not mean every property is affordable or easy to sell. Keep the index separate from your stock portfolio.",
+        "Housing collapse": "The housing index can fall in this model. Assets can decline as well as rise, and borrowing can amplify the effect.",
+        "Technology revolution": "New technology can create opportunities and disruption at the same time. Picking future winners is uncertain.",
+        "Credit freeze": "When borrowing becomes harder, households and businesses may feel pressure. Cash flexibility and debt exposure matter.",
+        "Productivity boom": "Higher output can support growth over time, though gains may reach businesses, workers, and customers differently.",
+        "Employment crisis": "Market assets are only one part of financial wellbeing. Emergency savings can help with income uncertainty."
+      };
+      showLearningTip(`${event.category} scenario`, eventTips[event.category] || "Use this fictional scenario to reflect on risk, diversification, and your time horizon.");
       simulator.querySelector("[data-decision-feedback]").textContent = "Choose a reflection to see a learning prompt. There is no single right answer.";
       simulator.querySelectorAll("[data-event-choice]").forEach((button) => button.classList.remove("selected"));
       render();
@@ -612,6 +771,7 @@
       tradeStatus.textContent = "Portfolio and economic simulation reset. Your virtual starting cash is $100,000.";
       simulator.querySelector("[data-decision-feedback]").textContent = "Choose a reflection to see a learning prompt. There is no single right answer.";
       simulator.querySelectorAll("[data-event-choice]").forEach((button) => button.classList.remove("selected"));
+      showLearningTip("A fresh start", "Your portfolio and goals have reset. Review the fictional company profiles and choose a learning focus before your next trade.");
       render();
       saveState();
     });
