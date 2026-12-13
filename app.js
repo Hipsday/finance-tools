@@ -1,7 +1,12 @@
 (() => {
   const root = document.documentElement;
   const themeToggle = document.querySelector("[data-theme-toggle]");
-  const savedTheme = localStorage.getItem("berry-theme");
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("berry-theme");
+  } catch (error) {
+    console.warn("The saved theme preference is unavailable in this browser.", error);
+  }
   if (savedTheme) root.dataset.theme = savedTheme;
   if (themeToggle) {
     const label = () => {
@@ -11,7 +16,11 @@
     label();
     themeToggle.addEventListener("click", () => {
       root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-      localStorage.setItem("berry-theme", root.dataset.theme);
+      try {
+        localStorage.setItem("berry-theme", root.dataset.theme);
+      } catch (error) {
+        console.warn("The theme preference could not be saved in this browser.", error);
+      }
       label();
     });
   }
@@ -45,14 +54,17 @@
     const output = document.querySelector("[data-result]");
     const currencySelect = form.querySelector('[name="currency"]');
     let resultSummary = "";
-    const number = (name) => Number(form.elements[name]?.value);
+    const number = (name) => {
+      const value = form.elements[name]?.value?.trim();
+      return value ? Number(value) : NaN;
+    };
     const money = (value) => new Intl.NumberFormat(undefined, { style:"currency", currency:currencySelect?.value || "USD", maximumFractionDigits:2 }).format(value);
     const setError = (message) => { if (error) error.textContent = message; };
     const valid = (checks) => checks.every(([name,label,min,max]) => {
       const value = number(name);
       if (!Number.isFinite(value) || value < min || value > max) {
         setError(`${label} must be between ${min.toLocaleString()} and ${max.toLocaleString()}.`);
-        form.elements[name].focus();
+        form.elements[name]?.focus();
         return false;
       }
       return true;
@@ -72,6 +84,15 @@
         const p=number("principal"),r=number("rate")/1200,n=Math.round(number("years")*12),m=number("monthly"),growth=Math.pow(1+r,n);
         const balance=p*growth+(r?m*((growth-1)/r):m*n), deposits=p+m*n;
         setResult(money(balance),[["Total contributions",money(deposits)],["Interest earned",money(balance-deposits)],["Time invested",`${n} months`]],"Estimate assumes monthly compounding and contributions at the end of each month. Actual returns vary.");
+      } else if (type === "emergency") {
+        if (!valid([["expenses","Monthly essential expenses",1,1e9],["months","Target months of expenses",1,24],["current","Current emergency savings",0,1e12],["monthly","Monthly contribution",0,1e9]])) return;
+        const target=number("expenses")*number("months"),current=number("current"),monthly=number("monthly"),shortfall=Math.max(0,target-current);
+        if (!shortfall) {
+          setResult(money(target),[["Savings target",money(target)],["Current savings",money(current)],["Amount above target",money(current-target)]],"Your current savings meet or exceed this expense-based target.");
+          return;
+        }
+        if (!monthly) { setError("Enter a monthly contribution to estimate how long it may take to reach your target."); return; }
+        setResult(money(target),[["Savings target",money(target)],["Amount still needed",money(shortfall)],["Estimated timeline",`${Math.ceil(shortfall/monthly)} months`]],"This estimate uses your essential expenses and assumes steady monthly contributions without interest.");
       } else if (type === "savings") {
         if (!valid([["goal","Savings goal",1,1e12],["current","Current savings",0,1e12],["rate","Annual interest rate",0,100],["monthly","Monthly contribution",0,1e9]])) return;
         const goal=number("goal"),current=number("current"),monthly=number("monthly"),r=number("rate")/1200;
@@ -90,6 +111,15 @@
         const gross=number("salary"),tax=number("tax")/100,net=gross*(1-tax),divisor=payPeriod?Number(payPeriod.value):12;
         const labels={52:"Weekly take-home",26:"Biweekly take-home",24:"Semi-monthly take-home",12:"Monthly take-home"};
         setResult(money(net),[["Gross per year",money(gross)],["Estimated tax per year",money(gross*tax)],[labels[divisor]||"Per-pay-period take-home",money(net/divisor)]],"This simplified estimate applies one flat tax rate and does not include deductions, credits, or local rules.");
+      } else if (type === "retirement") {
+        if (!valid([["current","Current retirement savings",0,1e12],["rate","Assumed annual return",0,100],["years","Years until retirement",.1,100],["monthly","Monthly contribution",0,1e9]])) return;
+        const current=number("current"),r=number("rate")/1200,n=Math.round(number("years")*12),monthly=number("monthly"),growth=Math.pow(1+r,n);
+        const balance=current*growth+(r?monthly*((growth-1)/r):monthly*n),contributions=current+monthly*n;
+        setResult(money(balance),[["Total contributions",money(contributions)],["Estimated growth",money(balance-contributions)],["Contribution period",`${n} months`]],"Projection assumes a steady return, monthly compounding, and end-of-month contributions. Actual investment returns vary.");
+      } else if (type === "inflation") {
+        if (!valid([["amount","Current amount",0,1e12],["rate","Annual inflation rate",0,100],["years","Years into the future",0,100]])) return;
+        const amount=number("amount"),factor=Math.pow(1+number("rate")/100,number("years")),futureCost=amount*factor;
+        setResult(money(futureCost),[["Current amount",money(amount)],["Estimated future cost",money(futureCost)],["Increase in estimated cost",money(futureCost-amount)]],"Illustration assumes a constant annual inflation rate. Actual price changes vary over time.");
       } else if (type === "budget") {
         if (!valid([["income","Monthly take-home income",0,1e12],["housing","Housing",0,1e12],["utilities","Utilities",0,1e12],["food","Food",0,1e12],["transport","Transportation",0,1e12],["debt","Debt payments",0,1e12],["other","Other spending",0,1e12]])) return;
         const income=number("income"),expenses=["housing","utilities","food","transport","debt","other"].reduce((sum,name)=>sum+number(name),0),remaining=income-expenses;
@@ -110,7 +140,7 @@
       try{
         if(navigator.share) await navigator.share({title:document.title,text:resultSummary,url:location.href});
         else{await navigator.clipboard.writeText(location.href);share.textContent="Link copied!";window.setTimeout(()=>{share.textContent="Share";},1800);}
-      }catch(reason){if(reason.name!=="AbortError")setError("Sharing is unavailable. Try copying the page URL instead.");}
+      }catch(reason){if(reason?.name!=="AbortError")setError("Sharing is unavailable. Try copying the page URL instead.");}
     });
   }
   const contact=document.querySelector("[data-contact-form]");
