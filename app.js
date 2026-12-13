@@ -163,6 +163,28 @@
       AMZN: { name: "Amazon", price: 186.21 },
       GOOGL: { name: "Google", price: 174.35 }
     };
+    const economicEvents = [
+      { title: "The Mirrored Ledger", category: "Asset bubble", description: "Crowds chase a fashionable store of value because recent prices keep rising. Buyers borrow more and begin treating yesterday's gains as proof of tomorrow's.", stockShock: 5, cashShock: -1.2, housingShock: 2.5, livingCostShock: 1.2, stocks: "Optimism lifts broad share prices, but valuations grow more fragile.", cash: "Rising prices modestly erode what idle cash can buy.", realEstate: "Easy optimism spills into property demand.", livingCosts: "Popular goods and services become a little more expensive.", lesson: "A rising price is not the same as a rising underlying value. Notice leverage and concentration before a crowd gets carried away." },
+      { title: "Borrowed Skyline", category: "Housing boom", description: "Lenders loosen terms while households compete for limited homes. Construction cannot keep pace, and buyers stretch their budgets to get in.", stockShock: 2, cashShock: -2, housingShock: 7, livingCostShock: 2.5, stocks: "Construction and consumer optimism lift the simulated market.", cash: "Higher housing and service costs reduce cash purchasing power.", realEstate: "Rapid demand pushes the housing index sharply higher.", livingCosts: "Rents, repairs, and local services rise with demand.", lesson: "A booming asset can make borrowing feel safe. Consider affordability if prices or income later move the other way." },
+      { title: "The Empty Auction", category: "Market crash", description: "Investors reassess stretched prices at the same time. Buyers step aside, sellers rush for the exits, and quoted values fall before confidence returns.", stockShock: -11, cashShock: 0.4, housingShock: -3, livingCostShock: -0.5, stocks: "A sudden repricing sends simulated shares lower.", cash: "With some prices easing, cash purchasing power edges up.", realEstate: "Uncertainty cools property demand and valuations.", livingCosts: "Weaker demand slightly eases discretionary prices.", lesson: "Sharp declines are unsettling, but selling in a panic can turn a temporary paper loss into a permanent one. Revisit your time horizon and risk capacity." },
+      { title: "The Grocery Cart Spiral", category: "Inflation shock", description: "A fictional run of production delays and higher transport costs pushes everyday essentials up faster than household budgets can adjust.", stockShock: -3, cashShock: -3.2, housingShock: 1, livingCostShock: 4.5, stocks: "Higher input costs squeeze profits across the simulated market.", cash: "Cash loses noticeable purchasing power as prices jump.", realEstate: "Some buyers look to property as a store of value.", livingCosts: "Food, transport, and household essentials rise quickly.", lesson: "Inflation affects real returns. Compare growth after costs, not just the number in an account." },
+      { title: "Rooms Without Bidders", category: "Housing collapse", description: "After years of rapid building and easy borrowing, more homes come to market than buyers can afford. Sellers lower asking prices and projects stall.", stockShock: -5, cashShock: 0.8, housingShock: -9, livingCostShock: -1, stocks: "Builders and household-facing businesses weigh on shares.", cash: "Cooling prices make cash go a little further.", realEstate: "Unsold supply drives a steep decline in the housing index.", livingCosts: "Rents and home-related services soften modestly.", lesson: "Property prices can fall as well as rise. Leverage, liquidity, and the ability to hold through a downturn matter." },
+      { title: "The Quiet Circuit", category: "Technology revolution", description: "A new generation of general-purpose tools helps small teams handle work that once took far longer. Adoption spreads unevenly as workers and businesses adapt.", stockShock: 7, cashShock: 1.1, housingShock: 1, livingCostShock: -1.5, stocks: "Expectations for future output lift the simulated share market.", cash: "Improved efficiency modestly strengthens purchasing power.", realEstate: "New work patterns shift demand without a sudden housing rush.", livingCosts: "Lower operating costs ease some service prices.", lesson: "Innovation can create long-run growth and short-run disruption at once. Future winners are difficult to identify in advance." },
+      { title: "Locked Credit Doors", category: "Credit freeze", description: "Unclear loan losses make lenders cautious. Even viable households and workshops find it harder to borrow, delaying purchases and investment.", stockShock: -8, cashShock: 0.5, housingShock: -4, livingCostShock: 0.3, stocks: "Tighter financing and weaker demand pull shares down.", cash: "Slower spending helps preserve cash purchasing power.", realEstate: "Fewer approved buyers reduce home demand.", livingCosts: "Soft demand steadies everyday prices.", lesson: "Access to credit can disappear when uncertainty rises. Keep room in a plan for emergencies and avoid relying on constant refinancing." },
+      { title: "More Made, Same Hours", category: "Productivity boom", description: "Better training and simpler processes let workshops produce more with the same time and materials. The gains spread gradually across the fictional economy.", stockShock: 4.5, cashShock: 1, housingShock: 1, livingCostShock: -1.8, stocks: "Higher output per worker supports business earnings.", cash: "Productivity gains nudge purchasing power higher.", realEstate: "Steadier incomes support gradual housing demand.", livingCosts: "More efficient production takes pressure off prices.", lesson: "Productivity can support sustainable growth, but gains may reach workers, customers, and investors at different speeds." },
+      { title: "The Unfilled Shift", category: "Employment crisis", description: "Orders fade across several industries. Employers shorten shifts and pause hiring, leaving households less certain about their next paycheck.", stockShock: -6, cashShock: -0.8, housingShock: -2.5, livingCostShock: 0.5, stocks: "Weaker spending expectations lower simulated share prices.", cash: "Income uncertainty makes emergency cash more valuable, even as its buying power slips.", realEstate: "Fewer confident buyers cool housing demand.", livingCosts: "Essential bills stay sticky while income weakens.", lesson: "A portfolio is only one part of financial resilience. Emergency savings and a realistic time horizon help manage income shocks." },
+      { title: "The Long Leverage", category: "Asset bubble", description: "A long stretch of gains encourages buyers to borrow against assets and chase more of the same. Few pause to ask what prices imply about future returns.", stockShock: 4, cashShock: -1.4, housingShock: 3, livingCostShock: 1.5, stocks: "Speculative demand drives shares higher for now.", cash: "Asset prices outpace idle cash and reduce its relative buying power.", realEstate: "Borrowed money adds fuel to property prices.", livingCosts: "Fees and high-demand services creep upward.", lesson: "Debt magnifies both gains and losses. Ask whether an investment still fits if prices stop rising." },
+      { title: "The Sudden Checkout", category: "Market crash", description: "A wave of forced selling hits after investors discover they cannot all exit crowded positions at once. Buyers demand a larger cushion before returning.", stockShock: -9, cashShock: 1, housingShock: -5, livingCostShock: -1.5, stocks: "Fast selling causes a broad simulated drawdown.", cash: "Lower discretionary prices improve cash purchasing power.", realEstate: "Uncertainty and tighter budgets weigh on home values.", livingCosts: "Some non-essential costs fall as demand retreats.", lesson: "Liquidity can vanish just when it is needed most. Diversification and avoiding borrowed speculation can reduce fragility." },
+      { title: "The Freight Knot", category: "Inflation shock", description: "A fictional bottleneck slows the movement of basic materials. Businesses pay more to deliver goods and pass some of the increase on to customers.", stockShock: -4.5, cashShock: -2.7, housingShock: 2.2, livingCostShock: 3.8, stocks: "Higher delivery bills squeeze margins across many businesses.", cash: "Faster price increases cut cash purchasing power.", realEstate: "Replacement costs lift some property valuations.", livingCosts: "Transport and household goods become more expensive.", lesson: "Supply disruptions can spread through prices. A diversified plan may be less exposed to any one cost shock." },
+      { title: "The Rooftop Rush", category: "Housing boom", description: "New households form faster than builders can finish homes. Competition spreads from city apartments to smaller towns and pushes rents higher.", stockShock: 1.8, cashShock: -1.3, housingShock: 6.3, livingCostShock: 2.7, stocks: "Related businesses gain from the construction rush.", cash: "Housing costs take a larger share of what cash can buy.", realEstate: "Tight supply lifts the housing index.", livingCosts: "Rent and nearby services rise with demand.", lesson: "Housing is local and can be illiquid. Rising prices do not guarantee that any one buyer can comfortably afford a home." },
+      { title: "The Stalled Workshop", category: "Employment crisis", description: "Orders fall and unfinished goods pile up. Smaller producers cut operating hours while workers delay major purchases and save what they can.", stockShock: -4.5, cashShock: -0.4, housingShock: -2.8, livingCostShock: 0.4, stocks: "Falling sales weaken the simulated market.", cash: "Cautious spending helps cash hold nearly steady purchasing power.", realEstate: "Uncertain jobs delay home moves and purchases.", livingCosts: "Most household bills change little in the near term.", lesson: "Economic stress can persist longer than expected. A financial plan should account for both market risk and employment risk." },
+      { title: "The Paper Loan Season", category: "Credit freeze", description: "Lenders cannot agree on how to value complex promises, so they temporarily stop issuing many new loans while they review their books.", stockShock: -6.5, cashShock: 0.6, housingShock: -3.5, livingCostShock: 0.2, stocks: "Businesses dependent on borrowing lose market confidence.", cash: "Slower credit growth slightly supports cash purchasing power.", realEstate: "Fewer mortgages mean fewer completed home sales.", livingCosts: "Weaker demand limits price increases.", lesson: "Complex financial links can transmit stress quickly. Understand what an asset depends on, not only its recent return." },
+      { title: "The Open Pattern", category: "Technology revolution", description: "Shared technical standards let new tools work together. Small firms can adopt useful systems without building every piece from scratch.", stockShock: 6.5, cashShock: 0.8, housingShock: 0.6, livingCostShock: -1.2, stocks: "The prospect of wider adoption lifts simulated shares.", cash: "Efficiency gains modestly improve cash purchasing power.", realEstate: "Flexible work shifts property demand gradually.", livingCosts: "Lower setup costs ease prices for some services.", lesson: "A useful technology can expand overall productivity, but its benefits may be uneven and take time to appear." },
+      { title: "The Spare Hour Dividend", category: "Productivity boom", description: "Better scheduling and maintenance reduce wasted effort. More reliable output gives businesses room to meet demand without rapidly raising prices.", stockShock: 3.8, cashShock: 1.4, housingShock: 0.8, livingCostShock: -2.2, stocks: "Reliable production supports steady business expectations.", cash: "Stable prices improve the buying power of cash.", realEstate: "Gradual income growth supports measured demand.", livingCosts: "More output per hour eases everyday price pressure.", lesson: "Not all growth comes from speculation. Durable efficiency gains can support healthier long-term returns." },
+      { title: "The Closing Bellows", category: "Housing collapse", description: "A wave of new homes arrives just as household formation slows. Sellers compete for fewer buyers, and unfinished developments are put on hold.", stockShock: -3.8, cashShock: 0.9, housingShock: -7.5, livingCostShock: -1.2, stocks: "Fewer home-related purchases weigh on share prices.", cash: "Cooling housing costs give cash a little more reach.", realEstate: "Excess listings pull down the housing index.", livingCosts: "Rents and home services ease slightly.", lesson: "Supply and demand can turn a local boom around. Avoid assuming that a recent trend will continue indefinitely." },
+      { title: "The Price Tag Wave", category: "Inflation shock", description: "Several essential inputs become scarce at once. Businesses adjust prices quickly while household incomes take longer to catch up.", stockShock: -2.4, cashShock: -2.2, housingShock: 0.8, livingCostShock: 3.2, stocks: "Higher expenses challenge businesses that cannot adjust quickly.", cash: "A jump in essentials erodes cash purchasing power.", realEstate: "Replacement costs lend slight support to property prices.", livingCosts: "The cost of a typical household basket rises.", lesson: "Inflation can make a stable account balance buy less. Consider real purchasing power when comparing outcomes." },
+      { title: "The Second-Hand Rally", category: "Asset bubble", description: "After a period of falling prices, buyers return quickly to assets that feel familiar. Excitement builds faster than evidence about future earnings.", stockShock: 5.5, cashShock: -0.7, housingShock: 2, livingCostShock: 0.9, stocks: "Renewed enthusiasm lifts simulated share prices.", cash: "Recovering asset prices slightly reduce cash's relative purchasing power.", realEstate: "Buyer interest lifts the housing index modestly.", livingCosts: "Demand adds mild pressure to popular services.", lesson: "A recovery can be real while some prices still run ahead of fundamentals. Compare expectations with evidence and your own risk tolerance." }
+    ];
     const storageKey = "finance-tools-investment-simulator";
     const initialPrices = Object.fromEntries(Object.entries(stocks).map(([ticker, stock]) => [ticker, stock.price]));
     const freshState = () => ({
@@ -171,6 +193,10 @@
       prices: { ...initialPrices },
       previousPrices: { ...initialPrices },
       marketDay: 1,
+      eventIndex: -1,
+      cashPowerIndex: 100,
+      housingIndex: 100,
+      livingCostIndex: 100,
       transactions: []
     });
     const storageStatus = simulator.querySelector("[data-storage-status]");
@@ -198,8 +224,19 @@
         if (!parsed || !validAmount(parsed.cash) || !parsed.holdings || !parsed.prices || !parsed.previousPrices || !Number.isInteger(parsed.marketDay) || parsed.marketDay < 1 || !Array.isArray(parsed.transactions)) {
           throw new Error("Saved simulator data has an invalid format.");
         }
+        const eventIndex = parsed.eventIndex ?? -1;
+        const cashPowerIndex = parsed.cashPowerIndex ?? 100;
+        const housingIndex = parsed.housingIndex ?? 100;
+        const livingCostIndex = parsed.livingCostIndex ?? 100;
+        if (!Number.isInteger(eventIndex) || eventIndex < -1 || eventIndex >= economicEvents.length || ![cashPowerIndex, housingIndex, livingCostIndex].every((index) => Number.isFinite(index) && index > 0)) {
+          throw new Error("Saved economic event data has an invalid value.");
+        }
         state.cash = parsed.cash;
         state.marketDay = parsed.marketDay;
+        state.eventIndex = eventIndex;
+        state.cashPowerIndex = cashPowerIndex;
+        state.housingIndex = housingIndex;
+        state.livingCostIndex = livingCostIndex;
         for (const ticker of Object.keys(stocks)) {
           const price = parsed.prices[ticker];
           const previousPrice = parsed.previousPrices[ticker];
@@ -242,7 +279,67 @@
     const signedMoney = (amount) => `${amount > 0 ? "+" : amount < 0 ? "−" : ""}${money(Math.abs(amount))}`;
     const movementPercent = (ticker) => ((state.prices[ticker] / state.previousPrices[ticker]) - 1) * 100;
     const movementClass = (value) => value > 0 ? "is-positive" : value < 0 ? "is-negative" : "is-neutral";
+    const formatImpact = (value) => `${value > 0 ? "+" : ""}${value.toFixed(1)}%`;
     const stockName = (ticker) => `${stocks[ticker].name} (${ticker})`;
+    const updateEventDisplay = () => {
+      simulator.querySelector("[data-cash-power-index]").textContent = state.cashPowerIndex.toFixed(2);
+      simulator.querySelector("[data-housing-index]").textContent = state.housingIndex.toFixed(2);
+      simulator.querySelector("[data-living-cost-index]").textContent = state.livingCostIndex.toFixed(2);
+      const event = economicEvents[state.eventIndex];
+      if (!event) {
+        simulator.querySelector("[data-event-count]").textContent = "Ready for scenario 1 of 20";
+        simulator.querySelector("[data-event-title]").textContent = "Advance the market to meet your first scenario";
+        simulator.querySelector("[data-event-category]").textContent = "Fictional simulation";
+        simulator.querySelector("[data-event-description]").textContent = "Each market refresh introduces a fictional economic pattern. See how it affects stocks, cash purchasing power, real estate, and everyday costs.";
+        simulator.querySelector("[data-event-stocks]").textContent = "—";
+        simulator.querySelector("[data-event-cash]").textContent = "—";
+        simulator.querySelector("[data-event-housing]").textContent = "—";
+        simulator.querySelector("[data-event-living-costs]").textContent = "—";
+        simulator.querySelector("[data-event-lesson]").textContent = "Economic conditions can affect assets differently. Use the simulator to explore trade-offs rather than predict the next move.";
+        return;
+      }
+      simulator.querySelector("[data-event-count]").textContent = `Scenario ${state.eventIndex + 1} of ${economicEvents.length}`;
+      simulator.querySelector("[data-event-title]").textContent = event.title;
+      simulator.querySelector("[data-event-category]").textContent = event.category;
+      simulator.querySelector("[data-event-description]").textContent = event.description;
+      simulator.querySelector("[data-event-stocks]").textContent = `${formatImpact(event.stockShock)} · ${event.stocks}`;
+      simulator.querySelector("[data-event-cash]").textContent = `${formatImpact(event.cashShock)} · ${event.cash}`;
+      simulator.querySelector("[data-event-housing]").textContent = `${formatImpact(event.housingShock)} · ${event.realEstate}`;
+      simulator.querySelector("[data-event-living-costs]").textContent = `${formatImpact(event.livingCostShock)} · ${event.livingCosts}`;
+      simulator.querySelector("[data-event-lesson]").textContent = event.lesson;
+    };
+    const renderEventLibrary = () => {
+      const library = simulator.querySelector("[data-event-library]");
+      economicEvents.forEach((event, index) => {
+        const card = document.createElement("article");
+        card.className = "event-library-card";
+        const heading = document.createElement("div");
+        heading.className = "event-library-heading";
+        const title = document.createElement("h4");
+        title.textContent = `${String(index + 1).padStart(2, "0")} · ${event.title}`;
+        const category = document.createElement("span");
+        category.textContent = event.category;
+        heading.append(title, category);
+        const description = document.createElement("p");
+        description.textContent = event.description;
+        const impacts = document.createElement("dl");
+        impacts.className = "event-library-impacts";
+        [["Stocks", event.stockShock, event.stocks], ["Cash purchasing power", event.cashShock, event.cash], ["Real estate", event.housingShock, event.realEstate], ["Living costs", event.livingCostShock, event.livingCosts]].forEach(([label, change, note]) => {
+          const item = document.createElement("div");
+          const term = document.createElement("dt");
+          term.textContent = `${label} · ${formatImpact(change)}`;
+          const detail = document.createElement("dd");
+          detail.textContent = note;
+          item.append(term, detail);
+          impacts.append(item);
+        });
+        const lesson = document.createElement("p");
+        lesson.className = "event-library-lesson";
+        lesson.textContent = `Investor lesson: ${event.lesson}`;
+        card.append(heading, description, impacts, lesson);
+        library.append(card);
+      });
+    };
     const addCell = (row, value, className = "") => {
       const cell = document.createElement("td");
       cell.textContent = value;
@@ -265,6 +362,7 @@
       performanceOutput.textContent = `${performance > 0 ? "+" : ""}${performance.toFixed(2)}% since starting`;
       performanceOutput.className = movementClass(performance);
       simulator.querySelector("[data-market-day]").textContent = String(state.marketDay);
+      updateEventDisplay();
 
       const marketRows = simulator.querySelector("[data-market-rows]");
       marketRows.replaceChildren();
@@ -290,6 +388,10 @@
       const worstOutput = simulator.querySelector("[data-worst-performer]");
       worstOutput.textContent = `${worst.ticker} ${worst.change > 0 ? "+" : ""}${worst.change.toFixed(2)}%`;
       worstOutput.className = movementClass(worst.change);
+      if (state.eventIndex >= 0) {
+        const event = economicEvents[state.eventIndex];
+        simulator.querySelector("[data-market-summary]").textContent += ` Scenario ${state.eventIndex + 1}, “${event.title},” also shaped this session's moves.`;
+      }
 
       const holdingsRows = simulator.querySelector("[data-holdings-rows]");
       holdingsRows.replaceChildren();
@@ -333,6 +435,7 @@
       option.textContent = `${stock.name} (${ticker})`;
       stockSelect.append(option);
     });
+    renderEventLibrary();
     readState();
     render();
     tradeForm.addEventListener("input", updateOrderEstimate);
@@ -379,20 +482,40 @@
     });
     simulator.querySelector("[data-refresh-market]").addEventListener("click", () => {
       state.previousPrices = { ...state.prices };
+      state.eventIndex = (state.eventIndex + 1) % economicEvents.length;
+      const event = economicEvents[state.eventIndex];
       Object.keys(stocks).forEach((ticker) => {
         const dailyMove = (Math.random() - 0.5) * 0.05;
-        state.prices[ticker] = Math.max(1, Math.round(state.prices[ticker] * (1 + dailyMove) * 100) / 100);
+        state.prices[ticker] = Math.max(1, Math.round(state.prices[ticker] * (1 + dailyMove + event.stockShock / 100) * 100) / 100);
       });
+      state.cashPowerIndex = Math.max(1, Math.round(state.cashPowerIndex * (1 + event.cashShock / 100) * 100) / 100);
+      state.housingIndex = Math.max(1, Math.round(state.housingIndex * (1 + event.housingShock / 100) * 100) / 100);
+      state.livingCostIndex = Math.max(1, Math.round(state.livingCostIndex * (1 + event.livingCostShock / 100) * 100) / 100);
       state.marketDay++;
-      tradeStatus.textContent = `Simulated market session ${state.marketDay} is ready. Prices are fictional and for practice only.`;
+      tradeStatus.textContent = `Simulated session ${state.marketDay}: ${event.title}. Review the event and your portfolio before the next refresh.`;
+      simulator.querySelector("[data-decision-feedback]").textContent = "Choose a reflection to see a learning prompt. There is no single right answer.";
+      simulator.querySelectorAll("[data-event-choice]").forEach((button) => button.classList.remove("selected"));
       render();
       saveState();
     });
+    const decisionPrompts = {
+      plan: "A plan tied to your goals can help you avoid impulsive reactions. Check that the plan still fits your time horizon and ability to handle losses.",
+      risk: "Reviewing concentration, cash needs, and how much loss you could tolerate can make a decision more informed. Diversification cannot remove all risk.",
+      learn: "Taking time to understand the event and your assumptions is a valid response. Simulated headlines are not a forecast of real markets."
+    };
+    simulator.querySelectorAll("[data-event-choice]").forEach((button) => {
+      button.addEventListener("click", () => {
+        simulator.querySelectorAll("[data-event-choice]").forEach((choice) => choice.classList.toggle("selected", choice === button));
+        simulator.querySelector("[data-decision-feedback]").textContent = decisionPrompts[button.dataset.eventChoice];
+      });
+    });
     simulator.querySelector("[data-reset-portfolio]").addEventListener("click", () => {
-      if (!window.confirm("Reset your virtual cash, holdings, simulated prices, and transaction history?")) return;
+      if (!window.confirm("Reset your virtual cash, holdings, simulated prices, economic indexes, event progress, and transaction history?")) return;
       state = freshState();
       tradeError.textContent = "";
-      tradeStatus.textContent = "Portfolio reset. Your virtual starting cash is $100,000.";
+      tradeStatus.textContent = "Portfolio and economic simulation reset. Your virtual starting cash is $100,000.";
+      simulator.querySelector("[data-decision-feedback]").textContent = "Choose a reflection to see a learning prompt. There is no single right answer.";
+      simulator.querySelectorAll("[data-event-choice]").forEach((button) => button.classList.remove("selected"));
       render();
       saveState();
     });

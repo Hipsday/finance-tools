@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn investing, portfolio management, and risk through a free stock market simulator with $100,000 in virtual cash.">
+  <meta name="description" content="Learn investing, portfolio management, and economic cycles through a free stock market simulator with $100,000 in virtual cash and 20 fictional events.">
   <meta name="theme-color" content="#f5f8f6">
   <title>Investment Learning Center | Stock Market Simulator | Finance Tools</title>
   <link rel="canonical" href="https://hipsday.github.io/finance-tools/investment-learning-center/">
@@ -21,7 +21,7 @@
     <div class="breadcrumbs"><a href="../">Home</a> / Investment Learning Center</div>
     <span class="eyebrow">Learn by doing · No real money</span>
     <h1>Build investing confidence, one decision at a time.</h1>
-    <p class="lead">Practice buying and selling well-known stocks, see how market moves affect a portfolio, and learn the basics as you go. Start with <strong>$100,000 in virtual cash.</strong></p>
+    <p class="lead">Practice buying and selling well-known stocks, respond to fictional economic events, and learn how market cycles can affect a portfolio. Start with <strong>$100,000 in virtual cash.</strong></p>
     <div class="learning-points"><span>Free simulation</span><span>Saved on this device</span><span>Not live market data</span></div>
   </section>
 
@@ -43,6 +43,35 @@
       <p data-market-summary>Refresh the market to see how prices move. Each refresh simulates one trading session.</p>
       <div class="performers"><div><span>Best performer</span><strong data-best-performer>—</strong></div><div><span>Worst performer</span><strong data-worst-performer>—</strong></div></div>
     </div>
+
+    <section class="event-engine" aria-labelledby="event-engine-title">
+      <div class="event-index-grid" aria-label="Fictional economy indexes">
+        <article class="metric-card"><span>Cash purchasing power</span><strong data-cash-power-index>100.00</strong><small>Index · starts at 100</small></article>
+        <article class="metric-card"><span>Real estate prices</span><strong data-housing-index>100.00</strong><small>Index · starts at 100</small></article>
+        <article class="metric-card"><span>Living costs</span><strong data-living-cost-index>100.00</strong><small>Index · starts at 100</small></article>
+      </div>
+      <section class="panel active-event-panel" aria-live="polite">
+        <div class="event-panel-heading"><div><span class="eyebrow">Economic events engine · <span data-event-count>Ready for scenario 1 of 20</span></span><h3 id="event-engine-title" data-event-title>Advance the market to meet your first scenario</h3></div><span class="event-category" data-event-category>Fictional simulation</span></div>
+        <p class="event-description" data-event-description>Each market refresh introduces a fictional economic pattern. See how it affects stocks, cash purchasing power, real estate, and everyday costs.</p>
+        <div class="event-impact-grid">
+          <div><span>Stocks</span><strong data-event-stocks>—</strong></div>
+          <div><span>Cash purchasing power</span><strong data-event-cash>—</strong></div>
+          <div><span>Real estate</span><strong data-event-housing>—</strong></div>
+          <div><span>Living costs</span><strong data-event-living-costs>—</strong></div>
+        </div>
+        <div class="event-lesson"><span class="eyebrow">Investor lesson</span><p data-event-lesson>Economic conditions can affect assets differently. Use the simulator to explore trade-offs rather than predict the next move.</p></div>
+        <div class="event-decision">
+          <strong>What would you focus on next?</strong>
+          <div class="decision-actions"><button class="secondary" type="button" data-event-choice="plan">Stay focused on my plan</button><button class="secondary" type="button" data-event-choice="risk">Review portfolio risk</button><button class="secondary" type="button" data-event-choice="learn">Pause and learn more</button></div>
+          <p data-decision-feedback aria-live="polite">Choose a reflection to see a learning prompt. There is no single right answer.</p>
+        </div>
+      </section>
+      <details class="event-library">
+        <summary>Browse all 20 fictional economic scenarios</summary>
+        <p class="panel-intro">The scenarios are invented teaching examples, not accounts of real places, companies, or events. Indexes describe simulated changes, not predictions.</p>
+        <div class="event-library-grid" data-event-library></div>
+      </details>
+    </section>
 
     <div class="simulator-columns">
       <section class="panel market-panel" aria-labelledby="stocks-title">
@@ -75,7 +104,7 @@
       <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Date and time</th><th scope="col">Action</th><th scope="col">Stock</th><th scope="col">Shares</th><th scope="col">Price</th><th scope="col">Total</th></tr></thead><tbody data-transaction-rows></tbody></table></div>
       <p class="table-empty" data-history-empty>No trades yet. Your practice starts whenever you’re ready.</p>
     </section>
-    <p class="simulator-disclaimer">Educational simulation only. Stock prices are randomly generated for practice and do not represent actual or historical market prices. This tool is not investment advice, and simulated results do not predict real-world performance.</p>
+    <p class="simulator-disclaimer">Educational simulation only. Stock prices and economic scenarios are fictional and do not represent actual or historical market data. Cash balance is nominal; the separate purchasing-power index is illustrative and does not change your cash balance. This tool is not investment advice, and simulated results do not predict real-world performance.</p>
   </section>
 
   <section class="section benefits learning-section">
