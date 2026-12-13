@@ -156,12 +156,60 @@
   const simulator = document.querySelector("[data-simulator]");
   if (simulator) {
     const stocks = {
-      AAPL: { name: "Apple", price: 192.53 },
-      MSFT: { name: "Microsoft", price: 417.88 },
-      NVDA: { name: "Nvidia", price: 118.42 },
-      TSLA: { name: "Tesla", price: 248.50 },
-      AMZN: { name: "Amazon", price: 186.21 },
-      GOOGL: { name: "Google", price: 174.35 }
+      NTS: {
+        name: "NovaTech Systems",
+        industry: "Technology",
+        price: 142.35,
+        description: "A fictional technology business building data-management tools and computing modules for growing organizations.",
+        summary: "Earns revenue from software subscriptions and sales of specialized computing equipment.",
+        risk: "High",
+        growthPotential: "High"
+      },
+      GCE: {
+        name: "GreenCore Energy",
+        industry: "Renewable Energy",
+        price: 84.72,
+        description: "A fictional clean-energy developer focused on renewable power projects and grid-scale storage.",
+        summary: "Builds and operates energy installations, with results shaped by project costs, financing, and changing power demand.",
+        risk: "High",
+        growthPotential: "High"
+      },
+      HRG: {
+        name: "Horizon Retail Group",
+        industry: "Consumer Retail",
+        price: 63.18,
+        description: "A fictional retailer serving households through neighborhood shops and an online storefront.",
+        summary: "Sells everyday goods and apparel, with performance linked to customer spending, inventory, and operating costs.",
+        risk: "Moderate",
+        growthPotential: "Moderate"
+      },
+      SLG: {
+        name: "SkyLink Logistics",
+        industry: "Transportation",
+        price: 97.40,
+        description: "A fictional transportation company moving freight through regional delivery and warehousing networks.",
+        summary: "Coordinates shipments and storage for business customers; fuel, labor, and shipment volumes affect margins.",
+        risk: "Moderate",
+        growthPotential: "Moderate"
+      },
+      TIW: {
+        name: "Titan Industrial Works",
+        industry: "Manufacturing",
+        price: 121.65,
+        description: "A fictional manufacturer of industrial motors, precision tools, and durable production equipment.",
+        summary: "Sells equipment and replacement parts to factories, with demand influenced by investment and production cycles.",
+        risk: "Moderate",
+        growthPotential: "Moderate"
+      },
+      AHS: {
+        name: "Apex Health Solutions",
+        industry: "Healthcare",
+        price: 76.28,
+        description: "A fictional healthcare business developing diagnostic equipment and remote patient-monitoring services.",
+        summary: "Combines device sales with recurring service contracts; product adoption, research costs, and approvals shape results.",
+        risk: "High",
+        growthPotential: "High"
+      }
     };
     const economicEvents = [
       { title: "The Mirrored Ledger", category: "Asset bubble", description: "Crowds chase a fashionable store of value because recent prices keep rising. Buyers borrow more and begin treating yesterday's gains as proof of tomorrow's.", stockShock: 5, cashShock: -1.2, housingShock: 2.5, livingCostShock: 1.2, stocks: "Optimism lifts broad share prices, but valuations grow more fragile.", cash: "Rising prices modestly erode what idle cash can buy.", realEstate: "Easy optimism spills into property demand.", livingCosts: "Popular goods and services become a little more expensive.", lesson: "A rising price is not the same as a rising underlying value. Notice leverage and concentration before a crowd gets carried away." },
@@ -186,8 +234,10 @@
       { title: "The Second-Hand Rally", category: "Asset bubble", description: "After a period of falling prices, buyers return quickly to assets that feel familiar. Excitement builds faster than evidence about future earnings.", stockShock: 5.5, cashShock: -0.7, housingShock: 2, livingCostShock: 0.9, stocks: "Renewed enthusiasm lifts simulated share prices.", cash: "Recovering asset prices slightly reduce cash's relative purchasing power.", realEstate: "Buyer interest lifts the housing index modestly.", livingCosts: "Demand adds mild pressure to popular services.", lesson: "A recovery can be real while some prices still run ahead of fundamentals. Compare expectations with evidence and your own risk tolerance." }
     ];
     const storageKey = "finance-tools-investment-simulator";
+    const marketVersion = 2;
     const initialPrices = Object.fromEntries(Object.entries(stocks).map(([ticker, stock]) => [ticker, stock.price]));
     const freshState = () => ({
+      marketVersion,
       cash: 100000,
       holdings: {},
       prices: { ...initialPrices },
@@ -206,6 +256,7 @@
     const tradeError = simulator.querySelector("[data-trade-error]");
     const tradeStatus = simulator.querySelector("[data-trade-status]");
     let storageAvailable = true;
+    let migrationRequired = false;
     let state = freshState();
     const validAmount = (value) => Number.isFinite(value) && value >= 0;
     const readState = () => {
@@ -223,6 +274,11 @@
         const parsed = JSON.parse(saved);
         if (!parsed || !validAmount(parsed.cash) || !parsed.holdings || !parsed.prices || !parsed.previousPrices || !Number.isInteger(parsed.marketDay) || parsed.marketDay < 1 || !Array.isArray(parsed.transactions)) {
           throw new Error("Saved simulator data has an invalid format.");
+        }
+        if (parsed.marketVersion !== marketVersion) {
+          state = freshState();
+          migrationRequired = true;
+          return;
         }
         const eventIndex = parsed.eventIndex ?? -1;
         const cashPowerIndex = parsed.cashPowerIndex ?? 100;
@@ -266,7 +322,7 @@
       if (!storageAvailable) return false;
       try {
         localStorage.setItem(storageKey, JSON.stringify(state));
-        storageStatus.textContent = "Your portfolio is saved in this browser only. Prices are illustrative—not live quotes.";
+        storageStatus.textContent = "Your fictional portfolio is saved in this browser only. Prices are simulated.";
         return true;
       } catch (error) {
         storageAvailable = false;
@@ -281,6 +337,42 @@
     const movementClass = (value) => value > 0 ? "is-positive" : value < 0 ? "is-negative" : "is-neutral";
     const formatImpact = (value) => `${value > 0 ? "+" : ""}${value.toFixed(1)}%`;
     const stockName = (ticker) => `${stocks[ticker].name} (${ticker})`;
+    const addCompanyCell = (row, ticker) => {
+      const stock = stocks[ticker];
+      const cell = document.createElement("td");
+      cell.className = "company-profile-cell";
+      const name = document.createElement("strong");
+      name.className = "company-name";
+      name.textContent = stock.name;
+      const symbol = document.createElement("span");
+      symbol.className = "company-meta";
+      symbol.textContent = `${ticker} · Fictional share code`;
+      const industry = document.createElement("span");
+      industry.className = "company-industry";
+      industry.textContent = stock.industry;
+      const details = document.createElement("details");
+      details.className = "company-profile-details";
+      const summary = document.createElement("summary");
+      summary.textContent = "Company profile";
+      const description = document.createElement("p");
+      description.textContent = stock.description;
+      const business = document.createElement("p");
+      business.textContent = `Business summary: ${stock.summary}`;
+      const ratings = document.createElement("dl");
+      ratings.className = "company-ratings";
+      [["Risk level", stock.risk], ["Growth potential", stock.growthPotential]].forEach(([label, value]) => {
+        const row = document.createElement("div");
+        const term = document.createElement("dt");
+        term.textContent = label;
+        const description = document.createElement("dd");
+        description.textContent = value;
+        row.append(term, description);
+        ratings.append(row);
+      });
+      details.append(summary, description, business, ratings);
+      cell.append(name, symbol, industry, details);
+      row.append(cell);
+    };
     const updateEventDisplay = () => {
       simulator.querySelector("[data-cash-power-index]").textContent = state.cashPowerIndex.toFixed(2);
       simulator.querySelector("[data-housing-index]").textContent = state.housingIndex.toFixed(2);
@@ -369,7 +461,7 @@
       const dailyMovements = Object.keys(stocks).map((ticker) => ({ ticker, change: movementPercent(ticker) }));
       dailyMovements.forEach(({ ticker, change }) => {
         const row = document.createElement("tr");
-        addCell(row, stockName(ticker), "company-cell");
+        addCompanyCell(row, ticker);
         addCell(row, money(state.prices[ticker]));
         addCell(row, `${change > 0 ? "+" : ""}${change.toFixed(2)}%`, movementClass(change));
         addCell(row, String(state.holdings[ticker]?.shares || 0));
@@ -432,12 +524,16 @@
     Object.entries(stocks).forEach(([ticker, stock]) => {
       const option = document.createElement("option");
       option.value = ticker;
-      option.textContent = `${stock.name} (${ticker})`;
+      option.textContent = `${stock.name} (${ticker}) · ${stock.industry}`;
       stockSelect.append(option);
     });
     renderEventLibrary();
     readState();
     render();
+    if (migrationRequired && saveState()) {
+      storageStatus.textContent = "The market now features fictional companies. A new $100,000 portfolio is ready; previous holdings were not transferred.";
+      tradeStatus.textContent = "The fictional market has launched. Your previous practice holdings were not transferred.";
+    }
     tradeForm.addEventListener("input", updateOrderEstimate);
     tradeForm.addEventListener("change", updateOrderEstimate);
     tradeForm.addEventListener("submit", (event) => {

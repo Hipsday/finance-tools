@@ -212,6 +212,19 @@ h2 { font-size:clamp(1.75rem,3vw,2.45rem); margin:0 0 14px; } h3 { font-size:1.2
 .event-library-impacts dt { font-size:.73rem; font-weight:800; }
 .event-library-impacts dd { color:var(--muted); font-size:.74rem; margin:3px 0 0; }
 .event-library-card .event-library-lesson { border-top:1px solid var(--line); margin-bottom:0; padding-top:10px; }
+.fictional-market-notice { background:var(--surface-alt); border-left:3px solid var(--green); border-radius:0 10px 10px 0; color:var(--muted); font-size:.86rem; margin:-6px 0 18px; padding:11px 14px; }
+.fictional-market-notice strong { color:var(--text); }
+.company-profile-cell { min-width:240px; vertical-align:top; white-space:normal; }
+.company-name,.company-meta,.company-industry { display:block; }
+.company-name { color:var(--text); font-weight:800; }
+.company-meta { color:var(--muted); font-size:.72rem; font-weight:600; margin-top:1px; }
+.company-industry { color:var(--green); font-size:.76rem; font-weight:750; margin-top:4px; }
+.company-profile-details { margin-top:8px; }
+.company-profile-details summary { color:var(--green); cursor:pointer; font-size:.75rem; font-weight:750; }
+.company-profile-details p { color:var(--muted); font-size:.76rem; font-weight:400; margin:7px 0; white-space:normal; }
+.company-ratings { background:var(--surface-alt); border-radius:8px; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0 0; padding:9px; }
+.company-ratings dt { color:var(--muted); font-size:.67rem; }
+.company-ratings dd { color:var(--text); font-size:.75rem; font-weight:800; margin:2px 0 0; }
 @media(max-width:900px) {
  .event-impact-grid { grid-template-columns:repeat(2,1fr); }
 }
