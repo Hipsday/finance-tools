@@ -1,0 +1,117 @@
+.arena-warning { margin-top:28px; padding:24px 28px; border:2px solid #c44536; border-radius:18px; background:#fff3ef; color:#4c211c; box-shadow:0 12px 32px rgba(111,38,27,.12); }
+.arena-warning h1 { max-width:none; margin:0 0 14px; color:#8f251b; font-size:clamp(1.35rem,3vw,2rem); letter-spacing:-.025em; }
+.arena-warning p { margin:5px 0; font-weight:600; }
+[data-theme="dark"] .arena-warning { background:#351f1d; border-color:#bf6b5c; color:#f8e6e2; }
+[data-theme="dark"] .arena-warning h1 { color:#ffb4a7; }
+.arena-hero { padding-top:34px; padding-bottom:18px; }
+.arena-hero h2 { max-width:860px; font-size:clamp(2rem,4vw,3rem); margin:12px 0; }
+.arena-nav { display:flex; flex-wrap:wrap; gap:9px; margin-top:20px; }
+.arena-nav a { padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); font-size:.84rem; font-weight:750; }
+.arena-section { padding-top:38px; padding-bottom:34px; scroll-margin-top:96px; }
+.section-heading { max-width:780px; margin-bottom:22px; }
+.section-heading h2 { margin:7px 0; }
+.section-heading p { color:var(--muted); margin:0; }
+.arena-path-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.arena-path-card { height:100%; min-height:242px; align-items:flex-start; flex-direction:column; justify-content:flex-start; padding:20px; border:1px solid var(--line); background:var(--surface); color:var(--text); text-align:left; box-shadow:var(--shadow); }
+.arena-path-card:hover,.arena-path-card.selected { border-color:var(--green); background:var(--surface-alt); color:var(--text); }
+.arena-path-card[aria-pressed="true"] { outline:3px solid color-mix(in srgb,var(--green) 35%,transparent); }
+.path-icon { font-size:1.55rem; }
+.arena-path-card strong { display:block; font-size:1.02rem; }
+.arena-path-card > span:not(.path-icon) { color:var(--muted); font-size:.86rem; line-height:1.5; }
+.arena-path-card .path-action { margin-top:auto; padding-top:12px; color:var(--green)!important; font-weight:800; }
+.arena-status { min-height:1.6em; color:var(--muted); font-size:.9rem; margin:14px 0 0; }
+.game-grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(250px,.65fr); align-items:start; gap:16px; }
+.chart-panel,.score-panel,.risk-scenario { padding:22px; }
+.chart-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+.chart-heading h3 { margin:10px 0 0!important; }
+.chart-price { text-align:right; }
+.chart-price span,.chart-price strong { display:block; }
+.chart-price span { color:var(--muted); font-size:.72rem; }
+.chart-price strong { font-variant-numeric:tabular-nums; font-size:1.2rem; }
+.market-pill { display:inline-block; padding:4px 9px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:.68rem; font-weight:850; letter-spacing:.055em; }
+.chart-caption { min-height:2.9em; margin:12px 0; color:var(--muted); font-size:.85rem; }
+.chart-frame { overflow:hidden; padding:10px 6px 0; border:1px solid var(--line); border-radius:13px; background:var(--bg); }
+.kline-chart { display:block; width:100%; min-height:200px; }
+.chart-gridline { stroke:var(--line); stroke-width:1; stroke-dasharray:3 5; }
+.chart-axis-label { fill:var(--muted); font:11px ui-sans-serif,system-ui,sans-serif; }
+.candle-wick { stroke-width:2; }
+.candle-body { stroke-width:1; }
+.candle-rise .candle-wick,.candle-rise .candle-body { stroke:#198253; }
+.candle-rise .candle-body { fill:#43b77e; }
+.candle-fall .candle-wick,.candle-fall .candle-body { stroke:#bc443c; }
+.candle-fall .candle-body { fill:#e27569; }
+.chart-legend { display:flex; flex-wrap:wrap; gap:8px 17px; margin:10px 0; color:var(--muted); font-size:.73rem; }
+.chart-legend span { display:inline-flex; align-items:center; gap:6px; }
+.candle-key { width:10px; height:10px; border-radius:2px; }
+.candle-up { background:#43b77e; }.candle-down { background:#e27569; }
+.chart-controls { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.chart-controls button { min-height:40px; padding:0 13px; font-size:.83rem; }
+.chart-controls button:disabled { cursor:not-allowed; opacity:.5; transform:none; }
+.game-feedback { min-height:1.6em; margin:12px 0 0; color:var(--muted); font-size:.85rem; }
+.decision-explanation { margin-top:14px; padding:15px; border-left:3px solid var(--green); border-radius:0 11px 11px 0; background:var(--surface-alt); }
+.decision-explanation strong { font-size:.86rem; }
+.decision-explanation p { margin:3px 0 10px; color:var(--muted); font-size:.82rem; }
+.decision-explanation p:last-child { margin-bottom:0; }
+.chart-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:13px; color:var(--muted); font-size:.75rem; }
+.text-button { min-height:34px; padding:0 10px; border:1px solid var(--line); background:var(--surface); color:var(--text); font-size:.77rem; }
+.text-button:hover { background:var(--surface-alt); color:var(--text); }
+.score-panel { position:sticky; top:94px; }
+.score-panel h3 { margin:8px 0; }
+.score-note,.risk-reminder { color:var(--muted); font-size:.81rem; }
+.score-list { margin:16px 0; }
+.score-list div { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
+.score-list dt { color:var(--muted); font-size:.82rem; }
+.score-list dd { margin:0; font-weight:800; font-variant-numeric:tabular-nums; }
+.risk-reminder { padding:12px; border-radius:10px; background:var(--surface-alt); }
+.risk-section { padding-top:48px; }
+.risk-warning { padding:15px 18px; border:1px solid #d99a55; border-left:5px solid #bd6b14; border-radius:12px; background:#fff6e8; color:#54350f; font-size:.88rem; }
+[data-theme="dark"] .risk-warning { background:#33291c; color:#f8e8ce; border-color:#a67637; }
+.risk-layout { display:grid; grid-template-columns:minmax(190px,.45fr) minmax(0,1.55fr); gap:15px; margin-top:15px; }
+.risk-product-list { display:grid; align-content:start; gap:8px; }
+.risk-product-list button { justify-content:flex-start; min-height:44px; padding:8px 13px; border:1px solid var(--line); background:var(--surface); color:var(--text); text-align:left; }
+.risk-product-list button:hover,.risk-product-list button.selected { background:var(--surface-alt); color:var(--text); border-color:var(--green); }
+.risk-product-list button[aria-pressed="true"] { box-shadow:inset 4px 0 var(--green); }
+.risk-scenario h3 { margin:12px 0 8px!important; }
+.risk-scenario > p { color:var(--muted); font-size:.88rem; }
+.risk-example { margin:14px 0; padding:15px; border-radius:12px; background:var(--surface-alt); font-size:.88rem; }
+.risk-example strong { display:block; margin-bottom:5px; }
+.risk-warning-inline { margin-top:18px; font-size:.81rem; }
+.risk-focus { border-radius:18px; background:color-mix(in srgb,var(--surface-alt) 65%,transparent); }
+.achievement-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.achievement { display:flex; align-items:flex-start; gap:12px; padding:15px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+.achievement > span { font-size:1.4rem; filter:grayscale(1); }
+.achievement.unlocked { border-color:color-mix(in srgb,var(--green) 55%,var(--line)); background:var(--surface-alt); }
+.achievement.unlocked > span { filter:none; }
+.achievement h3 { margin:0 0 4px; font-size:.94rem; }
+.achievement p { margin:0; color:var(--muted); font-size:.75rem; line-height:1.45; }
+.achievement strong { flex:0 0 auto; margin-left:auto; color:var(--muted); font-size:.65rem; text-transform:uppercase; }
+.achievement.unlocked strong { color:var(--green); }
+.achievement-note { color:var(--muted); font-size:.78rem; }
+.arena-section[hidden] { display:none; }
+@media(max-width:900px) {
+  .arena-path-grid { grid-template-columns:repeat(2,1fr); }
+  .game-grid { grid-template-columns:1fr; }
+  .score-panel { position:static; }
+  .score-list { display:grid; grid-template-columns:repeat(2,1fr); column-gap:18px; }
+  .risk-layout { grid-template-columns:1fr; }
+  .risk-product-list { grid-template-columns:repeat(3,1fr); }
+  .risk-product-list button { justify-content:center; text-align:center; }
+  .achievement-grid { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:580px) {
+  .arena-warning { margin-top:16px; padding:18px; }
+  .arena-warning p { font-size:.88rem; }
+  .arena-hero { padding-top:25px; }
+  .arena-hero h2 { font-size:2rem; }
+  .arena-section { padding-top:28px; }
+  .arena-path-grid,.achievement-grid { grid-template-columns:1fr; }
+  .arena-path-card { min-height:0; }
+  .chart-panel,.score-panel,.risk-scenario { padding:17px 14px; }
+  .chart-heading { flex-direction:column; }
+  .chart-price { text-align:left; }
+  .kline-chart { min-height:160px; }
+  .chart-controls button { flex:1 1 43%; }
+  .score-list { grid-template-columns:1fr; }
+  .risk-product-list { grid-template-columns:1fr 1fr; }
+  .risk-product-list button { padding:8px; font-size:.8rem; }
+}

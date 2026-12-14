@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice reading fictional K-line charts and learn about market risk in the Market Survival Arena, a financial education game.">
+  <meta name="theme-color" content="#f5f8f6">
+  <title>Market Survival Arena | Finance Tools</title>
+  <link rel="canonical" href="https://hipsday.github.io/finance-tools/market-survival-arena/">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./arena.css">
+  <script defer src="../app.js"></script>
+  <script defer src="./arena.js"></script>
+</head>
+<body>
+<header class="site-header"><nav class="container nav" aria-label="Main navigation">
+  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">F</span> Finance Tools</a>
+  <div class="nav-links" data-nav-links><a href="../#calculators">Calculators</a><a href="../investment-learning-center/">Investment Learning Center</a><a href="./" aria-current="page">Market Survival Arena</a><a href="../blog/">Blog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></div>
+  <div class="nav-actions"><button class="theme-toggle" data-theme-toggle aria-label="Switch color theme" type="button">☾</button><button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-label="Open navigation" type="button">☰</button></div>
+</nav></header>
+<main>
+  <section class="container arena-warning" role="note" aria-labelledby="warning-title">
+    <h1 id="warning-title">⚠️ EDUCATIONAL GAME ONLY ⚠️</h1>
+    <p>This is a fictional financial learning game.</p>
+    <p>All companies, charts, prices, assets, leverage products, events and market conditions are simulated.</p>
+    <p>No real market data is used.</p>
+    <p>No financial advice is provided.</p>
+    <p>This is not a brokerage platform.</p>
+    <p>Do not use any game results for real-world investment decisions.</p>
+  </section>
+
+  <section class="container page-hero arena-hero">
+    <div class="breadcrumbs"><a href="../">Home</a> / Market Survival Arena</div>
+    <span class="eyebrow">A separate learning game · No real money</span>
+    <h2>Learn to read the market without risking a cent.</h2>
+    <p class="lead">Explore made-up K-line charts, make practice decisions, and see how uncertainty and risk can shape a story. There is no perfect move to find.</p>
+    <div class="arena-nav"><a href="#choose-path">Choose a learning path</a><a href="#chart-game">K-line practice</a><a href="#risk-lab">Risk laboratory</a><a href="#achievements">Achievements</a></div>
+  </section>
+
+  <section class="container arena-section" id="choose-path" aria-labelledby="path-title">
+    <div class="section-heading"><span class="eyebrow">Start where you are</span><h2 id="path-title">Choose a learning path</h2><p>Each path is a different lens for learning—not a recommendation or a trading style to copy.</p></div>
+    <div class="arena-path-grid" role="group" aria-label="Choose a learning path">
+      <button class="arena-path-card" type="button" data-path="beginner" aria-pressed="false">
+        <span class="path-icon" aria-hidden="true">🌱</span><strong>Beginner Investor</strong>
+        <span>Learn what each candle shows, how prices can move both ways, and why patience and uncertainty matter.</span><span class="path-action">Start gentle chart practice →</span>
+      </button>
+      <button class="arena-path-card" type="button" data-path="swing" aria-pressed="false">
+        <span class="path-icon" aria-hidden="true">🌊</span><strong>Swing Trader</strong>
+        <span>Study fictional multi-candle patterns, changing momentum, and the risk of drawing conclusions from a small sample.</span><span class="path-action">Explore changing patterns →</span>
+      </button>
+      <button class="arena-path-card" type="button" data-path="active" aria-pressed="false">
+        <span class="path-icon" aria-hidden="true">🔎</span><strong>Active Trader</strong>
+        <span>Notice how noisy, fast-moving charts can challenge attention, consistency, and decision-making under uncertainty.</span><span class="path-action">Explore a noisier chart →</span>
+      </button>
+      <button class="arena-path-card" type="button" data-path="risk" aria-pressed="false">
+        <span class="path-icon" aria-hidden="true">🧪</span><strong>Risk Laboratory</strong>
+        <span>Explore simplified downside scenarios for leverage products without making a trade or choosing a direction.</span><span class="path-action">Open the risk lab →</span>
+      </button>
+    </div>
+    <p class="arena-status" data-path-status role="status" aria-live="polite">Choose a path to begin. Your progress lasts only for this visit.</p>
+  </section>
+
+  <section class="container arena-section" id="chart-game" data-game-section aria-labelledby="chart-title">
+    <div class="section-heading"><span class="eyebrow">Fictional chart practice</span><h2 id="chart-title">K-line learning round</h2><p>Read the candles as clues, not promises. Every chart and price is invented for this exercise.</p></div>
+    <div class="game-grid">
+      <div class="panel chart-panel">
+        <div class="chart-heading"><div><span class="market-pill">SIMULATED · FICTIONAL</span><h3 data-chart-name>Choose a path to reveal a chart</h3></div><div class="chart-price"><span>Latest fictional close</span><strong data-current-price>—</strong></div></div>
+        <p class="chart-caption" data-chart-caption>Select a learning path above to begin. No real market data is displayed.</p>
+        <div class="chart-frame">
+          <svg class="kline-chart" data-kline-chart viewBox="0 0 720 300" role="img" aria-label="Fictional candlestick chart will appear after you choose a path"></svg>
+        </div>
+        <div class="chart-legend"><span><i class="candle-key candle-up"></i>Close above open</span><span><i class="candle-key candle-down"></i>Close below open</span><span>Wicks show the fictional high and low</span></div>
+        <div class="chart-controls">
+          <button type="button" data-decision="buy" disabled>Buy 1 practice unit</button>
+          <button type="button" class="secondary" data-decision="sell" disabled>Sell 1 practice unit</button>
+          <button type="button" class="secondary" data-decision="hold" disabled>Hold / observe</button>
+        </div>
+        <p class="game-feedback" data-game-feedback role="status" aria-live="polite">Your practice round will begin when you choose one of the first three paths.</p>
+        <div class="decision-explanation" data-decision-explanation hidden></div>
+        <div class="chart-footer"><span data-candle-count>0 candles revealed</span><button class="text-button" type="button" data-reset-game>Start over</button></div>
+      </div>
+      <aside class="panel score-panel" aria-label="Practice round summary">
+        <span class="eyebrow">Practice-only scorecard</span><h3>Your learning round</h3>
+        <p class="score-note">Virtual credits are only for explaining how a position changes. They have no cash value.</p>
+        <dl class="score-list">
+          <div><dt>Practice credits</dt><dd data-cash>$1,000</dd></div>
+          <div><dt>Practice units</dt><dd data-units>0</dd></div>
+          <div><dt>Simulated position change</dt><dd data-pnl>—</dd></div>
+          <div><dt>Learning decisions</dt><dd data-decisions>0</dd></div>
+        </dl>
+        <p class="risk-reminder">A simulated gain does not mean a decision was safe or that the outcome could be repeated. Losses are possible in real markets.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="container arena-section risk-section" id="risk-lab" aria-labelledby="risk-title">
+    <div class="section-heading"><span class="eyebrow">Understand before you act</span><h2 id="risk-title">Risk Laboratory</h2><p>Small, simplified examples help illustrate how losses can grow. These are not realistic forecasts or instructions for using a product.</p></div>
+    <div class="risk-warning" role="note"><strong>Risk warning:</strong> Margin, futures, options, CFDs, and leveraged products can cause rapid losses. Some may result in losses beyond an initial deposit. This lab only illustrates selected risks; it does not make these products suitable or safe.</div>
+    <div class="risk-layout">
+      <div class="risk-product-list" role="group" aria-label="Choose a fictional risk scenario">
+        <button type="button" data-product="margin" aria-pressed="false">Margin Trading</button>
+        <button type="button" data-product="futures" aria-pressed="false">Futures</button>
+        <button type="button" data-product="options" aria-pressed="false">Options</button>
+        <button type="button" data-product="cfds" aria-pressed="false">CFDs</button>
+        <button type="button" data-product="leveraged" aria-pressed="false">Leveraged Products</button>
+      </div>
+      <article class="panel risk-scenario" aria-live="polite" aria-labelledby="risk-scenario-title">
+        <span class="market-pill">SIMULATED DOWNSIDE EXAMPLE</span>
+        <h3 id="risk-scenario-title">Choose a product to inspect a risk</h3>
+        <p data-risk-description>Each scenario uses invented numbers and deliberately focuses on a possible downside. Select any product to see its simplified example.</p>
+        <div class="risk-example" data-risk-example hidden></div>
+        <div class="risk-warning risk-warning-inline"><strong>Always remember:</strong> this is not financial advice, not a forecast, and not a complete account of product risks. Real losses may differ and can be greater.</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="container arena-section" id="achievements" aria-labelledby="achievement-title">
+    <div class="section-heading"><span class="eyebrow">Progress through learning</span><h2 id="achievement-title">Achievements</h2><p>Badges recognize exploration and reflection—not profit, speed, or taking more risk.</p></div>
+    <div class="achievement-grid" aria-live="polite">
+      <article class="achievement" data-achievement="trade"><span aria-hidden="true">🪙</span><div><h3>First Trade</h3><p>Complete your first valid practice buy or sell.</p></div><strong>Locked</strong></article>
+      <article class="achievement" data-achievement="profit"><span aria-hidden="true">🧭</span><div><h3>First Profit</h3><p>Notice one realized gain in the fictional exercise; this is not a measure of skill.</p></div><strong>Locked</strong></article>
+      <article class="achievement" data-achievement="student"><span aria-hidden="true">🕯️</span><div><h3>K-Line Student</h3><p>Make three chart decisions and review what followed.</p></div><strong>Locked</strong></article>
+      <article class="achievement" data-achievement="risk"><span aria-hidden="true">🛡️</span><div><h3>Risk Manager</h3><p>Explore all five downside examples in the Risk Laboratory.</p></div><strong>Locked</strong></article>
+      <article class="achievement" data-achievement="survivor"><span aria-hidden="true">🏁</span><div><h3>Market Survivor</h3><p>Complete a fictional chart round and review its uncertainty.</p></div><strong>Locked</strong></article>
+      <article class="achievement" data-achievement="explorer"><span aria-hidden="true">🗺️</span><div><h3>Financial Freedom Explorer</h3><p>Explore a learning path in this separate financial education game.</p></div><strong>Locked</strong></article>
+    </div>
+    <p class="achievement-note">Achievements reset when you refresh or leave this page. No activity or personal information is sent to a server.</p>
+  </section>
+  <section class="container article-section"><article class="content-copy"><h2>Learn from the process, not the outcome</h2><p>A candlestick records fictional open, high, low, and close prices for one interval. A pattern may look meaningful after it appears, but a small chart cannot tell you what happens next. The practice actions here are a way to ask questions, not a guide to real trading.</p><p>Leverage can magnify losses as well as gains, and products can have fees, expiry, forced liquidation, complex terms, and other risks omitted from these toy examples. Real markets are uncertain and can behave differently from any simulation.</p></article></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid">
+  <div class="footer-about"><a class="brand" href="../"><span class="brand-mark">F</span> Finance Tools</a><p>Free, friendly calculators for a clearer view of your money and the choices ahead.</p></div>
+  <div class="footer-column"><h3>Calculators</h3><a href="../calculators/compound-interest/">Compound interest</a><a href="../calculators/savings-goal/">Savings goal</a><a href="../calculators/emergency-fund/">Emergency fund</a><a href="../calculators/retirement/">Retirement</a></div>
+  <div class="footer-column"><h3>Resources</h3><a href="../investment-learning-center/">Investment Learning Center</a><a href="./">Market Survival Arena</a><a href="../blog/">Blog</a><a href="../about.html">About us</a><a href="../contact.html">Contact</a></div>
+  <div class="footer-column"><h3>Legal</h3><a href="../privacy.html">Privacy policy</a><a href="../privacy.html#disclaimer">Financial disclaimer</a></div>
+</div><div class="footer-bottom"><span>© <span data-year>2026</span> Finance Tools. All rights reserved.</span><span>For education only. Not financial advice.</span></div></div></footer>
+</body>
+</html>
