@@ -53,7 +53,7 @@
           <div class="panel-title-row"><div><span class="eyebrow">Know your whole picture</span><h3 id="journey-metrics-title">Financial Health Snapshot</h3></div></div>
           <div class="journey-key-metrics">
             <article><span>Risk Score</span><strong data-risk-score>20/100</strong><small data-risk-detail>Lower modeled risk is better</small></article>
-            <article><span>Financial Freedom Progress</span><strong data-freedom-progress>0%</strong><progress class="freedom-progress" data-freedom-progress-bar max="100" value="0" aria-label="Financial freedom progress toward covering monthly essentials"></progress><small data-freedom-detail>$0 of monthly essentials covered</small></article>
+            <article><span>Financial Freedom Progress</span><strong data-freedom-progress>0%</strong><progress class="freedom-progress" data-freedom-progress-bar max="100" value="0" aria-label="Financial freedom progress toward covering monthly expenses"></progress><small data-freedom-detail>$0 of monthly expenses covered</small></article>
             <article><span>Economic challenges survived</span><strong data-challenges-survived>0</strong><small data-challenges-faced>0 challenges faced</small></article>
           </div>
           <div class="emergency-progress-block"><div class="journey-progress-heading"><span>Emergency Fund Progress</span><strong data-emergency-progress-label>$0 of $12,000</strong></div><progress class="journey-progress" data-emergency-progress max="12000" value="0" aria-label="Emergency fund progress toward $12,000"></progress></div>
@@ -64,7 +64,17 @@
             <div class="allocation-item"><div><span>Stocks</span><strong data-allocation-value="stocks">$0 · 0%</strong></div><progress max="100" value="0" data-allocation-progress="stocks" aria-label="Stock allocation"></progress></div>
             <div class="allocation-item"><div><span>Bonds</span><strong data-allocation-value="bonds">$0 · 0%</strong></div><progress max="100" value="0" data-allocation-progress="bonds" aria-label="Bond allocation"></progress></div>
             <div class="allocation-item"><div><span>Property</span><strong data-allocation-value="property">$0 · 0%</strong></div><progress max="100" value="0" data-allocation-progress="property" aria-label="Property allocation"></progress></div>
+            <div class="allocation-item"><div><span>Businesses</span><strong data-allocation-value="businesses">$0 · 0%</strong></div><progress max="100" value="0" data-allocation-progress="businesses" aria-label="Business ownership allocation"></progress></div>
+            <div class="allocation-item"><div><span>Alternative assets</span><strong data-allocation-value="alternatives">$0 · 0%</strong></div><progress max="100" value="0" data-allocation-progress="alternatives" aria-label="Alternative asset allocation"></progress></div>
+            <div class="allocation-item"><div><span>Goal savings</span><strong data-allocation-value="goalSavings">$0 · 0%</strong></div><progress max="100" value="0" data-allocation-progress="goalSavings" aria-label="Savings earmarked for goals"></progress></div>
           </div>
+          <form class="expense-form" data-expenses-form>
+            <label for="monthly-expenses">Monthly expenses used for freedom tracking</label>
+            <div><input id="monthly-expenses" name="expenses" type="number" min="1" max="1000000000" step="100" value="4000" required><button type="submit">Update</button></div>
+            <small>Changing expenses updates the financial freedom ratio and is saved on this device.</small>
+            <p class="form-error" data-expenses-error role="alert"></p>
+            <p class="status-message" data-expenses-status role="status"></p>
+          </form>
           <p class="score-method-note">Risk is a simplified educational estimate based on asset mix, fictional company labels, and any challenge debt. It is not a real-world risk assessment.</p>
         </section>
 
@@ -78,18 +88,47 @@
               <div class="wealth-action-buttons"><button type="submit" value="add">Add to fund</button><button class="secondary" type="submit" value="withdraw">Withdraw</button></div>
             </form>
             <form class="wealth-action-card" data-wealth-form="bonds">
-              <h4>Invest in bonds</h4><p>Fictional bonds pay an illustrative 4% annual coupon, estimated monthly. Their market price is held steady in this learning model.</p>
+              <h4>Legacy diversified bond pool</h4><p>Keep using this original pooled bond option. Explore the named bond products below for different modeled yields and risk levels.</p>
               <label for="bond-action-amount">Amount</label><input id="bond-action-amount" name="amount" type="number" min="1" step="100" value="5000" required>
               <div class="wealth-action-buttons"><button type="submit" value="buy">Buy bonds</button><button class="secondary" type="submit" value="sell">Sell bonds</button></div>
             </form>
             <form class="wealth-action-card" data-wealth-form="property">
-              <h4>Buy property</h4><p>Own units in a fictional property pool. Its value follows the simulated housing index and earns illustrative rent.</p>
+              <h4>Legacy property index pool</h4><p>Keep using this original pooled property option. Explore named fictional properties below for purchase prices and rental income.</p>
               <label for="property-action-amount">Amount</label><input id="property-action-amount" name="amount" type="number" min="1" step="100" value="10000" required>
               <div class="wealth-action-buttons"><button type="submit" value="buy">Buy property</button><button class="secondary" type="submit" value="sell">Sell property</button></div>
             </form>
           </div>
           <p class="form-error" data-wealth-error role="alert"></p>
           <p class="status-message" data-wealth-status role="status"></p>
+        </section>
+
+        <section class="panel asset-universe-panel" aria-labelledby="asset-universe-title">
+          <div class="panel-title-row"><div><span class="eyebrow">Beyond the stock market</span><h3 id="asset-universe-title">Fictional Asset Universe</h3></div></div>
+          <p class="panel-intro">Compare invented bonds, properties, businesses, and alternative funds. Every product is a simplified learning example—not a real financial product or recommendation.</p>
+          <div class="asset-catalog-grid" data-asset-catalog></div>
+          <form class="asset-order-form" data-asset-form>
+            <div class="field"><label for="asset-product">Choose a fictional asset</label><select id="asset-product" name="product" data-asset-select></select></div>
+            <div class="field"><label for="asset-quantity" data-asset-quantity-label>Investment amount</label><input id="asset-quantity" name="quantity" type="number" min="1" max="1000000000" step="100" value="1000" required><small data-asset-order-hint>Dollar amount for bonds and alternative funds.</small></div>
+            <div class="asset-order-actions"><button type="submit" value="buy">Buy / add</button><button class="secondary" type="submit" value="sell">Sell / withdraw</button></div>
+            <p class="form-error" data-asset-error role="alert"></p>
+            <p class="status-message" data-asset-status role="status"></p>
+          </form>
+          <h4 class="subsection-title">Your named asset holdings</h4>
+          <div class="asset-holdings-grid" data-asset-holdings></div>
+        </section>
+
+        <section class="panel dream-goals-panel" aria-labelledby="dream-goals-title">
+          <div class="panel-title-row"><div><span class="eyebrow">Choose what wealth is for</span><h3 id="dream-goals-title">Dream Goals</h3></div></div>
+          <p class="panel-intro">Pursue several goals at once. Goal funds have separate save and withdraw controls; other goals track your current net worth, assets, or passive income. Marking a goal as active never moves money.</p>
+          <div class="goal-category-grid" data-goals-dashboard></div>
+          <p class="score-method-note">Goal costs are fictional learning benchmarks, not real-world price estimates. Your active goals are saved locally.</p>
+        </section>
+
+        <section class="panel freedom-plan-panel" aria-labelledby="freedom-plan-title">
+          <div class="panel-title-row"><div><span class="eyebrow">Income compared with your costs</span><h3 id="freedom-plan-title">Financial Freedom Plan</h3></div></div>
+          <div class="freedom-plan-summary"><strong data-freedom-status>Not Yet Free</strong><span data-freedom-ratio>$0 passive income ÷ $4,000 expenses · 0%</span></div>
+          <progress class="freedom-plan-progress" data-freedom-plan-bar max="100" value="0" aria-label="Financial freedom progress based on monthly expenses"></progress>
+          <p class="panel-intro">Financial freedom progress = monthly passive income ÷ monthly expenses. A higher ratio can provide more choice, but estimates are not guaranteed and may change with market conditions.</p>
         </section>
 
         <section class="panel analysis-panel" aria-labelledby="analysis-title">
@@ -150,8 +189,8 @@
 
     <div class="simulator-columns">
       <section class="panel market-panel" aria-labelledby="stocks-title">
-        <div class="panel-title-row"><div><h3 id="stocks-title">Fictional companies</h3><p class="panel-intro">Explore six invented businesses across different industries. Open a company profile for its business summary and learning-only risk ratings.</p></div><span class="market-pill"><span class="live-dot"></span> Fictional · simulated</span></div>
-        <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Company</th><th scope="col">Price</th><th scope="col">Month change</th><th scope="col">Shares owned</th></tr></thead><tbody data-market-rows></tbody></table></div>
+        <div class="panel-title-row"><div><h3 id="stocks-title">Fictional companies</h3><p class="panel-intro">Explore invented blue chip, growth, and speculative businesses. Open a profile to compare business models and learning-only risk ratings.</p></div><span class="market-pill"><span class="live-dot"></span> Fictional · simulated</span></div>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Company</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Month change</th><th scope="col">Shares owned</th></tr></thead><tbody data-market-rows></tbody></table></div>
       </section>
 
       <section class="panel trade-panel" aria-labelledby="trade-title">
@@ -189,10 +228,14 @@
         <article class="learning-card"><span class="learning-number">02</span><h3>Think about diversification</h3><p>Different asset types can behave differently, but diversification cannot remove all risk. The simulator makes simplified assumptions and does not represent a real-world portfolio.</p></article>
         <article class="learning-card"><span class="learning-number">03</span><h3>Match risk to your goals</h3><p>Risk includes the possibility of losing money, especially over shorter periods. Consider your time horizon, ability to handle losses, and need for accessible cash.</p></article>
         <article class="learning-card"><span class="learning-number">04</span><h3>Zoom out from market moves</h3><p>A single simulated month is only a snapshot. A plan, thoughtful research, and regular review matter more than reacting to every short-term change.</p></article>
+        <article class="learning-card"><span class="learning-number">05</span><h3>Understand asset allocation</h3><p>Cash, bonds, stocks, property, businesses, and alternatives have different risks and roles. Review the allocation dashboard as your goals and time horizon change.</p></article>
+        <article class="learning-card"><span class="learning-number">06</span><h3>Build income carefully</h3><p>Dividends, bond coupons, rent, and business income are modeled estimates—not guarantees. Compare income potential with volatility, liquidity, and the chance of loss.</p></article>
+        <article class="learning-card"><span class="learning-number">07</span><h3>Let time support a plan</h3><p>Long-term wealth can come from saving consistently and staying diversified through changing conditions. A good outcome in a short simulation does not predict future results.</p></article>
+        <article class="learning-card"><span class="learning-number">08</span><h3>Define financial independence</h3><p>Compare estimated passive income with your own monthly expenses. A progress ratio is a planning lens, not a guarantee that future costs or income will stay the same.</p></article>
       </div>
     </div>
   </section>
-  <section class="container article-section"><article class="content-copy"><h2>How to use the Financial Freedom Journey</h2><p>Start with accessible emergency savings, then explore fictional stocks, bonds, and a property pool. Advance a month to experience an invented economic scenario, simulated market changes, essential expenses, and passive income. The nine stages are learning milestones, not a required real-life financial plan.</p><p>Your virtual cash, assets, progress, and stock trade history stay in local storage in this browser; clearing browser data or switching devices may remove them. No account is needed, and no trades or personal information are sent to a server. Property values and income yields use simplified assumptions and exclude costs, taxes, vacancies, and other real-world factors.</p><p>Use this as a learning tool, not a recommendation to buy or sell any investment. Real investing involves the risk of loss, and actual market behavior is more complex than this simulation.</p></article></section>
+  <section class="container article-section"><article class="content-copy"><h2>How to use the Financial Freedom Journey</h2><p>Start with accessible emergency savings, then explore fictional stocks, named bonds, properties, businesses, and alternative assets. Set monthly expenses, pursue multiple dream goals, and advance a month to experience invented economic scenarios, simulated market changes, and passive income. The nine stages are learning milestones, not a required real-life financial plan.</p><p>Your virtual cash, assets, goals, progress, and stock trade history stay in local storage in this browser; clearing browser data or switching devices may remove them. No account is needed, and no trades or personal information are sent to a server. Property values and income yields use simplified assumptions and exclude costs, taxes, vacancies, and other real-world factors.</p><p>Use this as a learning tool, not a recommendation to buy or sell any investment. Real investing involves the risk of loss, and actual market behavior is more complex than this simulation.</p></article></section>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid">
   <div class="footer-about"><a class="brand" href="../"><span class="brand-mark">F</span> Finance Tools</a><p>Free, friendly calculators for a clearer view of your money and the choices ahead.</p></div>

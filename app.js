@@ -209,8 +209,152 @@
         summary: "Combines device sales with recurring service contracts; product adoption, research costs, and approvals shape results.",
         risk: "High",
         growthPotential: "High"
+      },
+      THD: {
+        name: "Titan Holdings",
+        industry: "Blue chip",
+        category: "Blue chip",
+        price: 118.40,
+        description: "A fictional diversified holding company with a long-running record of steady operations.",
+        summary: "Combines mature service and manufacturing businesses with a focus on predictable cash flow.",
+        risk: "Low",
+        growthPotential: "Steady",
+        dividendYield: 0.035
+      },
+      EVU: {
+        name: "Evergreen Utilities",
+        industry: "Blue chip",
+        category: "Blue chip",
+        price: 76.25,
+        description: "A fictional utility provider serving several invented communities.",
+        summary: "Provides essential services with measured growth and a modeled regular dividend.",
+        risk: "Low",
+        growthPotential: "Steady",
+        dividendYield: 0.04
+      },
+      HCG: {
+        name: "Horizon Consumer Group",
+        industry: "Blue chip",
+        category: "Blue chip",
+        price: 92.10,
+        description: "A fictional consumer-goods group with a portfolio of everyday household products.",
+        summary: "Sells established products and targets consistent operations and dividend payments.",
+        risk: "Low",
+        growthPotential: "Steady",
+        dividendYield: 0.03
+      },
+      IPI: {
+        name: "IronPeak Industries",
+        industry: "Blue chip",
+        category: "Blue chip",
+        price: 134.60,
+        description: "A fictional industrial supplier serving infrastructure and manufacturing customers.",
+        summary: "Builds durable equipment and distributes a modeled dividend from mature operations.",
+        risk: "Low",
+        growthPotential: "Steady",
+        dividendYield: 0.032
+      },
+      QDY: {
+        name: "Quantum Dynamics",
+        industry: "Growth",
+        category: "Growth",
+        price: 108.75,
+        description: "A fictional research-led engineering firm working on advanced computing tools.",
+        summary: "Invests heavily in development, creating higher growth potential alongside greater uncertainty.",
+        risk: "High",
+        growthPotential: "High"
+      },
+      SKM: {
+        name: "SkyLink Mobility",
+        industry: "Growth",
+        category: "Growth",
+        price: 68.90,
+        description: "A fictional mobility network developing new transport and fleet systems.",
+        summary: "Growth depends on adoption, infrastructure spending, and the firm's ability to manage costs.",
+        risk: "High",
+        growthPotential: "High"
+      },
+      LFL: {
+        name: "Lunar Frontier Labs",
+        industry: "Speculative",
+        category: "Speculative",
+        price: 34.50,
+        description: "A fictional research venture exploring ambitious off-world engineering concepts.",
+        summary: "Early-stage projects may produce large gains or losses and have uncertain timelines.",
+        risk: "Very High",
+        growthPotential: "Very High"
+      },
+      VBF: {
+        name: "Vertex BioFusion",
+        industry: "Speculative",
+        category: "Speculative",
+        price: 51.20,
+        description: "A fictional early-stage laboratory developing novel synthetic biology methods.",
+        summary: "Research outcomes are uncertain and can cause large simulated price movements.",
+        risk: "Very High",
+        growthPotential: "Very High"
+      },
+      AGS: {
+        name: "Aurora Gaming Systems",
+        industry: "Speculative",
+        category: "Speculative",
+        price: 27.85,
+        description: "A fictional entertainment studio experimenting with new interactive formats.",
+        summary: "Its fortunes depend on uncertain product launches and shifting audience demand.",
+        risk: "Very High",
+        growthPotential: "Very High"
       }
     };
+    const bondProducts = {
+      stabilityBond: { name: "Stability Bond", yield: 0.03, risk: "Low", description: "Lower modeled yield with a steadier, fixed-price balance." },
+      incomeBond: { name: "Income Bond", yield: 0.05, risk: "Medium", description: "A middle modeled yield for income-focused learning." },
+      strategicBond: { name: "Strategic Bond", yield: 0.07, risk: "Medium High", description: "Higher modeled income with added issuer uncertainty." },
+      opportunityBond: { name: "Opportunity Bond", yield: 0.09, risk: "High", description: "The highest modeled yield and risk in this fictional bond set." }
+    };
+    const properties = {
+      starterApartment: { name: "Starter Apartment", price: 150000, rent: 500, risk: "Low" },
+      cityCondo: { name: "City Condo", price: 400000, rent: 1400, risk: "Medium" },
+      familyHouse: { name: "Family House", price: 800000, rent: 2500, risk: "Medium" },
+      dreamEstate: { name: "Dream Estate", price: 3000000, rent: 7000, risk: "High" }
+    };
+    const businesses = {
+      localCafe: { name: "Local Cafe Collective", price: 80000, income: 400, risk: "Medium", variable: false },
+      digitalCommerce: { name: "Digital Commerce Hub", price: 200000, income: 1000, risk: "Medium", variable: false },
+      innovationWorkshop: { name: "Innovation Workshop", price: 500000, income: 1500, risk: "High", variable: true }
+    };
+    const alternatives = {
+      rareMetals: { name: "Rare Metals Fund", risk: "High", volatility: 0.11, eventSensitivity: 0.45, description: "Can move sharply with simulated resource demand; larger gains and losses are possible." },
+      collectibleArchive: { name: "Collectible Archive Fund", risk: "Medium High", volatility: 0.07, eventSensitivity: 0.2, description: "Moderate swings tied to changing interest in fictional rare collectibles." },
+      digitalBasket: { name: "Digital Asset Basket", risk: "Very High", volatility: 0.18, eventSensitivity: 0.7, description: "The most volatile alternative here, with potential for large simulated gains or losses." },
+      vintageCollection: { name: "Vintage Collection Fund", risk: "Medium", volatility: 0.05, eventSensitivity: 0.15, description: "Lower modeled volatility with slower, uncertain changes in collectible demand." }
+    };
+    const money = (amount) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
+    const assetProducts = [
+      ...Object.entries(bondProducts).map(([id, product]) => ({ id, ...product, type: "bond", detail: `${(product.yield * 100).toFixed(0)}% modeled annual yield` })),
+      ...Object.entries(properties).map(([id, product]) => ({ id, ...product, type: "property", detail: `${money(product.price)} · ${money(product.rent)}/month rent` })),
+      ...Object.entries(businesses).map(([id, product]) => ({ id, ...product, type: "business", detail: `${money(product.price)} · ${product.variable ? "variable" : `${money(product.income)}/month`} income` })),
+      ...Object.entries(alternatives).map(([id, product]) => ({ id, ...product, type: "alternative", detail: `${product.risk} risk · simulated price swings` }))
+    ];
+    const dreamGoals = [
+      { id: "compact-car", category: "Vehicle", name: "Compact Car", target: 25000, kind: "goalFund", description: "Build a $25,000 goal fund." },
+      { id: "luxury-sedan", category: "Vehicle", name: "Luxury Sedan", target: 70000, kind: "goalFund", description: "Build a $70,000 goal fund." },
+      { id: "executive-suv", category: "Vehicle", name: "Executive SUV", target: 95000, kind: "goalFund", description: "Build a $95,000 goal fund." },
+      { id: "sports-coupe", category: "Vehicle", name: "Sports Coupe", target: 120000, kind: "goalFund", description: "Build a $120,000 goal fund." },
+      { id: "starter-home", category: "Housing", name: "Starter Apartment", target: 150000, kind: "property", description: "Own a Starter Apartment." },
+      { id: "city-condo", category: "Housing", name: "City Condo", target: 400000, kind: "property", description: "Own a City Condo." },
+      { id: "family-home", category: "Housing", name: "Family Home", target: 800000, kind: "property", description: "Own a Family House." },
+      { id: "dream-estate", category: "Housing", name: "Dream Estate", target: 3000000, kind: "property", description: "Own a Dream Estate." },
+      { id: "world-travel", category: "Lifestyle", name: "World Travel Fund", target: 30000, kind: "goalFund", description: "Build a $30,000 goal fund." },
+      { id: "start-business", category: "Lifestyle", name: "Start A Business", target: 80000, kind: "business", description: "Own a Local Cafe Collective." },
+      { id: "education-fund", category: "Lifestyle", name: "Education Fund", target: 50000, kind: "goalFund", description: "Build a $50,000 goal fund." },
+      { id: "family-security", category: "Lifestyle", name: "Family Security Fund", target: 12000, kind: "emergency", description: "Reach the emergency reserve target." },
+      { id: "first-100k", category: "Wealth", name: "First $100,000", target: 100000, kind: "netWorth", description: "Reach $100,000 net worth." },
+      { id: "net-worth-250k", category: "Wealth", name: "$250,000 Net Worth", target: 250000, kind: "netWorth", description: "Reach $250,000 net worth." },
+      { id: "net-worth-500k", category: "Wealth", name: "$500,000 Net Worth", target: 500000, kind: "netWorth", description: "Reach $500,000 net worth." },
+      { id: "millionaire", category: "Wealth", name: "Millionaire", target: 1000000, kind: "netWorth", description: "Reach $1,000,000 net worth." },
+      { id: "multi-millionaire", category: "Wealth", name: "Multi-Millionaire", target: 2000000, kind: "netWorth", description: "Reach $2,000,000 net worth." },
+      ...[500, 1000, 3000, 5000, 10000].map((target) => ({ id: `passive-${target}`, category: "Passive Income", name: `${money(target)} per Month`, target, kind: "passive", description: `Build ${money(target)} estimated passive income each month.` }))
+    ];
     const emergencyFundTarget = 12000;
     const essentialMonthlyCost = 4000;
     const challengeCost = 2500;
@@ -248,7 +392,7 @@
       { title: "The Second-Hand Rally", category: "Asset bubble", description: "After a period of falling prices, buyers return quickly to assets that feel familiar. Excitement builds faster than evidence about future earnings.", stockShock: 5.5, cashShock: -0.7, housingShock: 2, livingCostShock: 0.9, stocks: "Renewed enthusiasm lifts simulated share prices.", cash: "Recovering asset prices slightly reduce cash's relative purchasing power.", realEstate: "Buyer interest lifts the housing index modestly.", livingCosts: "Demand adds mild pressure to popular services.", lesson: "A recovery can be real while some prices still run ahead of fundamentals. Compare expectations with evidence and your own risk tolerance." }
     ];
     const storageKey = "finance-tools-investment-simulator";
-    const marketVersion = 2;
+    const marketVersion = 3;
     const initialPrices = Object.fromEntries(Object.entries(stocks).map(([ticker, stock]) => [ticker, stock.price]));
     const freshState = () => ({
       marketVersion,
@@ -263,8 +407,16 @@
       livingCostIndex: 100,
       emergencyFund: 0,
       bonds: 0,
+      bondHoldings: {},
       propertyUnits: 0,
       propertyCostBasis: 0,
+      propertyHoldings: {},
+      businessHoldings: {},
+      businessIncomeMultipliers: {},
+      alternativeHoldings: {},
+      goalFunds: {},
+      monthlyExpenses: essentialMonthlyCost,
+      activeGoals: {},
       passiveIncomeEarned: 0,
       challengesFaced: 0,
       challengesSurvived: 0,
@@ -281,6 +433,7 @@
     const tradeStatus = simulator.querySelector("[data-trade-status]");
     let storageAvailable = true;
     let migrationRequired = false;
+    let incompatibleSavedPortfolio = false;
     let state = freshState();
     const validAmount = (value) => Number.isFinite(value) && value >= 0;
     const readState = () => {
@@ -300,9 +453,13 @@
           throw new Error("Saved simulator data has an invalid format.");
         }
         if (parsed.marketVersion !== marketVersion) {
-          state = freshState();
+          if (parsed.marketVersion !== 2) {
+            state = freshState();
+            migrationRequired = true;
+            incompatibleSavedPortfolio = true;
+            return;
+          }
           migrationRequired = true;
-          return;
         }
         const eventIndex = parsed.eventIndex ?? -1;
         const cashPowerIndex = parsed.cashPowerIndex ?? 100;
@@ -317,9 +474,17 @@
         const challengesSurvived = parsed.challengesSurvived ?? 0;
         const challengeStreak = parsed.challengeStreak ?? 0;
         const challengeDebt = parsed.challengeDebt ?? 0;
+        const monthlyExpenses = parsed.monthlyExpenses ?? essentialMonthlyCost;
+        const bondHoldings = parsed.bondHoldings && typeof parsed.bondHoldings === "object" && !Array.isArray(parsed.bondHoldings) ? parsed.bondHoldings : {};
+        const propertyHoldings = parsed.propertyHoldings && typeof parsed.propertyHoldings === "object" && !Array.isArray(parsed.propertyHoldings) ? parsed.propertyHoldings : {};
+        const businessHoldings = parsed.businessHoldings && typeof parsed.businessHoldings === "object" && !Array.isArray(parsed.businessHoldings) ? parsed.businessHoldings : {};
+        const businessIncomeMultipliers = parsed.businessIncomeMultipliers && typeof parsed.businessIncomeMultipliers === "object" && !Array.isArray(parsed.businessIncomeMultipliers) ? parsed.businessIncomeMultipliers : {};
+        const alternativeHoldings = parsed.alternativeHoldings && typeof parsed.alternativeHoldings === "object" && !Array.isArray(parsed.alternativeHoldings) ? parsed.alternativeHoldings : {};
+        const goalFunds = parsed.goalFunds && typeof parsed.goalFunds === "object" && !Array.isArray(parsed.goalFunds) ? parsed.goalFunds : {};
+        const activeGoals = parsed.activeGoals && typeof parsed.activeGoals === "object" && !Array.isArray(parsed.activeGoals) ? parsed.activeGoals : {};
         if (!Number.isInteger(eventIndex) || eventIndex < -1 || eventIndex >= economicEvents.length ||
             ![cashPowerIndex, housingIndex, livingCostIndex].every((index) => Number.isFinite(index) && index > 0) ||
-            ![emergencyFund, bonds, propertyUnits, propertyCostBasis, passiveIncomeEarned, challengeDebt].every(validAmount) ||
+            ![emergencyFund, bonds, propertyUnits, propertyCostBasis, passiveIncomeEarned, challengeDebt, monthlyExpenses].every(validAmount) ||
             ![challengesFaced, challengesSurvived, challengeStreak].every((count) => Number.isInteger(count) && count >= 0)) {
           throw new Error("Saved economic event data has an invalid value.");
         }
@@ -338,11 +503,19 @@
         state.challengesSurvived = challengesSurvived;
         state.challengeStreak = challengeStreak;
         state.challengeDebt = challengeDebt;
+        state.monthlyExpenses = monthlyExpenses > 0 ? monthlyExpenses : essentialMonthlyCost;
+        state.bondHoldings = Object.fromEntries(Object.entries(bondHoldings).filter(([id, value]) => Object.hasOwn(bondProducts, id) && validAmount(value) && value > 0));
+        state.propertyHoldings = Object.fromEntries(Object.entries(propertyHoldings).filter(([id, value]) => Object.hasOwn(properties, id) && Number.isInteger(value) && value > 0));
+        state.businessHoldings = Object.fromEntries(Object.entries(businessHoldings).filter(([id, value]) => Object.hasOwn(businesses, id) && Number.isInteger(value) && value > 0));
+        state.businessIncomeMultipliers = Object.fromEntries(Object.entries(businessIncomeMultipliers).filter(([id, value]) => Object.hasOwn(businesses, id) && Number.isFinite(value) && value >= 0.25 && value <= 2));
+        state.alternativeHoldings = Object.fromEntries(Object.entries(alternativeHoldings).filter(([id, value]) => Object.hasOwn(alternatives, id) && validAmount(value) && value > 0));
+        state.goalFunds = Object.fromEntries(Object.entries(goalFunds).filter(([id, value]) => dreamGoals.some((goal) => goal.id === id && goal.kind === "goalFund") && validAmount(value) && value > 0));
+        state.activeGoals = Object.fromEntries(Object.entries(activeGoals).filter(([id, active]) => dreamGoals.some((goal) => goal.id === id) && active === true));
         const savedAchievements = parsed.achievements && typeof parsed.achievements === "object" && !Array.isArray(parsed.achievements) ? parsed.achievements : {};
         state.achievements = Object.fromEntries(Object.entries(savedAchievements).filter(([, earned]) => earned === true));
         for (const ticker of Object.keys(stocks)) {
-          const price = parsed.prices[ticker];
-          const previousPrice = parsed.previousPrices[ticker];
+          const price = parsed.prices[ticker] ?? initialPrices[ticker];
+          const previousPrice = parsed.previousPrices[ticker] ?? initialPrices[ticker];
           const holding = parsed.holdings[ticker] || {};
           if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(previousPrice) || previousPrice <= 0 || !validAmount(holding.shares || 0) || !validAmount(holding.costBasis || 0)) {
             throw new Error(`Saved simulator data for ${ticker} has an invalid value.`);
@@ -360,6 +533,7 @@
           typeof transaction.time === "string"
         ).slice(0, 100);
       } catch (error) {
+        migrationRequired = false;
         storageStatus.textContent = "Saved portfolio data could not be loaded. A fresh practice portfolio is ready; try resetting browser storage if this continues.";
         console.warn("The saved simulator portfolio could not be loaded.", error);
         state = freshState();
@@ -378,7 +552,6 @@
         return false;
       }
     };
-    const money = (amount) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount);
     const signedMoney = (amount) => `${amount > 0 ? "+" : amount < 0 ? "−" : ""}${money(Math.abs(amount))}`;
     const movementPercent = (ticker) => ((state.prices[ticker] / state.previousPrices[ticker]) - 1) * 100;
     const movementClass = (value) => value > 0 ? "is-positive" : value < 0 ? "is-negative" : "is-neutral";
@@ -407,7 +580,9 @@
       business.textContent = `Business summary: ${stock.summary}`;
       const ratings = document.createElement("dl");
       ratings.className = "company-ratings";
-      [["Risk level", stock.risk], ["Growth potential", stock.growthPotential]].forEach(([label, value]) => {
+      const ratingsData = [["Stock category", stock.category || "Established fictional company"], ["Risk level", stock.risk], ["Growth potential", stock.growthPotential]];
+      if (stock.dividendYield) ratingsData.push(["Modeled annual dividend", `${(stock.dividendYield * 100).toFixed(1)}%`]);
+      ratingsData.forEach(([label, value]) => {
         const row = document.createElement("div");
         const term = document.createElement("dt");
         term.textContent = label;
@@ -492,32 +667,48 @@
     };
     const calculateFinancialMetrics = () => {
       const stockValue = Object.entries(state.holdings).reduce((sum, [ticker, holding]) => sum + holding.shares * state.prices[ticker], 0);
-      const propertyValue = state.propertyUnits * state.housingIndex;
+      const propertyValue = state.propertyUnits * state.housingIndex + Object.entries(state.propertyHoldings).reduce((sum, [id, units]) => sum + units * properties[id].price * state.housingIndex / 100, 0);
+      const namedBondValue = Object.values(state.bondHoldings).reduce((sum, value) => sum + value, 0);
+      const businessValue = Object.entries(state.businessHoldings).reduce((sum, [id, units]) => sum + units * businesses[id].price, 0);
+      const alternativeValue = Object.values(state.alternativeHoldings).reduce((sum, value) => sum + value, 0);
+      const goalSavings = Object.values(state.goalFunds).reduce((sum, value) => sum + value, 0);
       const assetValues = {
         cash: state.cash,
         emergency: state.emergencyFund,
         stocks: stockValue,
-        bonds: state.bonds,
-        property: propertyValue
+        bonds: state.bonds + namedBondValue,
+        property: propertyValue,
+        businesses: businessValue,
+        alternatives: alternativeValue,
+        goalSavings
       };
       const grossAssets = Object.values(assetValues).reduce((sum, value) => sum + value, 0);
       const netWorth = grossAssets - state.challengeDebt;
       const stockRiskValue = Object.entries(state.holdings).reduce((sum, [ticker, holding]) =>
-        sum + holding.shares * state.prices[ticker] * (stocks[ticker].risk === "High" ? 75 : 45), 0);
-      const riskWeightedAssets = state.cash * 8 + state.emergencyFund * 3 + stockRiskValue + state.bonds * 25 + propertyValue * 55;
+        sum + holding.shares * state.prices[ticker] * ({ "Low": 20, "Moderate": 45, "High": 75, "Very High": 95 }[stocks[ticker].risk] || 50), 0);
+      const bondRiskValue = Object.entries(state.bondHoldings).reduce((sum, [id, value]) => sum + value * ({ "Low": 20, "Medium": 40, "Medium High": 60, "High": 80 }[bondProducts[id].risk]), 0);
+      const propertyRiskValue = Object.entries(state.propertyHoldings).reduce((sum, [id, units]) => sum + units * properties[id].price * ({ "Low": 25, "Medium": 45, "High": 65 }[properties[id].risk]), state.propertyUnits * state.housingIndex * 55);
+      const businessRiskValue = Object.entries(state.businessHoldings).reduce((sum, [id, units]) => sum + units * businesses[id].price * (businesses[id].risk === "High" ? 75 : 50), 0);
+      const alternativeRiskValue = Object.entries(state.alternativeHoldings).reduce((sum, [id, value]) => sum + value * ({ "Medium": 55, "Medium High": 70, "High": 82, "Very High": 95 }[alternatives[id].risk]), 0);
+      const riskWeightedAssets = state.cash * 8 + state.emergencyFund * 3 + goalSavings * 3 + stockRiskValue + state.bonds * 25 + bondRiskValue + propertyRiskValue + businessRiskValue + alternativeRiskValue;
       const concentration = grossAssets > 0
         ? Object.values(assetValues).reduce((sum, value) => sum + Math.pow(value / grossAssets, 2), 0)
         : 0;
       const riskScore = Math.round(Math.min(100, Math.max(0,
         (grossAssets > 0 ? riskWeightedAssets / grossAssets : 0) + concentration * 15 + state.challengeDebt / Math.max(grossAssets, 1) * 50
       )));
-      const monthlyPassiveIncome = state.bonds * (0.04 / 12) + propertyValue * (0.05 / 12);
-      const monthlyEssentials = essentialMonthlyCost * state.livingCostIndex / 100;
-      const freedomProgress = monthlyEssentials > 0 ? Math.min(100, monthlyPassiveIncome / monthlyEssentials * 100) : 0;
-      return { stockValue, propertyValue, assetValues, grossAssets, netWorth, riskScore, monthlyPassiveIncome, monthlyEssentials, freedomProgress };
+      const stockDividendIncome = Object.entries(state.holdings).reduce((sum, [ticker, holding]) => sum + holding.shares * state.prices[ticker] * (stocks[ticker].dividendYield || 0) / 12, 0);
+      const namedBondIncome = Object.entries(state.bondHoldings).reduce((sum, [id, value]) => sum + value * bondProducts[id].yield / 12, 0);
+      const propertyRentalIncome = Object.entries(state.propertyHoldings).reduce((sum, [id, units]) => sum + units * properties[id].rent, state.propertyUnits * state.housingIndex * (0.05 / 12));
+      const businessIncome = Object.entries(state.businessHoldings).reduce((sum, [id, units]) =>
+        sum + units * businesses[id].income * (businesses[id].variable ? state.businessIncomeMultipliers[id] || 1 : 1), 0);
+      const monthlyPassiveIncome = state.bonds * (0.04 / 12) + stockDividendIncome + namedBondIncome + propertyRentalIncome + businessIncome;
+      const monthlyExpenses = state.monthlyExpenses * state.livingCostIndex / 100;
+      const freedomProgress = monthlyExpenses > 0 ? Math.min(100, monthlyPassiveIncome / monthlyExpenses * 100) : 0;
+      return { stockValue, propertyValue, businessValue, alternativeValue, goalSavings, bondValue: assetValues.bonds, assetValues, grossAssets, netWorth, riskScore, monthlyPassiveIncome, monthlyExpenses, freedomProgress };
     };
     const updateJourney = (metrics) => {
-      const model = { ...metrics, emergencyFund: state.emergencyFund, bondValue: state.bonds, challengesSurvived: state.challengesSurvived };
+      const model = { ...metrics, emergencyFund: state.emergencyFund, challengesSurvived: state.challengesSurvived };
       const stages = simulator.querySelector("[data-journey-stages]");
       const badges = simulator.querySelector("[data-achievements]");
       stages.replaceChildren();
@@ -585,13 +776,24 @@
         const largest = positions.reduce((current, position) => position[1].value > current[1].value ? position : current);
         const largestShare = stockValue > 0 ? largest[1].value / stockValue * 100 : 0;
         insight(`You hold ${positions.length} fictional stock${positions.length === 1 ? "" : "s"}. ${stocks[largest[0]].name} is ${largestShare.toFixed(1)}% of your stock allocation; concentration can magnify company-specific moves.`);
+        const growthShare = positions.filter(([ticker]) => ["Growth", "Speculative"].includes(stocks[ticker].category)).reduce((sum, [, holding]) => sum + holding.value, 0) / stockValue;
+        if (growthShare >= 0.6) insight("Your portfolio is heavily concentrated in growth and speculative stocks. Their prices may swing more sharply; diversification can spread, but not remove, risk.");
       } else {
         insight("You have no stock positions yet. Stocks are one optional part of the journey, alongside reserves, bonds, and property.");
       }
-      if (state.bonds || metrics.propertyValue) {
-        insight(`Your bonds and property currently estimate ${money(metrics.monthlyPassiveIncome)} in monthly passive income. The model uses simple yield assumptions and does not include vacancies, fees, taxes, or changing rates.`);
+      if (metrics.bondValue > 0) {
+        insight("Your bond allocation adds modeled income and may reduce overall portfolio risk compared with higher-volatility assets. Bond values and issuer outcomes can still vary in real life.");
+      }
+      if (metrics.propertyValue > 0) {
+        insight("Your property holdings provide modeled rental cash flow. Real property also involves maintenance, fees, vacancies, taxes, and liquidity constraints.");
+      }
+      if (metrics.businessValue > 0) {
+        insight("Your business ownership creates another potential income stream. Business income is uncertain and can vary with conditions.");
+      }
+      if (metrics.monthlyPassiveIncome > 0) {
+        insight(`Your passive income is growing: the current simulation estimates ${money(metrics.monthlyPassiveIncome)} per month across dividends, bond income, rent, and businesses.`);
       } else {
-        insight("You do not yet hold bonds or property, so the simulator currently estimates no recurring passive income.");
+        insight("You do not yet hold income-producing assets. Bonds, dividend-paying stocks, property, and businesses each have different risks and cash-flow patterns.");
       }
       if (state.challengeDebt > 0) insight(`A simulated challenge left ${money(state.challengeDebt)} unpaid. Reducing debt can improve net worth and future resilience.`);
       else if (state.challengesFaced > 0) insight(`You have fully covered ${state.challengesSurvived} of ${state.challengesFaced} simulated employment challenges.`);
@@ -600,7 +802,185 @@
       insight(state.transactions.length
         ? `Your stock-trading history shows ${buys} buy${buys === 1 ? "" : "s"} and ${sells} sell${sells === 1 ? "" : "s"}. Wealth-building also includes savings, risk management, and income—not trading activity alone.`
         : "You have not traded stocks yet. You can make progress on your financial foundation before investing.");
-      insight(`${metrics.freedomProgress.toFixed(1)}% of the current $${Math.round(metrics.monthlyEssentials).toLocaleString()} monthly essential-cost benchmark is covered by modeled passive income.`);
+      insight(`${metrics.freedomProgress.toFixed(1)}% of your current ${money(metrics.monthlyExpenses)} monthly expense benchmark is covered by modeled passive income.`);
+    };
+    const renderAssetCatalog = () => {
+      const catalog = simulator.querySelector("[data-asset-catalog]");
+      const select = simulator.querySelector("[data-asset-select]");
+      catalog.replaceChildren();
+      select.replaceChildren();
+      const categories = { bond: "Bonds", property: "Properties", business: "Businesses", alternative: "Alternative assets" };
+      assetProducts.forEach((product) => {
+        const card = document.createElement("article");
+        card.className = "asset-catalog-card";
+        const type = document.createElement("span");
+        type.className = "asset-type-label";
+        type.textContent = categories[product.type];
+        const name = document.createElement("h4");
+        name.textContent = product.name;
+        const detail = document.createElement("p");
+        detail.textContent = product.detail;
+        const description = document.createElement("p");
+        description.textContent = product.description || "A fictional learning asset whose modeled value may change over time.";
+        const risk = document.createElement("span");
+        risk.className = "asset-risk-label";
+        risk.textContent = `${product.risk} modeled risk`;
+        card.append(type, name, detail, description, risk);
+        catalog.append(card);
+        const option = document.createElement("option");
+        option.value = product.id;
+        option.textContent = `${product.name} · ${categories[product.type]}`;
+        select.append(option);
+      });
+    };
+    const renderAssetHoldings = () => {
+      const container = simulator.querySelector("[data-asset-holdings]");
+      container.replaceChildren();
+      assetProducts.forEach((product) => {
+        let quantity = 0;
+        let value = 0;
+        let income = 0;
+        if (product.type === "bond") {
+          quantity = state.bondHoldings[product.id] || 0;
+          value = quantity;
+          income = quantity * product.yield / 12;
+        } else if (product.type === "property") {
+          quantity = state.propertyHoldings[product.id] || 0;
+          value = quantity * product.price * state.housingIndex / 100;
+          income = quantity * product.rent;
+        } else if (product.type === "business") {
+          quantity = state.businessHoldings[product.id] || 0;
+          value = quantity * product.price;
+          income = quantity * product.income * (product.variable ? state.businessIncomeMultipliers[product.id] || 1 : 1);
+        } else {
+          quantity = state.alternativeHoldings[product.id] || 0;
+          value = quantity;
+        }
+        if (!quantity) return;
+        const card = document.createElement("article");
+        card.className = "asset-holding-card";
+        const name = document.createElement("strong");
+        name.textContent = product.name;
+        const holding = document.createElement("span");
+        holding.textContent = product.type === "property" || product.type === "business" ? `${quantity} owned` : `${money(quantity)} invested`;
+        const currentValue = document.createElement("span");
+        currentValue.textContent = `${money(value)} current value`;
+        const monthly = document.createElement("span");
+        monthly.textContent = income ? `${money(income)} modeled monthly income` : "No modeled recurring income";
+        card.append(name, holding, currentValue, monthly);
+        container.append(card);
+      });
+      if (!container.childElementCount) {
+        const empty = document.createElement("p");
+        empty.className = "table-empty";
+        empty.textContent = "No named asset holdings yet. Select an asset above to get started.";
+        container.append(empty);
+      }
+    };
+    const renderDreamGoals = (metrics) => {
+      const container = simulator.querySelector("[data-goals-dashboard]");
+      container.replaceChildren();
+      const categories = [...new Set(dreamGoals.map((goal) => goal.category))];
+      categories.forEach((category) => {
+        const section = document.createElement("section");
+        section.className = "goal-category";
+        const heading = document.createElement("h4");
+        heading.textContent = category;
+        const list = document.createElement("div");
+        list.className = "goal-list";
+        dreamGoals.filter((goal) => goal.category === category).forEach((goal) => {
+          let current = metrics.netWorth;
+          if (goal.kind === "passive") current = metrics.monthlyPassiveIncome;
+          if (goal.kind === "emergency") current = state.emergencyFund;
+          if (goal.kind === "goalFund") current = state.goalFunds[goal.id] || 0;
+          if (goal.kind === "property") current = state.propertyHoldings[goal.id === "starter-home" ? "starterApartment" : goal.id === "city-condo" ? "cityCondo" : goal.id === "family-home" ? "familyHouse" : "dreamEstate"] || 0;
+          if (goal.kind === "business") current = state.businessHoldings.localCafe || 0;
+          const progress = goal.kind === "property" || goal.kind === "business" ? (current > 0 ? 100 : 0) : Math.min(100, current / goal.target * 100);
+          const complete = progress >= 100;
+          const card = document.createElement("article");
+          card.className = `goal-card${complete ? " completed" : ""}`;
+          const name = document.createElement("strong");
+          name.textContent = goal.name;
+          const description = document.createElement("span");
+          description.textContent = goal.description;
+          const amounts = document.createElement("span");
+          amounts.textContent = goal.kind === "passive" ? `${money(current)} / ${money(goal.target)} monthly` : goal.kind === "property" || goal.kind === "business" ? (complete ? "Owned" : "Not owned") : `${money(current)} / ${money(goal.target)}`;
+          const bar = document.createElement("progress");
+          bar.max = 100;
+          bar.value = progress;
+          bar.setAttribute("aria-label", `${goal.name} progress`);
+          const pursue = document.createElement("button");
+          pursue.type = "button";
+          pursue.className = state.activeGoals[goal.id] ? "secondary active-goal" : "secondary";
+          pursue.setAttribute("aria-pressed", String(Boolean(state.activeGoals[goal.id])));
+          pursue.textContent = state.activeGoals[goal.id] ? "Pursuing" : "Pursue goal";
+          pursue.disabled = complete;
+          pursue.addEventListener("click", () => {
+            if (state.activeGoals[goal.id]) delete state.activeGoals[goal.id];
+            else state.activeGoals[goal.id] = true;
+            render();
+            saveState();
+          });
+          card.append(name, description, amounts, bar);
+          if (goal.kind === "goalFund") {
+            const fundForm = document.createElement("form");
+            fundForm.className = "goal-fund-form";
+            fundForm.dataset.goalFund = goal.id;
+            const input = document.createElement("input");
+            input.name = "amount";
+            input.type = "number";
+            input.min = "1";
+            input.step = "100";
+            input.value = "1000";
+            input.setAttribute("aria-label", `Amount to put toward ${goal.name}`);
+            const add = document.createElement("button");
+            add.type = "submit";
+            add.value = "save";
+            add.textContent = "Save";
+            const withdraw = document.createElement("button");
+            withdraw.type = "submit";
+            withdraw.value = "withdraw";
+            withdraw.className = "secondary";
+            withdraw.textContent = "Withdraw";
+            fundForm.append(input, add, withdraw);
+            fundForm.addEventListener("submit", (event) => {
+              event.preventDefault();
+              simulator.querySelector("[data-asset-error]").textContent = "";
+              const amount = Number(input.value);
+              const action = event.submitter?.value;
+              if (!Number.isFinite(amount) || amount <= 0 || amount > 1000000000) {
+                simulator.querySelector("[data-asset-error]").textContent = "Enter a goal savings amount greater than $0 and no more than $1,000,000,000.";
+                return;
+              }
+              if (action === "save") {
+                if (amount > state.cash) {
+                  simulator.querySelector("[data-asset-error]").textContent = "There is not enough available cash to save toward this goal.";
+                  return;
+                }
+                state.cash -= amount;
+                state.goalFunds[goal.id] = (state.goalFunds[goal.id] || 0) + amount;
+                simulator.querySelector("[data-asset-status]").textContent = `${money(amount)} saved toward ${goal.name}.`;
+              } else {
+                if (amount > (state.goalFunds[goal.id] || 0)) {
+                  simulator.querySelector("[data-asset-error]").textContent = `Your ${goal.name} savings balance is ${money(state.goalFunds[goal.id] || 0)}.`;
+                  return;
+                }
+                state.goalFunds[goal.id] -= amount;
+                if (state.goalFunds[goal.id] <= 0) delete state.goalFunds[goal.id];
+                state.cash += amount;
+                simulator.querySelector("[data-asset-status]").textContent = `${money(amount)} moved from ${goal.name} savings to available cash.`;
+              }
+              render();
+              saveState();
+            });
+            card.append(fundForm);
+          }
+          card.append(pursue);
+          list.append(card);
+        });
+        section.append(heading, list);
+        container.append(section);
+      });
     };
     const render = () => {
       const metrics = calculateFinancialMetrics();
@@ -627,7 +1007,10 @@
       simulator.querySelector("[data-risk-detail]").textContent = `${metrics.riskScore}% modeled risk · lower is safer`;
       simulator.querySelector("[data-freedom-progress]").textContent = `${metrics.freedomProgress.toFixed(1)}%`;
       simulator.querySelector("[data-freedom-progress-bar]").value = metrics.freedomProgress;
-      simulator.querySelector("[data-freedom-detail]").textContent = `${money(metrics.monthlyPassiveIncome)} of ${money(metrics.monthlyEssentials)} monthly essentials covered`;
+      simulator.querySelector("[data-freedom-detail]").textContent = `${money(metrics.monthlyPassiveIncome)} of ${money(metrics.monthlyExpenses)} monthly expenses covered`;
+      simulator.querySelector("[data-freedom-status]").textContent = metrics.freedomProgress >= 100 ? "Financial Freedom Achieved" : metrics.freedomProgress >= 75 ? "Mostly Financially Free" : metrics.freedomProgress >= 25 ? "Partially Financially Free" : "Not Yet Free";
+      simulator.querySelector("[data-freedom-ratio]").textContent = `${money(metrics.monthlyPassiveIncome)} passive income ÷ ${money(metrics.monthlyExpenses)} expenses · ${metrics.freedomProgress.toFixed(1)}%`;
+      simulator.querySelector("[data-freedom-plan-bar]").value = metrics.freedomProgress;
       simulator.querySelector("[data-challenges-survived]").textContent = String(state.challengesSurvived);
       simulator.querySelector("[data-challenges-faced]").textContent = `${state.challengesFaced} faced · ${state.challengeStreak} consecutive covered · ${money(state.challengeDebt)} unpaid`;
       const emergencyProgress = simulator.querySelector("[data-emergency-progress]");
@@ -641,6 +1024,8 @@
       });
       const newlyEarned = updateJourney(metrics);
       updateFinancialAnalysis(metrics, positions);
+      renderAssetHoldings();
+      renderDreamGoals(metrics);
 
       const marketRows = simulator.querySelector("[data-market-rows]");
       marketRows.replaceChildren();
@@ -648,6 +1033,7 @@
       dailyMovements.forEach(({ ticker, change }) => {
         const row = document.createElement("tr");
         addCompanyCell(row, ticker);
+        addCell(row, stocks[ticker].category || stocks[ticker].industry);
         addCell(row, money(state.prices[ticker]));
         addCell(row, `${change > 0 ? "+" : ""}${change.toFixed(2)}%`, movementClass(change));
         addCell(row, String(state.holdings[ticker]?.shares || 0));
@@ -659,7 +1045,7 @@
       const worst = dailyMovements.reduce((current, item) => item.change < current.change ? item : current);
       simulator.querySelector("[data-market-summary]").textContent = state.marketDay === 1
         ? "Starting prices are illustrative. Advance the month to generate the first economic scenario and income period."
-        : `The six-stock watchlist moved an average of ${averageChange > 0 ? "+" : ""}${averageChange.toFixed(2)}% this month. Short-term changes can go either way.`;
+        : `The ${dailyMovements.length}-stock watchlist moved an average of ${averageChange > 0 ? "+" : ""}${averageChange.toFixed(2)}% this month. Short-term changes can go either way.`;
       const bestOutput = simulator.querySelector("[data-best-performer]");
       bestOutput.textContent = `${best.ticker} ${best.change > 0 ? "+" : ""}${best.change.toFixed(2)}%`;
       bestOutput.className = movementClass(best.change);
@@ -715,11 +1101,17 @@
       stockSelect.append(option);
     });
     renderEventLibrary();
+    renderAssetCatalog();
     readState();
+    simulator.querySelector("#monthly-expenses").value = String(state.monthlyExpenses);
     const newAchievementsOnLoad = render();
     if (migrationRequired && saveState()) {
-      storageStatus.textContent = "The market now features fictional companies. A new $100,000 portfolio is ready; previous holdings were not transferred.";
-      tradeStatus.textContent = "The fictional market has launched. Your previous practice holdings were not transferred.";
+      storageStatus.textContent = incompatibleSavedPortfolio
+        ? "The simulator data version changed. A new $100,000 portfolio is ready; previous holdings were not transferred."
+        : "Your saved journey was upgraded with the expanded fictional asset universe. Existing eligible holdings and progress were preserved.";
+      tradeStatus.textContent = incompatibleSavedPortfolio
+        ? "A new fictional market portfolio has launched. Previous holdings were not transferred."
+        : "The fictional market has expanded. Your existing eligible holdings and journey progress were preserved.";
     } else if (newAchievementsOnLoad) saveState();
     tradeForm.addEventListener("input", updateOrderEstimate);
     tradeForm.addEventListener("change", updateOrderEstimate);
@@ -858,18 +1250,136 @@
         saveState();
       });
     });
+    const assetForm = simulator.querySelector("[data-asset-form]");
+    const assetSelect = simulator.querySelector("[data-asset-select]");
+    const assetQuantity = assetForm.elements.quantity;
+    const updateAssetOrderHint = () => {
+      const product = assetProducts.find((item) => item.id === assetSelect.value);
+      if (!product) return;
+      const countable = product.type === "property" || product.type === "business";
+      simulator.querySelector("[data-asset-quantity-label]").textContent = countable ? "Whole units" : "Investment amount";
+      simulator.querySelector("[data-asset-order-hint]").textContent = countable
+        ? `${money(product.price * (product.type === "property" ? state.housingIndex / 100 : 1))} current cost per unit.`
+        : "Dollar amount for bonds and alternative funds.";
+      assetQuantity.step = countable ? "1" : "100";
+      assetQuantity.value = countable ? "1" : "1000";
+    };
+    assetSelect.addEventListener("change", updateAssetOrderHint);
+    updateAssetOrderHint();
+    assetForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const error = simulator.querySelector("[data-asset-error]");
+      const status = simulator.querySelector("[data-asset-status]");
+      error.textContent = "";
+      status.textContent = "";
+      const product = assetProducts.find((item) => item.id === assetSelect.value);
+      const quantity = Number(assetQuantity.value);
+      const action = event.submitter?.value;
+      const countable = product?.type === "property" || product?.type === "business";
+      if (!product || !Number.isFinite(quantity) || quantity <= 0 || quantity > 1000000000 || (countable && !Number.isInteger(quantity))) {
+        error.textContent = countable ? "Enter a whole number of units greater than 0." : "Enter an amount greater than $0 and no more than $1,000,000,000.";
+        return;
+      }
+      if (action === "buy") {
+        const pricePerUnit = product.type === "property" ? product.price * state.housingIndex / 100 : product.type === "business" ? product.price : 1;
+        const cost = quantity * pricePerUnit;
+        if (cost > state.cash) {
+          error.textContent = `There is not enough available cash. This purchase costs ${money(cost)}.`;
+          return;
+        }
+        state.cash -= cost;
+        if (product.type === "bond") state.bondHoldings[product.id] = (state.bondHoldings[product.id] || 0) + quantity;
+        if (product.type === "property") state.propertyHoldings[product.id] = (state.propertyHoldings[product.id] || 0) + quantity;
+        if (product.type === "business") state.businessHoldings[product.id] = (state.businessHoldings[product.id] || 0) + quantity;
+        if (product.type === "alternative") state.alternativeHoldings[product.id] = (state.alternativeHoldings[product.id] || 0) + quantity;
+        status.textContent = `${product.name} added to your portfolio for ${money(cost)}.`;
+        showLearningTip("Diversify with a purpose", `${product.name} carries ${product.risk.toLowerCase()} modeled risk. Compare its role, costs, and potential income with your other assets before adding more.`);
+      } else if (action === "sell") {
+        let proceeds = quantity;
+        if (product.type === "bond") {
+          if (quantity > (state.bondHoldings[product.id] || 0)) {
+            error.textContent = `Your ${product.name} balance is ${money(state.bondHoldings[product.id] || 0)}.`;
+            return;
+          }
+          state.bondHoldings[product.id] -= quantity;
+          if (!state.bondHoldings[product.id]) delete state.bondHoldings[product.id];
+        } else if (product.type === "property") {
+          const held = state.propertyHoldings[product.id] || 0;
+          if (quantity > held) {
+            error.textContent = `You own ${held} ${product.name} unit${held === 1 ? "" : "s"}.`;
+            return;
+          }
+          proceeds = quantity * product.price * state.housingIndex / 100;
+          state.propertyHoldings[product.id] -= quantity;
+          if (!state.propertyHoldings[product.id]) delete state.propertyHoldings[product.id];
+        } else if (product.type === "business") {
+          const held = state.businessHoldings[product.id] || 0;
+          if (quantity > held) {
+            error.textContent = `You own ${held} ${product.name} unit${held === 1 ? "" : "s"}.`;
+            return;
+          }
+          proceeds = quantity * product.price;
+          state.businessHoldings[product.id] -= quantity;
+          if (!state.businessHoldings[product.id]) delete state.businessHoldings[product.id];
+        } else {
+          if (quantity > (state.alternativeHoldings[product.id] || 0)) {
+            error.textContent = `Your ${product.name} value is ${money(state.alternativeHoldings[product.id] || 0)}.`;
+            return;
+          }
+          state.alternativeHoldings[product.id] -= quantity;
+          if (!state.alternativeHoldings[product.id]) delete state.alternativeHoldings[product.id];
+        }
+        state.cash += proceeds;
+        status.textContent = `${product.name} reduced and ${money(proceeds)} returned to available cash.`;
+        showLearningTip("Review the trade-off", `Selling ${product.name} changes your diversification and any related passive income. Real assets can also be costly or slow to sell.`);
+      } else {
+        error.textContent = "Choose whether to buy or sell this asset.";
+        return;
+      }
+      render();
+      saveState();
+    });
+    simulator.querySelector("[data-expenses-form]").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const error = simulator.querySelector("[data-expenses-error]");
+      const status = simulator.querySelector("[data-expenses-status]");
+      const expenses = Number(form.elements.expenses.value);
+      error.textContent = "";
+      status.textContent = "";
+      if (!Number.isFinite(expenses) || expenses <= 0 || expenses > 1000000000) {
+        error.textContent = "Enter monthly expenses greater than $0 and no more than $1,000,000,000.";
+        return;
+      }
+      state.monthlyExpenses = expenses;
+      status.textContent = "Monthly expenses updated. Your financial freedom progress has been recalculated.";
+      render();
+      saveState();
+    });
     simulator.querySelector("[data-refresh-market]").addEventListener("click", () => {
       state.previousPrices = { ...state.prices };
       state.eventIndex = (state.eventIndex + 1) % economicEvents.length;
       const event = economicEvents[state.eventIndex];
       Object.keys(stocks).forEach((ticker) => {
-        const dailyMove = (Math.random() - 0.5) * 0.05;
-        state.prices[ticker] = Math.max(1, Math.round(state.prices[ticker] * (1 + dailyMove + event.stockShock / 100) * 100) / 100);
+        const riskFactor = { "Low": 0.45, "Moderate": 0.8, "High": 1.2, "Very High": 1.8 }[stocks[ticker].risk] || 1;
+        const existingTicker = ["NTS", "GCE", "HRG", "SLG", "TIW", "AHS"].includes(ticker);
+        const movementFactor = existingTicker ? 1 : riskFactor;
+        const dailyMove = (Math.random() - 0.5) * 0.05 * movementFactor;
+        const eventMove = event.stockShock / 100 * Math.min(movementFactor, 1.5);
+        state.prices[ticker] = Math.max(1, Math.round(state.prices[ticker] * (1 + dailyMove + eventMove) * 100) / 100);
       });
       state.cashPowerIndex = Math.max(1, Math.round(state.cashPowerIndex * (1 + event.cashShock / 100) * 100) / 100);
       state.housingIndex = Math.max(1, Math.round(state.housingIndex * (1 + event.housingShock / 100) * 100) / 100);
       state.livingCostIndex = Math.max(1, Math.round(state.livingCostIndex * (1 + event.livingCostShock / 100) * 100) / 100);
       state.marketDay++;
+      Object.entries(state.alternativeHoldings).forEach(([id, value]) => {
+        const product = alternatives[id];
+        const move = (Math.random() - 0.5) * product.volatility + event.stockShock / 100 * product.eventSensitivity;
+        state.alternativeHoldings[id] = Math.max(1, Math.round(value * (1 + move) * 100) / 100);
+      });
+      Object.keys(state.businessHoldings).forEach((id) => {
+        if (businesses[id].variable) state.businessIncomeMultipliers[id] = Math.round((0.4 + Math.random() * 1.2) * 100) / 100;
+      });
       let challengeMessage = "";
       if (event.category === "Employment crisis") {
         state.challengesFaced++;
@@ -890,8 +1400,7 @@
           challengeMessage = ` The ${money(challengeCost)} surprise expense left ${money(shortfall)} unpaid.`;
         }
       }
-      const currentPropertyValue = state.propertyUnits * state.housingIndex;
-      const monthlyIncome = state.bonds * (0.04 / 12) + currentPropertyValue * (0.05 / 12);
+      const monthlyIncome = calculateFinancialMetrics().monthlyPassiveIncome;
       state.passiveIncomeEarned += monthlyIncome;
       const debtPayment = Math.min(state.challengeDebt, monthlyIncome);
       state.challengeDebt -= debtPayment;
@@ -929,7 +1438,7 @@
       });
     });
     simulator.querySelector("[data-reset-portfolio]").addEventListener("click", () => {
-      if (!window.confirm("Reset the entire journey, including virtual cash, emergency fund, stocks, bonds, property, income, challenges, badges, and history?")) return;
+      if (!window.confirm("Reset the entire journey, including cash, emergency savings, all asset holdings, goal funds, expenses, income, challenges, badges, and history?")) return;
       state = freshState();
       tradeError.textContent = "";
       tradeStatus.textContent = "Financial Freedom Journey reset. Your virtual starting cash is $100,000.";
