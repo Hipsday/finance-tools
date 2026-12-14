@@ -9,6 +9,7 @@
   <link rel="canonical" href="https://hipsday.github.io/finance-tools/investment-learning-center/">
   <link rel="stylesheet" href="../styles.css">
   <script defer src="../app.js"></script>
+  <script defer src="./simulator-ui.js"></script>
 </head>
 <body>
 <header class="site-header"><nav class="container nav" aria-label="Main navigation">
@@ -28,37 +29,85 @@
   <section class="container simulator-section" data-simulator aria-labelledby="simulator-title">
     <div class="simulator-heading">
       <div><span class="eyebrow">Your practice portfolio</span><h2 id="simulator-title">Financial Freedom Journey</h2></div>
-      <button class="button secondary" type="button" data-refresh-market>↻ Advance simulated month</button>
+      <div class="simulator-heading-actions"><button class="button beginner-toggle" type="button" data-beginner-toggle aria-pressed="true">Beginner mode: On</button><button class="button secondary" type="button" data-refresh-market title="Advance one month in the fictional economy">↻ Advance simulated month</button></div>
     </div>
     <p class="simulator-notice" data-storage-status role="status">Your fictional portfolio is saved in this browser only. Prices are simulated.</p>
     <p class="fictional-market-notice"><strong>Fictional learning market:</strong> all company names, share codes, businesses, and prices here are invented for education. They do not represent real companies, real stock symbols, or market listings.</p>
+    <nav class="simulator-nav" aria-label="Simulator sections">
+      <a href="#financial-journey-area">Financial Journey</a>
+      <a href="#investments-area">Investments</a>
+      <a href="#market-academy-area">Market Academy</a>
+      <a href="#economy-events-area">Economy &amp; Events</a>
+      <a href="#achievements-area">Achievements</a>
+    </nav>
+
+    <section class="onboarding-panel panel" aria-labelledby="onboarding-title">
+      <div class="onboarding-heading">
+        <div><span class="eyebrow">Your first steps</span><h3 id="onboarding-title">A simple path to get started</h3><p class="panel-intro">Take it one step at a time. Your progress updates as you explore.</p></div>
+        <strong class="onboarding-count" data-onboarding-count aria-live="polite">0 of 5 complete</strong>
+      </div>
+      <progress class="onboarding-progress" data-onboarding-progress max="5" value="0" aria-label="Getting started progress"></progress>
+      <p class="beginner-hint" data-beginner-hint>Beginner tip: start with your emergency savings before exploring investments. You can learn at your own pace.</p>
+      <ol class="onboarding-steps" data-onboarding-steps>
+        <li data-onboarding-step="emergency"><span class="onboarding-number">1</span><div><strong>Build an emergency fund</strong><small>Practice setting aside accessible savings.</small></div><a href="#emergency-actions">Start</a></li>
+        <li data-onboarding-step="invest"><span class="onboarding-number">2</span><div><strong>Make your first investment</strong><small>Explore a fictional company or asset.</small></div><a href="#investments-area">Explore</a></li>
+        <li data-onboarding-step="diversify"><span class="onboarding-number">3</span><div><strong>Explore diversification</strong><small>Learn how different asset types can play different roles.</small></div><a href="#investments-area">Explore</a></li>
+        <li data-onboarding-step="income"><span class="onboarding-number">4</span><div><strong>Build passive income</strong><small>Compare estimated income from your holdings.</small></div><a href="#investments-area">Explore</a></li>
+        <li data-onboarding-step="freedom"><span class="onboarding-number">5</span><div><strong>Work toward financial freedom</strong><small>Track estimated income against expenses.</small></div><a href="#goal-path-area">Choose path</a></li>
+      </ol>
+    </section>
+
+    <section class="goal-path-panel panel" id="goal-path-area" aria-labelledby="goal-path-title">
+      <div class="onboarding-heading"><div><span class="eyebrow">Choose what matters to you</span><h3 id="goal-path-title">Choose your path</h3><p class="panel-intro">Pick a focus. You can switch paths anytime; this only changes your dashboard focus.</p></div></div>
+      <div class="goal-path-grid" data-goal-paths role="group" aria-label="Choose a financial goal path">
+        <button type="button" class="goal-path-card" data-goal-path="car" aria-pressed="false"><span class="goal-path-icon" aria-hidden="true">🚗</span><strong>Buy First Car</strong><small>Save toward your first vehicle goal.</small><progress max="100" value="0" aria-label="Buy First Car goal progress"></progress><span class="goal-path-progress">0% complete</span></button>
+        <button type="button" class="goal-path-card" data-goal-path="home" aria-pressed="false"><span class="goal-path-icon" aria-hidden="true">⌂</span><strong>Buy First Home</strong><small>Explore your first property goal.</small><progress max="100" value="0" aria-label="Buy First Home goal progress"></progress><span class="goal-path-progress">0% complete</span></button>
+        <button type="button" class="goal-path-card" data-goal-path="freedom" aria-pressed="false"><span class="goal-path-icon" aria-hidden="true">✦</span><strong>Financial Freedom</strong><small>Grow income relative to monthly expenses.</small><progress max="100" value="0" aria-label="Financial Freedom goal progress"></progress><span class="goal-path-progress">0% complete</span></button>
+        <button type="button" class="goal-path-card" data-goal-path="wealth" aria-pressed="false"><span class="goal-path-icon" aria-hidden="true">↗</span><strong>Wealth Builder</strong><small>Track progress toward your first $100,000.</small><progress max="100" value="0" aria-label="Wealth Builder goal progress"></progress><span class="goal-path-progress">0% complete</span></button>
+      </div>
+    </section>
+
     <div class="dashboard-grid journey-summary-grid" aria-label="Financial freedom summary">
       <article class="metric-card"><span>Net worth</span><strong data-total-value>$100,000.00</strong><small>All simulated assets minus debt</small></article>
-      <article class="metric-card"><span>Available cash</span><strong data-cash-balance>$100,000.00</strong><small>Cash not assigned to a goal or asset</small></article>
-      <article class="metric-card"><span>Emergency fund</span><strong data-emergency-balance>$0.00</strong><small data-emergency-summary>$12,000 target · 3-month reserve</small></article>
-      <article class="metric-card"><span>Passive income / month</span><strong data-passive-income>$0.00</strong><small data-passive-earned>$0 earned in this simulation</small></article>
-      <article class="metric-card"><span>Change from starting net worth</span><strong data-total-pnl>$0.00</strong><small data-performance>0.00% since starting</small></article>
+      <article class="metric-card"><span>Available cash <span class="help-tip" tabindex="0" data-tooltip="Virtual cash you can use for practice investments or move into your emergency fund." aria-label="About available cash">?</span></span><strong data-cash-balance>$100,000.00</strong><small>Cash not assigned to a goal or asset</small></article>
+      <article class="metric-card"><span>Passive income / month <span class="help-tip" tabindex="0" data-tooltip="Estimated monthly income from simulated holdings. Actual income is never guaranteed." aria-label="About passive income">?</span></span><strong data-passive-income>$0.00</strong><small data-passive-earned>$0 earned in this simulation</small></article>
+      <article class="metric-card freedom-summary-card"><span>Financial freedom progress <span class="help-tip" tabindex="0" data-tooltip="Passive income divided by your monthly expenses. A simulation estimate, not a guarantee." aria-label="About financial freedom progress">?</span></span><strong data-freedom-progress>0%</strong><progress class="freedom-progress" data-freedom-progress-bar max="100" value="0" aria-label="Financial freedom progress toward covering monthly expenses"></progress><small data-freedom-detail>$0 of monthly expenses covered</small></article>
+      <article class="metric-card current-goal-card" aria-live="polite"><span>Current goal</span><strong data-current-goal>Choose a path</strong><small data-current-goal-progress>Select a path to focus your dashboard.</small></article>
     </div>
+    <details class="dashboard-more advanced-section">
+      <summary>More account details</summary>
+      <div class="dashboard-grid journey-summary-grid dashboard-secondary-metrics">
+        <article class="metric-card"><span>Emergency fund</span><strong data-emergency-balance>$0.00</strong><small data-emergency-summary>$12,000 target · 3-month reserve</small></article>
+        <article class="metric-card"><span>Change from starting net worth</span><strong data-total-pnl>$0.00</strong><small data-performance>0.00% since starting</small></article>
+      </div>
+    </details>
 
-    <section class="financial-journey" aria-labelledby="journey-title">
+    <section class="financial-journey" id="financial-journey-area" aria-labelledby="journey-title">
       <div class="panel journey-overview">
         <div class="journey-heading"><div><span class="eyebrow">A life wealth-building simulator</span><h3 id="journey-title">Your 9-stage Financial Freedom Journey</h3><p class="panel-intro">Build resilience and a mix of assets at your own pace. The stock market is only one part of the journey.</p></div><div class="current-stage-card"><span>Current stage</span><strong data-current-stage>Financial Foundation</strong></div></div>
         <div class="journey-progress-heading"><span>Journey progress</span><strong data-journey-progress-label>0 of 9 stages</strong></div>
         <progress class="journey-progress" data-journey-progress max="9" value="0" aria-label="Progress through nine financial freedom stages"></progress>
-        <div class="journey-stage-grid" data-journey-stages></div>
+        <details class="advanced-section journey-stages-details">
+          <summary>View all nine journey stages</summary>
+          <div class="journey-stage-grid" data-journey-stages></div>
+        </details>
       </div>
 
       <div class="journey-dashboard-grid">
         <section class="panel journey-metrics-panel" aria-labelledby="journey-metrics-title">
           <div class="panel-title-row"><div><span class="eyebrow">Know your whole picture</span><h3 id="journey-metrics-title">Financial Health Snapshot</h3></div></div>
-          <div class="journey-key-metrics">
-            <article><span>Risk Score</span><strong data-risk-score>20/100</strong><small data-risk-detail>Lower modeled risk is better</small></article>
-            <article><span>Financial Freedom Progress</span><strong data-freedom-progress>0%</strong><progress class="freedom-progress" data-freedom-progress-bar max="100" value="0" aria-label="Financial freedom progress toward covering monthly expenses"></progress><small data-freedom-detail>$0 of monthly expenses covered</small></article>
-            <article><span>Economic challenges survived</span><strong data-challenges-survived>0</strong><small data-challenges-faced>0 challenges faced</small></article>
-          </div>
-          <div class="emergency-progress-block"><div class="journey-progress-heading"><span>Emergency Fund Progress</span><strong data-emergency-progress-label>$0 of $12,000</strong></div><progress class="journey-progress" data-emergency-progress max="12000" value="0" aria-label="Emergency fund progress toward $12,000"></progress></div>
-          <div class="journey-progress-heading allocation-heading"><span>Asset Allocation</span><span data-allocation-total>$100,000 in assets</span></div>
-          <div class="allocation-list">
+          <details class="advanced-section">
+            <summary>Risk and challenge details</summary>
+            <div class="journey-key-metrics">
+              <article><span>Risk Score <span class="help-tip" tabindex="0" data-tooltip="A simplified estimate based on your simulated asset mix and debt. Lower is safer in this model." aria-label="About risk score">?</span></span><strong data-risk-score>20/100</strong><small data-risk-detail>Lower modeled risk is better</small></article>
+              <article><span>Economic challenges survived</span><strong data-challenges-survived>0</strong><small data-challenges-faced>0 challenges faced</small></article>
+            </div>
+          </details>
+          <details class="advanced-section">
+            <summary>Emergency fund and asset allocation</summary>
+            <div class="emergency-progress-block"><div class="journey-progress-heading"><span>Emergency Fund Progress</span><strong data-emergency-progress-label>$0 of $12,000</strong></div><progress class="journey-progress" data-emergency-progress max="12000" value="0" aria-label="Emergency fund progress toward $12,000"></progress></div>
+            <div class="journey-progress-heading allocation-heading"><span>Asset Allocation</span><span data-allocation-total>$100,000 in assets</span></div>
+            <div class="allocation-list">
             <div class="allocation-item"><div><span>Available cash</span><strong data-allocation-value="cash">$100,000 · 100%</strong></div><progress max="100" value="100" data-allocation-progress="cash" aria-label="Available cash allocation"></progress></div>
             <div class="allocation-item"><div><span>Emergency fund</span><strong data-allocation-value="emergency">$0 · 0%</strong></div><progress max="100" value="0" data-allocation-progress="emergency" aria-label="Emergency fund allocation"></progress></div>
             <div class="allocation-item"><div><span>Stocks</span><strong data-allocation-value="stocks">$0 · 0%</strong></div><progress max="100" value="0" data-allocation-progress="stocks" aria-label="Stock allocation"></progress></div>
@@ -67,7 +116,10 @@
             <div class="allocation-item"><div><span>Businesses</span><strong data-allocation-value="businesses">$0 · 0%</strong></div><progress max="100" value="0" data-allocation-progress="businesses" aria-label="Business ownership allocation"></progress></div>
             <div class="allocation-item"><div><span>Alternative assets</span><strong data-allocation-value="alternatives">$0 · 0%</strong></div><progress max="100" value="0" data-allocation-progress="alternatives" aria-label="Alternative asset allocation"></progress></div>
             <div class="allocation-item"><div><span>Goal savings</span><strong data-allocation-value="goalSavings">$0 · 0%</strong></div><progress max="100" value="0" data-allocation-progress="goalSavings" aria-label="Savings earmarked for goals"></progress></div>
-          </div>
+            </div>
+          </details>
+          <details class="advanced-section">
+          <summary>Monthly expenses and financial freedom assumptions</summary>
           <form class="expense-form" data-expenses-form>
             <label for="monthly-expenses">Monthly expenses used for freedom tracking</label>
             <div><input id="monthly-expenses" name="expenses" type="number" min="1" max="1000000000" step="100" value="4000" required><button type="submit">Update</button></div>
@@ -76,13 +128,14 @@
             <p class="status-message" data-expenses-status role="status"></p>
           </form>
           <p class="score-method-note">Risk is a simplified educational estimate based on asset mix, fictional company labels, and any challenge debt. It is not a real-world risk assessment.</p>
+          </details>
         </section>
 
         <section class="panel wealth-tools-panel" aria-labelledby="wealth-tools-title">
           <div class="panel-title-row"><div><span class="eyebrow">Choose your next move</span><h3 id="wealth-tools-title">Build your financial life</h3></div></div>
           <p class="panel-intro">Move virtual cash into a safety net, bonds, or property. Each refresh advances one simulated month; market values, challenges, and income may change net worth. Challenges use emergency savings first, then available cash; an unpaid shortfall becomes simulated debt.</p>
           <div class="wealth-action-grid">
-            <form class="wealth-action-card" data-wealth-form="emergency">
+            <form class="wealth-action-card" id="emergency-actions" data-wealth-form="emergency">
               <h4>Build an emergency fund</h4><p>Set aside accessible cash. Challenges draw from this reserve first.</p>
               <label for="emergency-action-amount">Amount</label><input id="emergency-action-amount" name="amount" type="number" min="1" step="100" value="1000" required>
               <div class="wealth-action-buttons"><button type="submit" value="add">Add to fund</button><button class="secondary" type="submit" value="withdraw">Withdraw</button></div>
@@ -102,25 +155,13 @@
           <p class="status-message" data-wealth-status role="status"></p>
         </section>
 
-        <section class="panel asset-universe-panel" aria-labelledby="asset-universe-title">
-          <div class="panel-title-row"><div><span class="eyebrow">Beyond the stock market</span><h3 id="asset-universe-title">Fictional Asset Universe</h3></div></div>
-          <p class="panel-intro">Compare invented bonds, properties, businesses, and alternative funds. Every product is a simplified learning example—not a real financial product or recommendation.</p>
-          <div class="asset-catalog-grid" data-asset-catalog></div>
-          <form class="asset-order-form" data-asset-form>
-            <div class="field"><label for="asset-product">Choose a fictional asset</label><select id="asset-product" name="product" data-asset-select></select></div>
-            <div class="field"><label for="asset-quantity" data-asset-quantity-label>Investment amount</label><input id="asset-quantity" name="quantity" type="number" min="1" max="1000000000" step="100" value="1000" required><small data-asset-order-hint>Dollar amount for bonds and alternative funds.</small></div>
-            <div class="asset-order-actions"><button type="submit" value="buy">Buy / add</button><button class="secondary" type="submit" value="sell">Sell / withdraw</button></div>
-            <p class="form-error" data-asset-error role="alert"></p>
-            <p class="status-message" data-asset-status role="status"></p>
-          </form>
-          <h4 class="subsection-title">Your named asset holdings</h4>
-          <div class="asset-holdings-grid" data-asset-holdings></div>
-        </section>
-
         <section class="panel dream-goals-panel" aria-labelledby="dream-goals-title">
           <div class="panel-title-row"><div><span class="eyebrow">Choose what wealth is for</span><h3 id="dream-goals-title">Dream Goals</h3></div></div>
           <p class="panel-intro">Pursue several goals at once. Goal funds have separate save and withdraw controls; other goals track your current net worth, assets, or passive income. Marking a goal as active never moves money.</p>
-          <div class="goal-category-grid" data-goals-dashboard></div>
+          <details class="advanced-section dream-goals-details">
+            <summary>Browse all available goals</summary>
+            <div class="goal-category-grid" data-goals-dashboard></div>
+          </details>
           <p class="score-method-note">Goal costs are fictional learning benchmarks, not real-world price estimates. Your active goals are saved locally.</p>
         </section>
 
@@ -132,12 +173,14 @@
         </section>
 
         <section class="panel analysis-panel" aria-labelledby="analysis-title">
-          <div class="panel-title-row"><div><span class="eyebrow">Based on your whole financial life</span><h3 id="analysis-title">Personalized Portfolio Analysis</h3></div></div>
-          <div class="analysis-insights" data-portfolio-analysis aria-live="polite"></div>
-          <p class="analysis-disclaimer">Educational feedback from your local simulator data, not a recommendation to buy or sell.</p>
+          <details class="advanced-section">
+            <summary><span class="eyebrow">Based on your whole financial life</span> · Personalized Portfolio Analysis</summary>
+            <div class="analysis-insights" data-portfolio-analysis aria-live="polite"></div>
+            <p class="analysis-disclaimer">Educational feedback from your local simulator data, not a recommendation to buy or sell.</p>
+          </details>
         </section>
 
-        <section class="panel journey-achievements-panel" aria-labelledby="achievements-title">
+        <section class="panel journey-achievements-panel" id="achievements-area" aria-labelledby="achievements-title">
           <div class="panel-title-row"><div><span class="eyebrow">Milestones worth celebrating</span><h3 id="achievements-title">Journey Badges</h3></div></div>
           <div class="achievement-list" data-achievements></div>
           <p class="score-method-note">Badges are saved with this browser's simulator progress.</p>
@@ -152,6 +195,8 @@
       </div>
     </section>
 
+    <section class="economy-events-section" id="economy-events-area" aria-labelledby="economy-events-title">
+    <div class="economy-events-heading"><span class="eyebrow">Economy &amp; Events</span><h2 id="economy-events-title">Explore the simulated economy</h2><p class="panel-intro">See how fictional conditions can affect markets, costs, and your financial plan.</p></div>
     <div class="market-summary panel">
       <div><span class="eyebrow">Simulated month <span data-market-day>1</span></span><h3>Market snapshot</h3></div>
       <p data-market-summary>Advance the market to see how prices and economic conditions move. Each refresh simulates one month.</p>
@@ -186,11 +231,34 @@
         <div class="event-library-grid" data-event-library></div>
       </details>
     </section>
+    </section>
 
+    <section class="investments-section" id="investments-area" aria-labelledby="investments-title">
+      <div class="simulator-area-heading"><span class="eyebrow">Choose how to build</span><h2 id="investments-title">Investments</h2><p class="panel-intro">Explore fictional assets, compare their roles, and use virtual cash to practice.</p></div>
+      <section class="panel asset-universe-panel" aria-labelledby="asset-universe-title">
+        <div class="panel-title-row"><div><span class="eyebrow">Beyond the stock market</span><h3 id="asset-universe-title">Fictional Asset Universe</h3></div></div>
+        <p class="panel-intro">Compare invented bonds, properties, businesses, and alternative funds. Every product is a simplified learning example—not a real financial product or recommendation.</p>
+        <details class="advanced-section asset-catalog-details">
+          <summary>Compare fictional options by risk and return</summary>
+          <div class="asset-catalog-grid" data-asset-catalog></div>
+        </details>
+        <form class="asset-order-form" data-asset-form>
+          <div class="field"><label for="asset-product">Choose a fictional asset <span class="help-tip" tabindex="0" data-tooltip="Select one of the fictional assets to see its cost or investment amount before placing a practice order." aria-label="About fictional assets">?</span></label><select id="asset-product" name="product" data-asset-select></select></div>
+          <div class="field"><label for="asset-quantity" data-asset-quantity-label>Investment amount</label><input id="asset-quantity" name="quantity" type="number" min="1" max="1000000000" step="100" value="1000" required><small data-asset-order-hint>Dollar amount for bonds and alternative funds.</small></div>
+          <div class="asset-order-actions"><button type="submit" value="buy">Buy / add</button><button class="secondary" type="submit" value="sell">Sell / withdraw</button></div>
+          <p class="form-error" data-asset-error role="alert"></p>
+          <p class="status-message" data-asset-status role="status"></p>
+        </form>
+        <h4 class="subsection-title">Your named asset holdings</h4>
+        <div class="asset-holdings-grid" data-asset-holdings></div>
+      </section>
     <div class="simulator-columns">
       <section class="panel market-panel" aria-labelledby="stocks-title">
         <div class="panel-title-row"><div><h3 id="stocks-title">Fictional companies</h3><p class="panel-intro">Explore invented blue chip, growth, and speculative businesses. Open a profile to compare business models and learning-only risk ratings.</p></div><span class="market-pill"><span class="live-dot"></span> Fictional · simulated</span></div>
-        <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Company</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Month change</th><th scope="col">Shares owned</th></tr></thead><tbody data-market-rows></tbody></table></div>
+        <details class="advanced-section">
+          <summary>Browse all fictional companies</summary>
+          <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Company</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Month change</th><th scope="col">Shares owned</th></tr></thead><tbody data-market-rows></tbody></table></div>
+        </details>
       </section>
 
       <section class="panel trade-panel" aria-labelledby="trade-title">
@@ -207,21 +275,28 @@
       </section>
     </div>
 
-    <section class="panel holdings-panel" aria-labelledby="holdings-title">
-      <div class="panel-title-row"><div><h3 id="holdings-title">Your holdings</h3><p class="panel-intro">Track the value and unrealized gain or loss for each position.</p></div></div>
-      <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Stock</th><th scope="col">Shares</th><th scope="col">Average cost</th><th scope="col">Current value</th><th scope="col">Unrealized P/L</th></tr></thead><tbody data-holdings-rows></tbody></table></div>
-      <p class="table-empty" data-holdings-empty>No holdings yet. Choose a stock above to make your first practice trade.</p>
-    </section>
+    <details class="advanced-section">
+      <summary>Your stock holdings</summary>
+      <section class="panel holdings-panel" aria-labelledby="holdings-title">
+        <div class="panel-title-row"><div><h3 id="holdings-title">Your holdings</h3><p class="panel-intro">Track the value and unrealized gain or loss for each position.</p></div></div>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Stock</th><th scope="col">Shares</th><th scope="col">Average cost</th><th scope="col">Current value</th><th scope="col">Unrealized P/L</th></tr></thead><tbody data-holdings-rows></tbody></table></div>
+        <p class="table-empty" data-holdings-empty>No holdings yet. Choose a stock above to make your first practice trade.</p>
+      </section>
+    </details>
 
-    <section class="panel history-panel" aria-labelledby="history-title">
-      <div class="panel-title-row"><div><h3 id="history-title">Transaction history</h3><p class="panel-intro">Your recent practice trades, stored on this device.</p></div><button class="button secondary reset-button" type="button" data-reset-portfolio>Reset portfolio</button></div>
-      <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Date and time</th><th scope="col">Action</th><th scope="col">Stock</th><th scope="col">Shares</th><th scope="col">Price</th><th scope="col">Total</th></tr></thead><tbody data-transaction-rows></tbody></table></div>
-      <p class="table-empty" data-history-empty>No trades yet. Your practice starts whenever you’re ready.</p>
+    <details class="advanced-section">
+      <summary>Transaction history</summary>
+      <section class="panel history-panel" aria-labelledby="history-title">
+        <div class="panel-title-row"><div><h3 id="history-title">Transaction history</h3><p class="panel-intro">Your recent practice trades, stored on this device.</p></div><button class="button secondary reset-button" type="button" data-reset-portfolio>Reset portfolio</button></div>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Date and time</th><th scope="col">Action</th><th scope="col">Stock</th><th scope="col">Shares</th><th scope="col">Price</th><th scope="col">Total</th></tr></thead><tbody data-transaction-rows></tbody></table></div>
+        <p class="table-empty" data-history-empty>No trades yet. Your practice starts whenever you’re ready.</p>
+      </section>
+    </details>
     </section>
     <p class="simulator-disclaimer">Educational simulation only. Stock prices and economic scenarios are fictional and do not represent actual or historical market data. Cash balance is nominal; the separate purchasing-power index is illustrative and does not change your cash balance. This tool is not investment advice, and simulated results do not predict real-world performance.</p>
   </section>
 
-  <section class="section benefits learning-section">
+  <section class="section benefits learning-section" id="market-academy-area">
     <div class="container"><div class="section-head"><div><span class="eyebrow">Investing, in plain language</span><h2>Make each practice session a learning moment</h2><p>These ideas can help you reflect on decisions without treating market moves as guarantees.</p></div></div>
       <div class="learning-grid">
         <article class="learning-card"><span class="learning-number">01</span><h3>Know what you own</h3><p>A stock represents a share of ownership in a company. Before investing, learn how a business operates and remember that a share price can rise or fall.</p></article>
