@@ -115,11 +115,26 @@
         if (!valid([["current","Current retirement savings",0,1e12],["rate","Assumed annual return",0,100],["years","Years until retirement",.1,100],["monthly","Monthly contribution",0,1e9]])) return;
         const current=number("current"),r=number("rate")/1200,n=Math.round(number("years")*12),monthly=number("monthly"),growth=Math.pow(1+r,n);
         const balance=current*growth+(r?monthly*((growth-1)/r):monthly*n),contributions=current+monthly*n;
-        setResult(money(balance),[["Total contributions",money(contributions)],["Estimated growth",money(balance-contributions)],["Contribution period",`${n} months`]],"Projection assumes a steady return, monthly compounding, and end-of-month contributions. Actual investment returns vary.");
+        setResult(money(balance),[["Total contributions",money(contributions)],["Investment growth",money(balance-contributions)],["Contribution period",`${n} months`]],"Projection assumes a steady return, monthly compounding, and end-of-month contributions. Actual investment returns vary.");
       } else if (type === "inflation") {
         if (!valid([["amount","Current amount",0,1e12],["rate","Annual inflation rate",0,100],["years","Years into the future",0,100]])) return;
-        const amount=number("amount"),factor=Math.pow(1+number("rate")/100,number("years")),futureCost=amount*factor;
-        setResult(money(futureCost),[["Current amount",money(amount)],["Estimated future cost",money(futureCost)],["Increase in estimated cost",money(futureCost-amount)]],"Illustration assumes a constant annual inflation rate. Actual price changes vary over time.");
+        const amount=number("amount"),factor=Math.pow(1+number("rate")/100,number("years")),futureCost=amount*factor,purchasingPower=amount/factor,purchasingPowerChange=purchasingPower-amount;
+        setResult(money(futureCost),[["Future required value",money(futureCost)],["Purchasing power in today's money",money(purchasingPower)],["Purchasing power change",`${money(purchasingPowerChange)} (${amount?((purchasingPowerChange/amount)*100).toFixed(1):"0.0"}%)`]],"Illustration assumes a constant annual inflation rate. Purchasing power change compares today's amount with what that same amount could buy in the future; actual price changes vary over time.");
+      } else if (type === "net-worth") {
+        const checks=[["cash","Cash",0,1e12],["investments","Investments",0,1e12],["property","Property",0,1e12],["businesses","Businesses",0,1e12],["other-assets","Other assets",0,1e12],["mortgage","Mortgage",0,1e12],["loans","Loans",0,1e12],["credit-debt","Credit debt",0,1e12]];
+        if (!valid(checks)) return;
+        const assetFields=[["Cash","cash"],["Investments","investments"],["Property","property"],["Businesses","businesses"],["Other assets","other-assets"]];
+        const liabilityFields=[["Mortgage","mortgage"],["Loans","loans"],["Credit debt","credit-debt"]];
+        const assets=assetFields.reduce((total,[,name])=>total+number(name),0);
+        const liabilities=liabilityFields.reduce((total,[,name])=>total+number(name),0);
+        const breakdown=[["Total assets",money(assets)],...assetFields.map(([label,name])=>[label,money(number(name))]),["Total liabilities",money(liabilities)],...liabilityFields.map(([label,name])=>[label,money(number(name))])];
+        setResult(money(assets-liabilities),breakdown,"Net worth is a snapshot: total assets minus total liabilities. Enter current estimated values in the same currency.");
+      } else if (type === "passive-income") {
+        const checks=[["dividends","Dividend income",0,1e9],["bonds","Bond income",0,1e9],["rental","Rental income",0,1e9],["business-income","Business income",0,1e9],["other-income","Other passive income",0,1e9],["expenses","Monthly expenses",1,1e9]];
+        if (!valid(checks)) return;
+        const incomeFields=["dividends","bonds","rental","business-income","other-income"];
+        const income=incomeFields.reduce((total,name)=>total+number(name),0),expenses=number("expenses"),percentage=income/expenses*100,gap=Math.max(0,expenses-income);
+        setResult(money(income),[["Financial freedom progress",`${percentage.toFixed(1)}%`],["Gap remaining",money(gap)],["Monthly expenses",money(expenses)]],"Progress is total monthly passive income divided by monthly expenses. Income can fluctuate, and the ratio can exceed 100% when income is higher than expenses.");
       } else if (type === "budget") {
         if (!valid([["income","Monthly take-home income",0,1e12],["housing","Housing",0,1e12],["utilities","Utilities",0,1e12],["food","Food",0,1e12],["transport","Transportation",0,1e12],["debt","Debt payments",0,1e12],["other","Other spending",0,1e12]])) return;
         const income=number("income"),expenses=["housing","utilities","food","transport","debt","other"].reduce((sum,name)=>sum+number(name),0),remaining=income-expenses;

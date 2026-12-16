@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate your net worth by adding cash, investments, property, businesses, and other assets, then subtracting debts.">
+  <meta name="theme-color" content="#f5f8f6">
+  <title>Net Worth Calculator | Finance Tools</title>
+  <link rel="canonical" href="https://hipsday.github.io/finance-tools/calculators/net-worth/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script defer src="../../app.js"></script>
+</head>
+<body>
+<header class="site-header"><nav class="container nav" aria-label="Main navigation">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">F</span> Finance Tools</a>
+  <div class="nav-links" data-nav-links><a href="../../#calculators">Finance Calculators</a><a href="../../investment-learning-center/">Investment Learning Center</a><a href="../../blog/">Blog</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></div>
+  <div class="nav-actions"><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch color theme">☾</button><button class="menu-toggle" data-menu-toggle type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+</nav></header>
+<main>
+  <section class="container page-hero">
+    <div class="breadcrumbs"><a href="../../">Home</a> / Net worth</div>
+    <span class="eyebrow">Your complete financial picture</span>
+    <h1>Net worth calculator</h1>
+    <p class="lead">Add up what you own and what you owe to estimate your net worth and see the breakdown.</p>
+  </section>
+  <section class="container calculator-layout">
+    <form class="panel" data-calculator="net-worth">
+      <h2>Enter your assets and liabilities</h2>
+      <p class="panel-intro">Use current estimated values and enter all amounts in the same currency.</p>
+      <div class="form-grid">
+        <div class="field"><label for="cash">Cash</label><input id="cash" name="cash" type="number" min="0" max="1000000000000" step="100" value="5000" required></div>
+        <div class="field"><label for="investments">Investments</label><input id="investments" name="investments" type="number" min="0" max="1000000000000" step="100" value="25000" required></div>
+        <div class="field"><label for="property">Property</label><input id="property" name="property" type="number" min="0" max="1000000000000" step="1000" value="250000" required></div>
+        <div class="field"><label for="businesses">Businesses</label><input id="businesses" name="businesses" type="number" min="0" max="1000000000000" step="1000" value="0" required></div>
+        <div class="field"><label for="other-assets">Other assets</label><input id="other-assets" name="other-assets" type="number" min="0" max="1000000000000" step="100" value="2000" required></div>
+        <div class="field"><label for="mortgage">Mortgage</label><input id="mortgage" name="mortgage" type="number" min="0" max="1000000000000" step="1000" value="180000" required></div>
+        <div class="field"><label for="loans">Loans</label><input id="loans" name="loans" type="number" min="0" max="1000000000000" step="100" value="5000" required></div>
+        <div class="field"><label for="credit-debt">Credit debt</label><input id="credit-debt" name="credit-debt" type="number" min="0" max="1000000000000" step="100" value="1000" required></div>
+        <div class="field full"><label for="currency">Currency</label><select id="currency" name="currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div>
+      </div>
+      <p class="form-error" data-error role="alert"></p>
+      <div class="form-actions"><button type="submit">Update estimate</button></div>
+    </form>
+    <section class="panel result-panel" data-result aria-live="polite">
+      <h2>Your estimated net worth</h2><p class="panel-intro">A snapshot based on the values you entered.</p>
+      <div class="result-amount" data-result-amount></div><div class="result-stat-grid" data-result-stats></div>
+      <p class="result-note" data-result-note></p>
+      <div class="result-actions"><button type="button" data-copy-results>Copy results</button><button type="button" data-share-results>Share</button></div>
+    </section>
+  </section>
+  <section class="article-section"><article class="container content-copy">
+    <h2>What net worth means</h2>
+    <p>Net worth is the difference between the value of your assets and the balances of your liabilities at a point in time. Assets can include money in accounts, investments, property, business interests, and other items with value. Liabilities include debts such as a mortgage, personal loans, and credit balances.</p>
+    <h2>Why track net worth?</h2>
+    <p>A periodic estimate can help you see how your overall financial position changes, complementing a monthly budget that focuses on income and spending. Use consistent valuation methods and update the snapshot occasionally; the number alone does not measure financial well-being or how much cash is readily available.</p>
+    <h2>Formula and example</h2>
+    <div class="formula">Net worth = total assets − total liabilities</div>
+    <p>For example, $282,000 in total assets minus $186,000 in debts gives an estimated net worth of $96,000. Your result also itemizes each asset and liability category so you can review the estimate.</p>
+    <p>Property and business values can be difficult to estimate and may change. This tool is an educational snapshot, not an appraisal or financial recommendation.</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item"><h3>Can my net worth be negative?</h3><p>Yes. If your liabilities add up to more than your assets, the calculation will show a negative net worth. It is a point-in-time measure, not a judgment.</p></div>
+    <div class="faq-item"><h3>How often should I calculate net worth?</h3><p>Some people review it every few months or once a year. Choose an interval that helps you understand changes without overreacting to short-term shifts in asset values.</p></div>
+    <div class="faq-item"><h3>Should I include the value of my home?</h3><p>You can include a reasonable current estimate under property and enter any outstanding mortgage under liabilities. Avoid counting the mortgage payoff as an asset or subtracting it twice.</p></div>
+    <h2>Related finance calculators</h2>
+    <p>Use the <a href="../budget/">monthly budget calculator</a> to compare income and expenses, plan a reserve with the <a href="../emergency-fund/">emergency fund calculator</a>, or explore retirement projections with the <a href="../retirement/">retirement calculator</a>.</p>
+  </article></section>
+</main>
+<footer class="site-footer"><div class="container footer-bottom"><span>© 2026 Finance Tools</span><a href="../../privacy.html">Privacy policy</a></div></footer>
+</body>
+</html>

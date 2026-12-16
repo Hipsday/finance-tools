@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add monthly dividend, bond, rental, business, and other passive income to measure progress toward covering expenses.">
+  <meta name="theme-color" content="#f5f8f6">
+  <title>Passive Income Calculator | Finance Tools</title>
+  <link rel="canonical" href="https://hipsday.github.io/finance-tools/calculators/passive-income/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script defer src="../../app.js"></script>
+</head>
+<body>
+<header class="site-header"><nav class="container nav" aria-label="Main navigation">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">F</span> Finance Tools</a>
+  <div class="nav-links" data-nav-links><a href="../../#calculators">Finance Calculators</a><a href="../../investment-learning-center/">Investment Learning Center</a><a href="../../blog/">Blog</a><a href="../../about.html">About</a><a href="../../contact.html">Contact</a></div>
+  <div class="nav-actions"><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch color theme">☾</button><button class="menu-toggle" data-menu-toggle type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+</nav></header>
+<main>
+  <section class="container page-hero">
+    <div class="breadcrumbs"><a href="../../">Home</a> / Passive income</div>
+    <span class="eyebrow">Track progress toward financial freedom</span>
+    <h1>Passive income calculator</h1>
+    <p class="lead">Compare monthly income from different sources with your expenses to see your financial freedom progress and remaining gap.</p>
+  </section>
+  <section class="container calculator-layout">
+    <form class="panel" data-calculator="passive-income">
+      <h2>Your monthly income and expenses</h2>
+      <p class="panel-intro">Enter average monthly amounts in the same currency. Use after-cost income estimates where practical.</p>
+      <div class="form-grid">
+        <div class="field"><label for="dividends">Dividend income</label><input id="dividends" name="dividends" type="number" min="0" max="1000000000" step="10" value="200" required></div>
+        <div class="field"><label for="bonds">Bond income</label><input id="bonds" name="bonds" type="number" min="0" max="1000000000" step="10" value="50" required></div>
+        <div class="field"><label for="rental">Rental income</label><input id="rental" name="rental" type="number" min="0" max="1000000000" step="10" value="800" required></div>
+        <div class="field"><label for="business-income">Business income</label><input id="business-income" name="business-income" type="number" min="0" max="1000000000" step="10" value="100" required></div>
+        <div class="field"><label for="other-income">Other passive income</label><input id="other-income" name="other-income" type="number" min="0" max="1000000000" step="10" value="50" required></div>
+        <div class="field"><label for="expenses">Monthly expenses</label><input id="expenses" name="expenses" type="number" min="1" max="1000000000" step="50" value="3000" required></div>
+        <div class="field full"><label for="currency">Currency</label><select id="currency" name="currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div>
+      </div>
+      <p class="form-error" data-error role="alert"></p>
+      <div class="form-actions"><button type="submit">Update estimate</button></div>
+    </form>
+    <section class="panel result-panel" data-result aria-live="polite">
+      <h2>Your passive income snapshot</h2><p class="panel-intro">A monthly estimate based on your inputs.</p>
+      <div class="result-amount" data-result-amount></div><div class="result-stat-grid" data-result-stats></div>
+      <p class="result-note" data-result-note></p>
+      <div class="result-actions"><button type="button" data-copy-results>Copy results</button><button type="button" data-share-results>Share</button></div>
+    </section>
+  </section>
+  <section class="article-section"><article class="container content-copy">
+    <h2>Understanding financial freedom progress</h2>
+    <p>Passive income is commonly used to describe income from assets or activities that may require less day-to-day work than a regular job, though most sources still need time, management, or capital. Dividends, bond payments, rental property, business interests, and other sources can vary in reliability and amount.</p>
+    <h2>Why compare income with expenses?</h2>
+    <p>Comparing estimated recurring income with monthly expenses creates a simple way to track progress toward covering your spending. It is a useful learning measure, not a complete definition of financial freedom. Taxes, vacancies, fees, changing distributions, irregular costs, and the time needed to manage an asset can affect the income available to you.</p>
+    <h2>Formula and example</h2>
+    <div class="formula">Total passive income = dividends + bond income + rental income + business income + other passive income<br>Financial freedom percentage = total passive income ÷ monthly expenses × 100<br>Gap remaining = max(0, monthly expenses − total passive income)</div>
+    <p>For example, $1,200 of estimated monthly passive income against $3,000 of monthly expenses equals 40% progress and a $1,800 gap. If income is higher than expenses, the percentage can exceed 100% and the gap is zero.</p>
+    <p>Use conservative, realistic income estimates and remember that income streams can fluctuate or stop. This calculator is for education and planning, not a guarantee or investment recommendation.</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item"><h3>What counts as passive income?</h3><p>This calculator offers common categories such as dividends, bond income, rental income, business income, and other income. Whether a source is truly passive depends on the work, costs, and risks involved.</p></div>
+    <div class="faq-item"><h3>Can financial freedom progress exceed 100%?</h3><p>Yes. The percentage is passive income divided by monthly expenses. If estimated income exceeds expenses, the ratio is above 100% and the remaining gap is shown as zero.</p></div>
+    <div class="faq-item"><h3>Should I enter income before or after expenses?</h3><p>For a more useful comparison, consider entering the amount you expect to keep after relevant operating costs, such as rental upkeep or business expenses. Tax treatment differs by person and location.</p></div>
+    <h2>Related finance calculators</h2>
+    <p>Explore your broader balance sheet with the <a href="../net-worth/">net worth calculator</a>, estimate a retirement balance with the <a href="../retirement/">retirement calculator</a>, or plan your monthly spending with the <a href="../budget/">monthly budget calculator</a>.</p>
+  </article></section>
+</main>
+<footer class="site-footer"><div class="container footer-bottom"><span>© 2026 Finance Tools</span><a href="../../privacy.html">Privacy policy</a></div></footer>
+</body>
+</html>
