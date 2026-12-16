@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate an affordable home price and principal-and-interest payment from gross monthly income, down payment, mortgage rate, and term.">
+  <meta name="theme-color" content="#f5f8f6">
+  <title>Mortgage Affordability Calculator | Finance Tools</title>
+  <link rel="canonical" href="https://hipsday.github.io/finance-tools/calculators/mortgage-affordability/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script defer src="../../app.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the calculator estimate an affordable home price?","acceptedAnswer":{"@type":"Answer","text":"It limits the estimated monthly principal-and-interest payment to 28% of gross monthly income, calculates a loan amount at the entered rate and term, then adds the down payment."}},{"@type":"Question","name":"Does the estimate include property taxes and insurance?","acceptedAnswer":{"@type":"Answer","text":"No. Taxes, homeowners insurance, mortgage insurance, HOA dues, other debts, utilities, and closing costs are excluded, so the estimate may be higher than a lender's affordability amount."}},{"@type":"Question","name":"Is 28% a lender approval rule?","acceptedAnswer":{"@type":"Answer","text":"No. It is a simplified planning guideline used by this calculator, not a universal standard or lender decision. Actual underwriting considers many individual factors."}}]}</script>
+</head>
+<body>
+<header class="site-header"><nav class="container nav" aria-label="Main navigation">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">F</span> Finance Tools</a>
+  <div class="nav-links" data-nav-links><a href="../../#calculators">Finance Calculators</a><a href="../../investment-learning-center/">Investment Learning Center</a><a href="../../market-survival-arena/">Market Survival Arena</a><a href="../../blog/">Blog</a><a href="../../about.html">About</a></div>
+  <div class="nav-actions"><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch color theme">☾</button><button class="menu-toggle" data-menu-toggle type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+</nav></header>
+<main>
+  <section class="container page-hero">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../../#calculators">Finance calculators</a> / Mortgage affordability</div>
+    <span class="eyebrow">Plan a housing budget</span>
+    <h1>Mortgage affordability calculator</h1>
+    <p class="lead">Explore an estimated home price from income, down payment, interest rate, and loan term.</p>
+  </section>
+  <section class="container calculator-layout">
+    <form class="panel" data-calculator="mortgage-affordability">
+      <h2>Your home-buying assumptions</h2><p class="panel-intro">The payment guideline covers principal and interest only.</p>
+      <div class="form-grid">
+        <div class="field"><label for="income">Gross monthly income</label><input id="income" name="income" type="number" min="1" max="1000000000" step="100" value="8000" required></div>
+        <div class="field"><label for="down-payment">Down payment</label><input id="down-payment" name="down-payment" type="number" min="0" max="1000000000000" step="1000" value="60000" required></div>
+        <div class="field"><label for="rate">Mortgage interest rate (%)</label><input id="rate" name="rate" type="number" min="0" max="30" step="0.1" value="6.5" required></div>
+        <div class="field"><label for="years">Loan term (years)</label><input id="years" name="years" type="number" min="1" max="50" step="1" value="30" required></div>
+        <div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div>
+      </div>
+      <p class="form-error" data-error role="alert"></p><div class="form-actions"><button type="submit">Estimate affordability</button></div>
+    </form>
+    <section class="panel result-panel" data-result aria-live="polite">
+      <h2>Estimated affordable home price</h2><p class="panel-intro">A screening estimate, not a loan approval.</p>
+      <div class="result-amount" data-result-amount></div><div class="result-stat-grid" data-result-stats></div>
+      <p class="result-note" data-result-note></p>
+      <div class="result-actions"><button type="button" data-copy-results>Copy results</button><button type="button" data-share-results>Share</button></div>
+    </section>
+  </section>
+  <section class="article-section"><article class="container content-copy">
+    <h2>What mortgage affordability means</h2>
+    <p>Mortgage affordability is the amount of housing cost a household may be able to carry while continuing to meet other financial obligations. It is different from the maximum amount a lender might approve and from the price of a home a buyer chooses to purchase. This calculator offers a starting estimate using gross monthly income, a down payment, an assumed fixed interest rate, and a loan term. It converts a simple payment guideline into a possible loan amount, then adds the down payment to estimate a home price.</p>
+    <p>The estimate uses 28% of gross monthly income as a principal-and-interest payment ceiling. This guideline is only one possible planning convention. Lenders use their own underwriting criteria, which can include credit history, debts, assets, employment, loan type, property details, down payment source, and documented income. A household may also choose a lower payment to preserve flexibility. The result should not be read as a promise of lender approval or a recommendation to spend up to the displayed amount.</p>
+    <h2>Inputs to review before calculating</h2>
+    <p><strong>Gross monthly income</strong> is income before taxes and deductions. If income is variable, seasonal, self-employed, or shared across a household, consider how a lender or household budget would treat it. The calculator does not validate employment or convert annual and weekly income; enter a monthly estimate. Net take-home pay can be much lower than gross income, so compare the result with your actual monthly cash flow as well.</p>
+    <p><strong>Down payment</strong> is the amount paid toward the purchase price rather than financed through the mortgage. A larger down payment reduces the amount borrowed, but using all savings may leave little for emergencies, repairs, closing costs, and moving. The calculator adds the entered amount directly to the estimated loan principal. It does not determine mortgage insurance requirements, down-payment assistance, or the source of funds.</p>
+    <p><strong>Interest rate</strong> is the assumed annual mortgage rate. The estimate treats the rate as fixed for the full selected term and converts it to a monthly rate. Actual offers depend on loan type, market conditions, points, credit, fees, and lender terms. A small rate change can materially affect a long-term payment. <strong>Loan term</strong> is the number of years used to repay principal and interest with equal monthly payments. A shorter term typically has higher monthly payments and lower total interest, all else equal.</p>
+    <h2>Formula and payment guideline</h2>
+    <div class="formula">Monthly principal-and-interest budget = gross monthly income × 28%<br>Loan amount = payment × [1 − (1 + monthly rate)<sup>−number of payments</sup>] ÷ monthly rate<br>Estimated home price = loan amount + down payment<br>Total interest = monthly payment × number of payments − loan amount</div>
+    <p>When the rate is zero, the loan amount is monthly payment multiplied by the number of payments. The 28% rule in this calculator applies only to principal and interest. It does not include property taxes, homeowners insurance, mortgage insurance, HOA or condominium dues, utilities, maintenance, other debt payments, closing fees, or changes in income. Your real housing cost may be substantially higher.</p>
+    <h2>Three practical examples</h2>
+    <div class="example-card"><h3>Example 1: a first affordability check</h3><p>A household enters $8,000 gross monthly income, a $60,000 down payment, a 6.5% rate, and a 30-year term. The payment guideline is $2,240 monthly for principal and interest. The calculator estimates a loan size using that payment, adds the down payment, and shows lifetime modeled interest. Taxes and insurance must still be estimated separately before comparing with take-home pay.</p></div>
+    <div class="example-card"><h3>Example 2: choosing a shorter term</h3><p>A buyer compares the same income and down payment using a 15-year rather than a 30-year mortgage. The shorter term means fewer payments and can lower total interest, but a fixed payment budget supports a smaller loan principal at the same rate. The household should test whether a shorter term fits actual monthly expenses and leaves room for savings.</p></div>
+    <div class="example-card"><h3>Example 3: changing the interest assumption</h3><p>A buyer changes the assumed interest rate from 5.5% to 7% while keeping income, down payment, and term constant. Because the same monthly payment supports a smaller principal at the higher rate, the estimated home price falls. The comparison illustrates rate sensitivity, not a prediction of future mortgage offers.</p></div>
+    <h2>Build a complete housing budget</h2>
+    <p>Before setting a search price, list recurring and irregular ownership costs. Property tax rates and assessment methods differ by location. Insurance premiums depend on coverage and local risks. Mortgage insurance may apply depending on loan structure and down payment. Maintenance can include routine upkeep as well as occasional large repairs. A condominium or planned community may have association dues, special assessments, and rules that affect costs. These amounts are not included in the monthly payment guideline.</p>
+    <p>Also account for closing expenses and the cost of moving. A buyer may need inspections, legal services, appraisal fees, lender fees, title services, prepaid taxes, or other charges. These vary by jurisdiction and transaction. A larger down payment can reduce principal, but draining an emergency reserve to reach a target price can make a household less resilient after purchase. Leave room for unexpected expenses and changes in income.</p>
+    <p>Compare the estimated payment with take-home income and the rest of the household budget. If existing student loans, vehicle payments, or credit balances are significant, the 28% guideline alone will not describe the overall debt load. The <a href="../budget/">monthly budget calculator</a> can help review income and expenses, while the <a href="../net-worth/">net worth calculator</a> can organize savings and debts. A lender can explain actual qualification criteria and loan options.</p>
+    <h2>How interest and term affect a mortgage</h2>
+    <p>A fixed-rate amortizing mortgage has a regular payment of principal and interest. Early payments usually include a larger interest portion because interest is calculated on the remaining balance. As principal is repaid, the interest portion generally declines. The calculator estimates the scheduled total interest over the full term, assuming every payment is made on time and the rate remains unchanged. It does not model extra principal payments, refinancing, missed payments, or fees.</p>
+    <p>Compare scenarios rather than selecting a single result as a target. A slightly lower price, larger down payment, lower rate, or different term can affect the payment and total interest. The right trade-off depends on liquidity, other goals, risk tolerance, and local housing costs. A lower payment achieved through a longer term may mean paying interest for more years. A higher payment on a shorter term may reduce flexibility if income changes.</p>
+    <h2>Use professional estimates for decisions</h2>
+    <p>Mortgage markets and consumer protections vary. Ask potential lenders for a written estimate that itemizes principal, interest, taxes, insurance, mortgage insurance, fees, and other payments. Compare the annual percentage rate and loan terms where applicable, and understand whether the rate can change. Do not rely on a calculator's estimated maximum price as proof that a particular home is affordable or that an application will be accepted.</p>
+    <p>This calculator is educational and is not a loan offer, underwriting decision, or financial recommendation. It cannot assess your credit, other obligations, property, local taxes, eligibility, or legal documents. Seek qualified advice for a major borrowing decision. For general saving concepts, read <a href="../../blog/50-30-20-budget-rule/">the 50/30/20 budget guide</a>, then consider whether a purchase still leaves an accessible reserve.</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item"><h3>How does the calculator estimate an affordable home price?</h3><p>It limits the estimated monthly principal-and-interest payment to 28% of gross monthly income, calculates a loan amount at the entered rate and term, then adds the down payment. It is a simplified planning estimate.</p></div>
+    <div class="faq-item"><h3>Does the estimate include property taxes and insurance?</h3><p>No. Taxes, homeowners insurance, mortgage insurance, HOA dues, other debts, utilities, maintenance, and closing costs are excluded. The estimate may be higher than a lender's affordability amount or a comfortable household budget.</p></div>
+    <div class="faq-item"><h3>Is 28% a lender approval rule?</h3><p>No. It is a simplified planning guideline used by this calculator, not a universal standard or lender decision. Actual underwriting considers many individual factors and differs across lenders and locations.</p></div>
+    <div class="faq-item"><h3>What if my monthly income changes?</h3><p>Use a conservative monthly estimate and compare it with take-home income. Variable or seasonal earnings may require additional reserves and a different underwriting approach than this simple estimate can show.</p></div>
+    <h2>Related calculators and learning</h2>
+    <div class="related-reading"><p><a href="../rent-vs-buy/">Rent vs Buy Calculator</a> · <a href="../loan-repayment/">Loan Repayment Calculator</a> · <a href="../budget/">Monthly Budget Calculator</a> · <a href="../net-worth/">Net Worth Calculator</a></p><p><a href="../../blog/50-30-20-budget-rule/">50/30/20 Budget Rule</a> · <a href="../../blog/save-first-10000/">How to Save Your First $10,000</a></p><p>Explore the <a href="../../investment-learning-center/">Investment Learning Center</a> and the <a href="../../investment-learning-center/#financial-journey-area">Financial Freedom Journey</a> for broader financial education.</p></div>
+  </article></section>
+</main>
+<footer class="site-footer"><div class="container footer-bottom"><span>© 2026 Finance Tools</span><a href="../../privacy.html">Privacy policy</a></div></footer>
+</body>
+</html>

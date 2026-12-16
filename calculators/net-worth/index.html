@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Calculate your net worth by adding cash, investments, property, businesses, and other assets, then subtracting debts.">
+  <meta name="description" content="Calculate net worth from cash, investments, property, business assets, and liabilities. Explore asset allocation, financial health, examples, and planning guidance.">
   <meta name="theme-color" content="#f5f8f6">
   <title>Net Worth Calculator | Finance Tools</title>
   <link rel="canonical" href="https://hipsday.github.io/finance-tools/calculators/net-worth/">
   <link rel="stylesheet" href="../../styles.css">
   <script defer src="../../app.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is included in net worth?","acceptedAnswer":{"@type":"Answer","text":"Net worth is total assets, such as cash, savings, investments, property, and business value, minus liabilities such as mortgages, student loans, and credit card debt."}},{"@type":"Question","name":"Can net worth be negative?","acceptedAnswer":{"@type":"Answer","text":"Yes. Net worth is negative when total liabilities exceed total assets. It is a point-in-time measure and does not by itself describe a person's complete financial health."}},{"@type":"Question","name":"How often should I calculate net worth?","acceptedAnswer":{"@type":"Answer","text":"A periodic review, such as quarterly or annually, can show longer-term changes. Use consistent valuation methods and avoid reacting to every short-term movement."}}]}</script>
 </head>
 <body>
 <header class="site-header"><nav class="container nav" aria-label="Main navigation">
@@ -18,7 +19,7 @@
 </nav></header>
 <main>
   <section class="container page-hero">
-    <div class="breadcrumbs"><a href="../../">Home</a> / Net worth</div>
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../../#calculators">Finance calculators</a> / Net worth</div>
     <span class="eyebrow">Your complete financial picture</span>
     <h1>Net worth calculator</h1>
     <p class="lead">Add up what you own and what you owe to estimate your net worth and see the breakdown.</p>
@@ -29,13 +30,17 @@
       <p class="panel-intro">Use current estimated values and enter all amounts in the same currency.</p>
       <div class="form-grid">
         <div class="field"><label for="cash">Cash</label><input id="cash" name="cash" type="number" min="0" max="1000000000000" step="100" value="5000" required></div>
-        <div class="field"><label for="investments">Investments</label><input id="investments" name="investments" type="number" min="0" max="1000000000000" step="100" value="25000" required></div>
-        <div class="field"><label for="property">Property</label><input id="property" name="property" type="number" min="0" max="1000000000000" step="1000" value="250000" required></div>
-        <div class="field"><label for="businesses">Businesses</label><input id="businesses" name="businesses" type="number" min="0" max="1000000000000" step="1000" value="0" required></div>
+        <div class="field"><label for="emergency-fund">Emergency fund</label><input id="emergency-fund" name="emergency-fund" type="number" min="0" max="1000000000000" step="100" value="10000" required></div>
+        <div class="field"><label for="stocks">Stock investments</label><input id="stocks" name="stocks" type="number" min="0" max="1000000000000" step="100" value="25000" required></div>
+        <div class="field"><label for="bonds">Bond investments</label><input id="bonds" name="bonds" type="number" min="0" max="1000000000000" step="100" value="5000" required></div>
+        <div class="field"><label for="property">Property value</label><input id="property" name="property" type="number" min="0" max="1000000000000" step="1000" value="250000" required></div>
+        <div class="field"><label for="businesses">Business value</label><input id="businesses" name="businesses" type="number" min="0" max="1000000000000" step="1000" value="0" required></div>
         <div class="field"><label for="other-assets">Other assets</label><input id="other-assets" name="other-assets" type="number" min="0" max="1000000000000" step="100" value="2000" required></div>
         <div class="field"><label for="mortgage">Mortgage</label><input id="mortgage" name="mortgage" type="number" min="0" max="1000000000000" step="1000" value="180000" required></div>
-        <div class="field"><label for="loans">Loans</label><input id="loans" name="loans" type="number" min="0" max="1000000000000" step="100" value="5000" required></div>
-        <div class="field"><label for="credit-debt">Credit debt</label><input id="credit-debt" name="credit-debt" type="number" min="0" max="1000000000000" step="100" value="1000" required></div>
+        <div class="field"><label for="student-loans">Student loans</label><input id="student-loans" name="student-loans" type="number" min="0" max="1000000000000" step="100" value="15000" required></div>
+        <div class="field"><label for="credit-debt">Credit card debt</label><input id="credit-debt" name="credit-debt" type="number" min="0" max="1000000000000" step="100" value="1000" required></div>
+        <div class="field"><label for="personal-loans">Personal loans</label><input id="personal-loans" name="personal-loans" type="number" min="0" max="1000000000000" step="100" value="0" required></div>
+        <div class="field"><label for="other-debt">Other debt</label><input id="other-debt" name="other-debt" type="number" min="0" max="1000000000000" step="100" value="0" required></div>
         <div class="field full"><label for="currency">Currency</label><select id="currency" name="currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div>
       </div>
       <p class="form-error" data-error role="alert"></p>
@@ -44,25 +49,48 @@
     <section class="panel result-panel" data-result aria-live="polite">
       <h2>Your estimated net worth</h2><p class="panel-intro">A snapshot based on the values you entered.</p>
       <div class="result-amount" data-result-amount></div><div class="result-stat-grid" data-result-stats></div>
+      <div class="finance-visuals">
+        <section class="finance-visual-card"><h3>Asset allocation</h3><div class="pie-chart" data-pie-chart role="img" aria-label="Asset allocation chart"></div><ul class="pie-legend" data-pie-legend></ul></section>
+        <section class="finance-visual-card"><h3>Liability breakdown</h3><ul class="breakdown-list" data-liability-breakdown></ul><div class="health-score"><span>Financial health score</span><strong data-health-score></strong></div><p class="result-note">A simple asset-coverage indicator, not a complete health rating.</p></section>
+      </div>
       <p class="result-note" data-result-note></p>
       <div class="result-actions"><button type="button" data-copy-results>Copy results</button><button type="button" data-share-results>Share</button></div>
     </section>
   </section>
   <section class="article-section"><article class="container content-copy">
-    <h2>What net worth means</h2>
-    <p>Net worth is the difference between the value of your assets and the balances of your liabilities at a point in time. Assets can include money in accounts, investments, property, business interests, and other items with value. Liabilities include debts such as a mortgage, personal loans, and credit balances.</p>
-    <h2>Why track net worth?</h2>
-    <p>A periodic estimate can help you see how your overall financial position changes, complementing a monthly budget that focuses on income and spending. Use consistent valuation methods and update the snapshot occasionally; the number alone does not measure financial well-being or how much cash is readily available.</p>
-    <h2>Formula and example</h2>
-    <div class="formula">Net worth = total assets − total liabilities</div>
-    <p>For example, $282,000 in total assets minus $186,000 in debts gives an estimated net worth of $96,000. Your result also itemizes each asset and liability category so you can review the estimate.</p>
-    <p>Property and business values can be difficult to estimate and may change. This tool is an educational snapshot, not an appraisal or financial recommendation.</p>
+    <h2>Net worth: a clear snapshot of your financial position</h2>
+    <p>Net worth is the value of what you own minus the value of what you owe on a particular date. It is a balance-sheet measure: it brings accounts, investments, property, business interests, and debts into one overview. A positive or rising number can be encouraging, but the result is not a score of personal worth, a complete measure of financial security, or a judgment about how you should spend. Liquidity, income stability, health, family responsibilities, goals, and access to support also matter.</p>
+    <p>This calculator helps you build that snapshot from familiar categories. Enter current balances and reasonable market-value estimates in a single currency. It totals assets and liabilities, calculates net worth, displays an asset-allocation chart, and shows an illustrative financial health score. Your entries stay in the browser; the calculation does not require an account. Update the figures when you want to compare periods, rather than expecting a daily market-value change to represent a meaningful change in your long-term plan.</p>
+    <h2>What belongs in the asset total?</h2>
+    <p><strong>Cash</strong> includes money in checking accounts, wallets, or other immediately available places. <strong>Emergency savings</strong> is a separate reserve for unexpected costs. Keep it separate from cash if you want to see your accessible safety net clearly, but do not enter the same dollars in both fields. The calculator adds both categories once. A dedicated emergency reserve can be explored in the <a href="../emergency-fund/">emergency fund calculator</a>.</p>
+    <p><strong>Stock investments</strong> can include shares and stock funds using a current account value. <strong>Bond investments</strong> can include individual bonds and bond funds. Market values move, so a statement value is only a date-specific estimate. If the calculator is part of an educational exercise, distinguish actual holdings from simulated holdings in the Investment Learning Center. Its <a href="../../investment-learning-center/#financial-journey-area">Financial Freedom Journey</a> is a separate fictional learning simulation; it does not connect to this calculator or include real assets.</p>
+    <p><strong>Property value</strong> is an estimate of current sale value rather than the original purchase price. Enter the outstanding mortgage separately as a liability; the home value is not the equity amount. The calculator subtracts the mortgage once. <strong>Business value</strong> is optional and can be hard to estimate because private businesses may not have a recent independent valuation. Avoid using a headline sales figure as if it were the value you could receive after expenses and obligations.</p>
+    <p><strong>Other assets</strong> can include valuable property, retirement account balances not already included in investments, or other assets you want to track. Use a consistent method and avoid double counting. For example, if an investment account already includes a bond fund, do not also add that same fund to another category. Asset allocation is calculated from the values entered; the slices describe the composition of this snapshot, not the suitability of an investment strategy.</p>
+    <h2>What belongs in liabilities?</h2>
+    <p>Enter the current payoff balance for a <strong>mortgage</strong>, not the original loan amount. <strong>Student loans</strong> should use current principal or payoff balances across all relevant accounts. <strong>Credit card debt</strong> should reflect what you owe, even if a statement has not closed. If you pay a card in full every month, a balance may still appear temporarily; choose a consistent date for comparing snapshots.</p>
+    <p><strong>Personal loans</strong> include installment borrowing not already listed as a student or mortgage loan. <strong>Other debt</strong> can capture obligations such as a vehicle loan, tax debt, or other borrowed balances. Use the same date for liabilities and assets where practical. Do not enter monthly payment amounts as if they were balances. A monthly budget can help organize payment flows; a net worth calculation instead compares values and debts at one moment.</p>
+    <h2>Formula, visual breakdown, and score</h2>
+    <div class="formula">Total assets = cash + emergency fund + stock investments + bond investments + property + business value + other assets<br>Total liabilities = mortgage + student loans + credit card debt + personal loans + other debt<br>Net worth = total assets − total liabilities<br>Illustrative health score = clamp(net worth ÷ total assets × 100, 0, 100), or 0 when total assets are zero</div>
+    <p>The asset-allocation pie chart divides each asset category by total assets. If an asset category is zero, it contributes no slice. The liability list reports each debt separately so that a large total does not hide which balance is most significant. These visuals are descriptive; they do not automatically label an allocation as good or bad and do not recommend that you buy, sell, or pay off a particular asset.</p>
+    <p>The financial health score is intentionally narrow. It approximates the share of assets remaining after liabilities, bounded between zero and one hundred. A high score means recorded liabilities are small relative to recorded assets in this snapshot. It does not evaluate cash flow, debt interest rates, emergency liquidity, insurance, income security, future obligations, or the risk of investments. Two households with the same score may have very different circumstances. Treat it as a prompt to inspect the breakdown, not a grade.</p>
+    <h2>Three practical examples</h2>
+    <div class="example-card"><h3>Example 1: a recent graduate</h3><p>Suppose a graduate lists $4,000 in cash, $6,000 in an emergency reserve, $20,000 in stock investments, $2,000 in bonds, and $1,000 in other assets. Their total assets are $33,000. With $15,000 in student loans, $1,000 in card debt, and $2,000 in personal borrowing, liabilities are $18,000 and estimated net worth is $15,000. A negative or modest early-career figure can be a starting point for tracking, not a verdict.</p></div>
+    <div class="example-card"><h3>Example 2: a homeowner household</h3><p>A household records $8,000 cash, $12,000 emergency savings, $35,000 in stocks, $10,000 in bonds, a home estimated at $380,000, and $5,000 of other assets. Assets total $450,000. A $260,000 mortgage, $3,000 card balance, and $2,000 other debt bring liabilities to $265,000. The resulting $185,000 net worth includes home equity, which may not be immediately spendable.</p></div>
+    <div class="example-card"><h3>Example 3: a small business owner</h3><p>An owner estimates assets of $295,000 across cash, reserves, investments, property, a business interest, and other items, then lists $105,000 of mortgage and other debts. The difference is $190,000. Because a private business valuation can change and may not be quickly converted to cash, it can be useful to view the result both with and without the business estimate.</p></div>
+    <h2>How to use the result in a plan</h2>
+    <p>Start by checking whether each amount is a balance, a value, or a payment. Then scan for duplicate entries. If the result seems surprising, temporarily remove a hard-to-estimate asset and compare the difference. Consider tracking net worth alongside monthly income and spending rather than substituting it for a budget. A household may have significant property equity and still have limited cash for a short-notice expense; conversely, a person can have useful cash reserves while carrying a planned long-term mortgage.</p>
+    <p>Choose a review interval that fits your goals. A quarterly or annual review may reveal a direction without creating pressure to react to normal market movement. Make comparisons fair by using consistent assumptions for property, business value, exchange rates, and account dates. If you change how you classify an asset, write down the change so that a new category does not look like sudden wealth growth.</p>
+    <p>When debt reduction is a priority, compare balances, interest rates, minimum payments, and the effect on your accessible savings. This calculator does not rank debts or tell you what to do. The <a href="../budget/">monthly budget calculator</a> can help review monthly cash flow, while the <a href="../retirement/">retirement calculator</a> can model a separate long-term savings scenario. For a beginner introduction to asset types and investing concepts, read <a href="../../blog/investing-for-beginners/">Investing for Beginners</a>.</p>
+    <h2>Limits and responsible interpretation</h2>
+    <p>All values are estimates. Market prices can change after the date you enter them. A home estimate is not a professional appraisal, a private business figure is not a buyer's offer, and the amount shown in an account can differ from its after-tax or after-fee value. Some assets can take time to sell or may be difficult to value. Certain future benefits, such as an expected pension, may not fit neatly into these categories and are not automatically included.</p>
+    <p>This educational calculator does not account for tax rules, transaction expenses, legal ownership, currency conversion, future income, inflation, or whether assets are available for spending. It does not provide legal, tax, investment, or debt advice. If you need a statement for lending, taxes, divorce, estate planning, or another formal process, follow the relevant institution's instructions or consult a qualified professional. Use personal figures locally and share them only with people you trust.</p>
     <h2>Frequently asked questions</h2>
-    <div class="faq-item"><h3>Can my net worth be negative?</h3><p>Yes. If your liabilities add up to more than your assets, the calculation will show a negative net worth. It is a point-in-time measure, not a judgment.</p></div>
-    <div class="faq-item"><h3>How often should I calculate net worth?</h3><p>Some people review it every few months or once a year. Choose an interval that helps you understand changes without overreacting to short-term shifts in asset values.</p></div>
-    <div class="faq-item"><h3>Should I include the value of my home?</h3><p>You can include a reasonable current estimate under property and enter any outstanding mortgage under liabilities. Avoid counting the mortgage payoff as an asset or subtracting it twice.</p></div>
-    <h2>Related finance calculators</h2>
-    <p>Use the <a href="../budget/">monthly budget calculator</a> to compare income and expenses, plan a reserve with the <a href="../emergency-fund/">emergency fund calculator</a>, or explore retirement projections with the <a href="../retirement/">retirement calculator</a>.</p>
+    <div class="faq-item"><h3>What is included in net worth?</h3><p>Net worth is total assets, such as cash, savings, investments, property, and business value, minus liabilities such as mortgages, student loans, and credit card debt. Enter values consistently and avoid counting an account or asset twice.</p></div>
+    <div class="faq-item"><h3>Can net worth be negative?</h3><p>Yes. Net worth is negative when total liabilities exceed total assets. It is a point-in-time measure and does not by itself describe a person's complete financial health, earning potential, or future options.</p></div>
+    <div class="faq-item"><h3>How often should I calculate net worth?</h3><p>A periodic review, such as quarterly or annually, can show longer-term changes. Use consistent valuation methods and avoid reacting to every short-term movement. Choose a pace that supports planning without adding stress.</p></div>
+    <div class="faq-item"><h3>Should I include my emergency fund twice?</h3><p>No. Enter emergency savings in its dedicated category and do not repeat it under cash or other assets. Separate categories improve the breakdown, but the same dollars should only be counted once in total assets.</p></div>
+    <h2>Related calculators and articles</h2>
+    <div class="related-reading"><p><a href="../budget/">Monthly Budget Calculator</a> · <a href="../emergency-fund/">Emergency Fund Calculator</a> · <a href="../retirement/">Retirement Calculator</a></p><p><a href="../../blog/investing-for-beginners/">Investing for Beginners</a> · <a href="../../blog/save-first-10000/">How to Save Your First $10,000</a></p><p>Explore the <a href="../../investment-learning-center/">Investment Learning Center</a> and its <a href="../../investment-learning-center/#financial-journey-area">Financial Freedom Journey</a> for a separate, fictional practice environment.</p></div>
   </article></section>
 </main>
 <footer class="site-footer"><div class="container footer-bottom"><span>© 2026 Finance Tools</span><a href="../../privacy.html">Privacy policy</a></div></footer>

@@ -75,6 +75,50 @@
       output.querySelector("[data-result-note]").textContent = note;
       resultSummary = `${document.title.split("|")[0].trim()}\n${headline}\n${stats.map(([label,value]) => `${label}: ${value}`).join("\n")}\n${note}`;
     };
+    const setBreakdown = (selector, entries) => {
+      const list = output.querySelector(selector);
+      if (list) list.innerHTML = entries.map(([label,value]) => `<li><span>${label}</span><strong>${value}</strong></li>`).join("");
+    };
+    const setPieChart = (entries, chartSelector = "[data-pie-chart]", legendSelector = "[data-pie-legend]") => {
+      const chart = output.querySelector(chartSelector);
+      const legend = output.querySelector(legendSelector);
+      const colors = ["#157347","#c5ee77","#6e9ad8","#d9885a","#9575cd","#e8b44a","#45b3a5"];
+      const total = entries.reduce((sum,entry) => sum + entry.value, 0);
+      let offset = 0;
+      const slices = entries.map((entry,index) => {
+        const share = total ? entry.value / total * 100 : 0;
+        const slice = `${colors[index % colors.length]} ${offset}% ${offset + share}%`;
+        offset += share;
+        return slice;
+      });
+      if (chart) {
+        chart.style.background = total ? `conic-gradient(${slices.join(",")})` : "var(--surface-alt)";
+        chart.setAttribute("aria-label", total ? `${entries.map((entry) => `${entry.label}: ${(entry.value / total * 100).toFixed(1)}%`).join(", ")}` : "No values entered");
+      }
+      if (legend) legend.innerHTML = entries.map((entry,index) => `<li><span class="pie-swatch" style="--slice-color:${colors[index % colors.length]}"></span><span>${entry.label}</span><strong>${entry.display}</strong></li>`).join("");
+    };
+    const setProgress = (value) => {
+      const meter = output.querySelector("[data-progress-meter]");
+      const label = output.querySelector("[data-progress-copy]");
+      const percentage = Math.max(0, value);
+      if (meter) meter.value = Math.min(100, percentage);
+      if (label) label.textContent = `${new Intl.NumberFormat(undefined,{notation:"compact",maximumFractionDigits:1}).format(percentage)}%`;
+    };
+    const setMilestones = (value) => {
+      const list = output.querySelector("[data-milestones]");
+      if (!list) return;
+      list.innerHTML = [[25,"Foundation"],[50,"Momentum"],[75,"Accelerating"],[100,"Financially independent"]]
+        .map(([target,label]) => `<li class="${value >= target ? "is-complete" : ""}"><span>${label}</span><strong>${target}%</strong></li>`).join("");
+    };
+    const netWorthProjection = (principal, monthly, annualRate, months) => {
+      const rate = annualRate / 1200;
+      let balance = principal;
+      for (let month = 0; month < months; month++) {
+        if (balance > 0) balance *= 1 + rate;
+        balance += monthly;
+      }
+      return balance;
+    };
     const calculate = () => {
       setError("");
       const type = form.dataset.calculator;
@@ -121,20 +165,102 @@
         const amount=number("amount"),factor=Math.pow(1+number("rate")/100,number("years")),futureCost=amount*factor,purchasingPower=amount/factor,purchasingPowerChange=purchasingPower-amount;
         setResult(money(futureCost),[["Future required value",money(futureCost)],["Purchasing power in today's money",money(purchasingPower)],["Purchasing power change",`${money(purchasingPowerChange)} (${amount?((purchasingPowerChange/amount)*100).toFixed(1):"0.0"}%)`]],"Illustration assumes a constant annual inflation rate. Purchasing power change compares today's amount with what that same amount could buy in the future; actual price changes vary over time.");
       } else if (type === "net-worth") {
-        const checks=[["cash","Cash",0,1e12],["investments","Investments",0,1e12],["property","Property",0,1e12],["businesses","Businesses",0,1e12],["other-assets","Other assets",0,1e12],["mortgage","Mortgage",0,1e12],["loans","Loans",0,1e12],["credit-debt","Credit debt",0,1e12]];
+        const checks=[["cash","Cash",0,1e12],["emergency-fund","Emergency fund",0,1e12],["stocks","Stock investments",0,1e12],["bonds","Bond investments",0,1e12],["property","Property value",0,1e12],["businesses","Business value",0,1e12],["other-assets","Other assets",0,1e12],["mortgage","Mortgage",0,1e12],["student-loans","Student loans",0,1e12],["credit-debt","Credit card debt",0,1e12],["personal-loans","Personal loans",0,1e12],["other-debt","Other debt",0,1e12]];
         if (!valid(checks)) return;
-        const assetFields=[["Cash","cash"],["Investments","investments"],["Property","property"],["Businesses","businesses"],["Other assets","other-assets"]];
-        const liabilityFields=[["Mortgage","mortgage"],["Loans","loans"],["Credit debt","credit-debt"]];
+        const assetFields=[["Cash","cash"],["Emergency fund","emergency-fund"],["Stock investments","stocks"],["Bond investments","bonds"],["Property","property"],["Business value","businesses"],["Other assets","other-assets"]];
+        const liabilityFields=[["Mortgage","mortgage"],["Student loans","student-loans"],["Credit card debt","credit-debt"],["Personal loans","personal-loans"],["Other debt","other-debt"]];
         const assets=assetFields.reduce((total,[,name])=>total+number(name),0);
         const liabilities=liabilityFields.reduce((total,[,name])=>total+number(name),0);
-        const breakdown=[["Total assets",money(assets)],...assetFields.map(([label,name])=>[label,money(number(name))]),["Total liabilities",money(liabilities)],...liabilityFields.map(([label,name])=>[label,money(number(name))])];
-        setResult(money(assets-liabilities),breakdown,"Net worth is a snapshot: total assets minus total liabilities. Enter current estimated values in the same currency.");
+        const netWorth=assets-liabilities,healthScore=assets?Math.max(0,Math.min(100,netWorth/assets*100)):0;
+        setResult(money(netWorth),[["Total assets",money(assets)],["Total liabilities",money(liabilities)],["Financial health score",`${healthScore.toFixed(0)}/100`]],"Net worth is a snapshot: total assets minus total liabilities. The health score only reflects liabilities relative to assets; it is not a complete assessment of financial well-being.");
+        setPieChart(assetFields.map(([label,name])=>({label,value:number(name),display:money(number(name))})));
+        setBreakdown("[data-liability-breakdown]",liabilityFields.map(([label,name])=>[label,money(number(name))]));
+        const score=output.querySelector("[data-health-score]");
+        if(score) score.textContent=`${healthScore.toFixed(0)}/100`;
       } else if (type === "passive-income") {
-        const checks=[["dividends","Dividend income",0,1e9],["bonds","Bond income",0,1e9],["rental","Rental income",0,1e9],["business-income","Business income",0,1e9],["other-income","Other passive income",0,1e9],["expenses","Monthly expenses",1,1e9]];
+        const checks=[["dividends","Dividend income",0,1e9],["bonds","Bond income",0,1e9],["rental","Rental income",0,1e9],["business-income","Business income",0,1e9],["interest-income","Interest income",0,1e9],["other-income","Other passive income",0,1e9],["expenses","Monthly expenses",1,1e9]];
         if (!valid(checks)) return;
-        const incomeFields=["dividends","bonds","rental","business-income","other-income"];
-        const income=incomeFields.reduce((total,name)=>total+number(name),0),expenses=number("expenses"),percentage=income/expenses*100,gap=Math.max(0,expenses-income);
-        setResult(money(income),[["Financial freedom progress",`${percentage.toFixed(1)}%`],["Gap remaining",money(gap)],["Monthly expenses",money(expenses)]],"Progress is total monthly passive income divided by monthly expenses. Income can fluctuate, and the ratio can exceed 100% when income is higher than expenses.");
+        const incomeFields=[["Dividend income","dividends"],["Bond income","bonds"],["Rental income","rental"],["Business income","business-income"],["Interest income","interest-income"],["Other passive income","other-income"]];
+        const income=incomeFields.reduce((total,[,name])=>total+number(name),0),expenses=number("expenses"),percentage=income/expenses*100,gap=Math.max(0,expenses-income),annualIncome=income*12;
+        setResult(money(income),[["Annual passive income",money(annualIncome)],["Financial freedom progress",`${percentage.toFixed(1)}%`],["Monthly income gap",money(gap)]],"Progress is monthly passive income divided by monthly expenses. Income can fluctuate, and the ratio can exceed 100% when income is higher than expenses.");
+        setPieChart(incomeFields.map(([label,name])=>({label,value:number(name),display:money(number(name))})));
+        setProgress(percentage);
+      } else if (type === "financial-freedom") {
+        if (!valid([["expenses","Monthly expenses",1,1e9],["income","Monthly passive income",0,1e9],["investments","Current investments",0,1e12]])) return;
+        const expenses=number("expenses"),income=number("income"),investments=number("investments"),percentage=income/expenses*100,gap=Math.max(0,expenses-income),portfolioTarget=expenses*300,remaining=Math.max(0,portfolioTarget-investments),portfolioProgress=investments/portfolioTarget*100;
+        setResult(`${percentage.toFixed(1)}%`,[["Monthly income gap",money(gap)],["25× expense portfolio target",money(portfolioTarget)],["Investment goal remaining",money(remaining)]],"The portfolio target uses the 25× annual expense guideline (a simplified 4% withdrawal illustration). The percentage is passive income divided by expenses; neither measure guarantees financial independence.");
+        setProgress(percentage);
+        setMilestones(portfolioProgress);
+        const remainingNode=output.querySelector("[data-goal-remaining]");
+        if(remainingNode) remainingNode.textContent=money(remaining);
+      } else if (type === "asset-allocation") {
+        const fields=[["Stocks","stocks"],["Bonds","bonds"],["Cash","cash"],["Property","property"],["Alternative assets","alternatives"]];
+        if (!valid(fields.map(([label,name])=>[name,label,0,1e12]))) return;
+        const total=fields.reduce((sum,[,name])=>sum+number(name),0);
+        if(!total){setError("Enter a value for at least one asset category to calculate your allocation.");form.elements.stocks?.focus();return;}
+        const weights=fields.map(([label,name])=>({label,value:number(name),share:number(name)/total*100}));
+        const concentration=weights.reduce((sum,item)=>sum+Math.pow(item.value/total,2),0);
+        const diversification=Math.max(0,Math.min(100,(1-concentration)/(1-1/fields.length)*100));
+        const riskRatings=[80,35,10,55,75];
+        const risk=weights.reduce((sum,item,index)=>sum+item.share*riskRatings[index],0)/100;
+        setResult(money(total),[["Diversification score",`${diversification.toFixed(0)}/100`],["Illustrative risk score",`${risk.toFixed(0)}/100`],["Asset categories",String(weights.filter((item)=>item.value>0).length)]],"Allocation percentages describe the values entered. Scores are simplified educational indicators based on concentration and broad asset-class assumptions, not personalized investment advice.");
+        setPieChart(weights.map((item)=>({label:item.label,value:item.value,display:`${item.share.toFixed(1)}%`})));
+        setProgress(diversification);
+      } else if (type === "fire") {
+        if (!valid([["expenses","Annual expenses",1,1e9],["current","Current investments",0,1e12],["monthly","Monthly contributions",0,1e9],["rate","Assumed annual return",0,40]])) return;
+        const expenses=number("expenses"),current=number("current"),monthly=number("monthly"),annualRate=number("rate"),fireNumber=expenses*25,progress=current/fireNumber*100;
+        let balance=current,months=0;
+        if(current<fireNumber){
+          if(!monthly&&!annualRate){setError("With no contributions and a 0% return, the FIRE target cannot be reached. Add a monthly contribution or adjust the assumptions.");return;}
+          const monthlyRate=annualRate/1200;
+          while(balance<fireNumber&&months<1200){balance*=1+monthlyRate;balance+=monthly;months++;}
+          if(balance<fireNumber){setError("The target is not reached within 100 years using these assumptions. Increase contributions or review the target.");return;}
+        }
+        setResult(money(fireNumber),[["Years until financial independence",current>=fireNumber?"Already reached":`${(months/12).toFixed(1)} years`],["Progress to FIRE",`${Math.min(100,progress).toFixed(1)}%`],["Projected portfolio",money(balance)]],"FIRE number equals annual expenses multiplied by 25. The timeline assumes a constant return, monthly compounding, and end-of-month contributions; actual returns and spending can vary.");
+        setProgress(progress);
+      } else if (type === "dividend-income") {
+        if (!valid([["investment","Investment amount",0,1e12],["yield","Annual dividend yield",0,100]])) return;
+        const investment=number("investment"),yieldRate=number("yield")/100,annualIncome=investment*yieldRate,monthlyIncome=annualIncome/12;
+        setResult(money(monthlyIncome),[["Annual dividend income",money(annualIncome)],["Investment amount",money(investment)],["Dividend yield",`${(yieldRate*100).toFixed(2)}%`]],"This simple estimate applies the stated yield to the investment amount. Dividends can change or stop and are not guaranteed; taxes and fees are excluded.");
+      } else if (type === "mortgage-affordability") {
+        if (!valid([["income","Gross monthly income",1,1e9],["down-payment","Down payment",0,1e12],["rate","Annual mortgage interest rate",0,30],["years","Mortgage term",1,50]])) return;
+        const income=number("income"),down=number("down-payment"),rate=number("rate")/1200,months=Math.round(number("years")*12),paymentLimit=income*.28;
+        const affordableLoan=rate?paymentLimit*(1-Math.pow(1+rate,-months))/rate:paymentLimit*months;
+        const homePrice=affordableLoan+down,totalInterest=paymentLimit*months-affordableLoan;
+        setResult(money(homePrice),[["Estimated monthly payment",money(paymentLimit)],["Estimated mortgage amount",money(affordableLoan)],["Total interest cost",money(Math.max(0,totalInterest))]],"Uses a 28% gross-income housing-payment guideline for principal and interest only. Property tax, insurance, HOA fees, other debts, closing costs, and lender requirements are not included.");
+      } else if (type === "rent-vs-buy") {
+        if (!valid([["price","House price",1,1e12],["down-payment","Down payment",0,1e12],["rate","Annual mortgage interest rate",0,30],["rent","Monthly rent",1,1e9],["years","Comparison period",1,30]])) return;
+        const price=number("price"),down=number("down-payment");
+        if(down>price){setError("Down payment cannot exceed the house price.");form.elements["down-payment"]?.focus();return;}
+        const principal=price-down,rate=number("rate")/1200,loanMonths=360,months=Math.round(number("years")*12),rentCost=number("rent")*months;
+        const payment=rate?principal*rate/(1-Math.pow(1+rate,-loanMonths)):principal/loanMonths;
+        const balance=rate?principal*Math.pow(1+rate,months)-payment*((Math.pow(1+rate,months)-1)/rate):Math.max(0,principal-payment*months);
+        const principalRepaid=Math.max(0,principal-Math.max(0,balance)),interestPaid=Math.max(0,payment*months-principalRepaid),difference=Math.abs(rentCost-interestPaid),lower=rentCost<interestPaid?"Rent has lower modeled costs":"Buying has lower modeled costs";
+        setResult(lower,[["Rent paid over period",money(rentCost)],["Mortgage interest over period",money(interestPaid)],["Estimated cost difference",money(difference)],["Assumed mortgage payment",money(payment)]],"Comparison uses a 30-year fixed mortgage and assumes the home's value stays unchanged. It compares rent paid with mortgage interest (not principal, which builds equity) and excludes maintenance, taxes, insurance, closing costs, rent increases, and the opportunity cost of the down payment. The summary is not a complete buy-or-rent recommendation.");
+      } else if (type === "education-fund") {
+        if (!valid([["goal","Future education cost",1,1e12],["years","Years until funds are needed",1,80],["current","Current education savings",0,1e12],["monthly","Monthly contributions",0,1e9]])) return;
+        const goal=number("goal"),months=Math.round(number("years")*12),current=number("current"),monthly=number("monthly"),required=Math.max(0,(goal-current)/months),projected=current+monthly*months;
+        setResult(money(required),[["Projected fund value",money(projected)],["Future education cost",money(goal)],["Projected surplus / shortfall",money(projected-goal)]],"This estimate assumes no investment growth, fees, inflation changes, or withdrawals. Required savings are spread evenly over the remaining months; education costs may rise faster or slower than expected.");
+      } else if (type === "financial-freedom-date") {
+        if (!valid([["current","Current net worth",-1e12,1e12],["monthly","Monthly contributions",0,1e9],["rate","Expected annual return",0,40],["target","Target net worth",1,1e12]])) return;
+        const current=number("current"),monthly=number("monthly"),rate=number("rate"),target=number("target"),monthlyRate=rate/1200;
+        if(current>=target){
+          setResult("Already reached",[["Years remaining","0"],["Current net worth",money(current)],["Target net worth",money(target)]],"Your current net worth meets or exceeds this target. Net worth can change as assets and debts change.");
+          const timeline=output.querySelector("[data-wealth-timeline]");
+          if(timeline) timeline.innerHTML=`<li><span>Current</span><strong>${money(current)}</strong></li>`;
+          setProgress(100);
+          return;
+        }
+        if(!monthly&&(!rate||current<=0)){setError("With no contributions and no positive investable balance, the target cannot be reached. Add contributions or adjust your assumptions.");return;}
+        let balance=current,months=0;
+        while(balance<target&&months<1200){if(balance>0)balance*=1+monthlyRate;balance+=monthly;months++;}
+        if(balance<target){setError("The target is not reached within 100 years using these assumptions. Increase contributions or review the target.");return;}
+        const years=months/12,date=new Date(new Date().getFullYear(),new Date().getMonth()+months,1);
+        const checkpoints=[...new Set([1,5,10,Math.max(1,Math.floor(years)),Math.ceil(years)])].filter((year)=>year<=years);
+        const timeline=output.querySelector("[data-wealth-timeline]");
+        if(timeline) timeline.innerHTML=checkpoints.map((year)=>`<li><span>Year ${year}</span><strong>${money(netWorthProjection(current,monthly,rate,Math.min(months,year*12)))}</strong></li>`).join("")+`<li><span>Goal</span><strong>${money(balance)}</strong></li>`;
+        setResult(date.toLocaleDateString(undefined,{month:"long",year:"numeric"}),[["Years remaining",`${years.toFixed(1)} years`],["Contributions added",money(monthly*months)],["Projected target balance",money(balance)]],"Projection compounds monthly and adds contributions at month end. It assumes a steady return and does not model taxes, fees, withdrawals, inflation, or changes in net worth.");
+        setProgress(current/target*100);
       } else if (type === "budget") {
         if (!valid([["income","Monthly take-home income",0,1e12],["housing","Housing",0,1e12],["utilities","Utilities",0,1e12],["food","Food",0,1e12],["transport","Transportation",0,1e12],["debt","Debt payments",0,1e12],["other","Other spending",0,1e12]])) return;
         const income=number("income"),expenses=["housing","utilities","food","transport","debt","other"].reduce((sum,name)=>sum+number(name),0),remaining=income-expenses;

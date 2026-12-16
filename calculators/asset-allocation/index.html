@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review stocks, bonds, cash, property, and alternative assets with an asset allocation chart and illustrative diversification and risk scores.">
+  <meta name="theme-color" content="#f5f8f6">
+  <title>Asset Allocation Calculator | Finance Tools</title>
+  <link rel="canonical" href="https://hipsday.github.io/finance-tools/calculators/asset-allocation/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script defer src="../../app.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is asset allocation calculated?","acceptedAnswer":{"@type":"Answer","text":"Each category value is divided by the total entered portfolio value and multiplied by 100."}},{"@type":"Question","name":"What does the diversification score mean?","acceptedAnswer":{"@type":"Answer","text":"It is a concentration-based illustration normalized across five categories. A more even split scores higher, but does not measure the quality or true risk of holdings."}},{"@type":"Question","name":"Does this calculator recommend an allocation?","acceptedAnswer":{"@type":"Answer","text":"No. It summarizes values you provide and uses broad illustrative risk weights. It does not account for goals, time horizon, specific securities, or personal circumstances."}}]}</script>
+</head>
+<body>
+<header class="site-header"><nav class="container nav" aria-label="Main navigation">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">F</span> Finance Tools</a>
+  <div class="nav-links" data-nav-links><a href="../../#calculators">Finance Calculators</a><a href="../../investment-learning-center/">Investment Learning Center</a><a href="../../market-survival-arena/">Market Survival Arena</a><a href="../../blog/">Blog</a><a href="../../about.html">About</a></div>
+  <div class="nav-actions"><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch color theme">☾</button><button class="menu-toggle" data-menu-toggle type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+</nav></header>
+<main>
+  <section class="container page-hero">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../../#calculators">Finance calculators</a> / Asset allocation</div>
+    <span class="eyebrow">See the mix behind your portfolio</span>
+    <h1>Asset allocation calculator</h1>
+    <p class="lead">Compare stocks, bonds, cash, property, and alternative assets in a responsive portfolio dashboard.</p>
+  </section>
+  <section class="container calculator-layout">
+    <form class="panel" data-calculator="asset-allocation">
+      <h2>Enter portfolio values</h2><p class="panel-intro">Use current estimates in the same currency. Leave a category at zero if it does not apply.</p>
+      <div class="form-grid">
+        <div class="field"><label for="stocks">Stocks</label><input id="stocks" name="stocks" type="number" min="0" max="1000000000000" step="100" value="30000" required></div>
+        <div class="field"><label for="bonds">Bonds</label><input id="bonds" name="bonds" type="number" min="0" max="1000000000000" step="100" value="20000" required></div>
+        <div class="field"><label for="cash">Cash</label><input id="cash" name="cash" type="number" min="0" max="1000000000000" step="100" value="10000" required></div>
+        <div class="field"><label for="property">Property</label><input id="property" name="property" type="number" min="0" max="1000000000000" step="1000" value="25000" required></div>
+        <div class="field"><label for="alternatives">Alternative assets</label><input id="alternatives" name="alternatives" type="number" min="0" max="1000000000000" step="100" value="5000" required></div>
+        <div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div>
+      </div>
+      <p class="form-error" data-error role="alert"></p><div class="form-actions"><button type="submit">Update allocation</button></div>
+    </form>
+    <section class="panel result-panel" data-result aria-live="polite">
+      <h2>Portfolio dashboard</h2><p class="panel-intro">A descriptive view of the amounts entered.</p>
+      <div class="result-amount" data-result-amount></div><div class="result-stat-grid" data-result-stats></div>
+      <div class="freedom-meter-wrap"><div class="freedom-meter-heading"><span>Diversification score</span><strong data-progress-copy>0%</strong></div><progress class="freedom-meter" data-progress-meter max="100" value="0" aria-label="Illustrative portfolio diversification score"></progress></div>
+      <div class="finance-visuals"><section class="finance-visual-card"><h3>Allocation by asset class</h3><div class="pie-chart" data-pie-chart role="img" aria-label="Portfolio asset allocation pie chart"></div><ul class="pie-legend" data-pie-legend></ul></section></div>
+      <p class="result-note" data-result-note></p>
+      <div class="result-actions"><button type="button" data-copy-results>Copy results</button><button type="button" data-share-results>Share</button></div>
+    </section>
+  </section>
+  <section class="article-section"><article class="container content-copy">
+    <h2>What asset allocation describes</h2>
+    <p>Asset allocation is the way a portfolio is divided among broad categories of assets. This calculator groups entered values into stocks, bonds, cash, property, and alternative assets, then compares each category with the total. The purpose is to make the current mix easier to see. It does not inspect the securities inside a fund, determine whether assets are liquid, or recommend a portfolio. A pie chart is a snapshot of amounts, not a forecast of returns.</p>
+    <p>Different types of assets can behave differently across market and economic conditions. Stocks represent ownership in businesses and can fluctuate substantially. Bonds generally represent lending to an issuer, with values and payments affected by interest rates and credit quality. Cash can be accessible and stable in nominal terms but may lose purchasing power to inflation. Property can provide housing or rental income while requiring upkeep and remaining difficult to sell quickly. Alternative assets covers a wide range of holdings with distinct risks.</p>
+    <h2>How to enter amounts consistently</h2>
+    <p>Enter current values rather than the original amount invested. For exchange-traded holdings, an account's current balance may be a useful estimate. A private property or business value can be less certain; use a reasonable estimate and remember that a sale price could differ. Include only categories that belong to the portfolio you are studying. For a household-level view, decide whether to include a home, emergency reserve, or retirement plan and apply that choice consistently when comparing results.</p>
+    <p>Do not enter the same holding more than once. If a diversified fund already includes stocks and bonds, you can classify its entire value under the category that best matches your purpose, or split it using its published allocation, but avoid adding the full fund to both categories. An asset may contain several exposures, and a broad label does not reveal concentration in a company, sector, country, currency, or issuer.</p>
+    <h2>Formulas used in the dashboard</h2>
+    <div class="formula">Total portfolio = stocks + bonds + cash + property + alternative assets<br>Allocation percentage = category value ÷ total portfolio × 100<br>Diversification score = (1 − Σ(category share²)) ÷ (1 − 1/5) × 100<br>Illustrative risk score = weighted average of category shares using fixed broad risk weights</div>
+    <p>The diversification score is a normalized concentration measure across five categories. A portfolio spread evenly across all five categories receives a higher value than one concentrated in a single category. A high score is not a quality rating: it does not account for the assets' underlying holdings, correlation, leverage, liquidity, valuation uncertainty, fees, or whether the allocation suits a goal.</p>
+    <p>The risk score is an educational index using fixed assumptions: stocks 80, bonds 35, cash 10, property 55, and alternative assets 75 on a 0-to-100 scale. The score is a weighted average based on entered values. These numbers are not market forecasts or measured volatility. Real risk depends on the specific investment, debt, time horizon, diversification inside each category, and the investor's ability to absorb losses.</p>
+    <h2>Three practical examples</h2>
+    <div class="example-card"><h3>Example 1: a cash-heavy reserve</h3><p>A person enters $10,000 in stocks, $5,000 in bonds, $25,000 in cash, and no property or alternatives. Cash is half of the $40,000 total, so the chart immediately shows that the listed portfolio is cash-heavy. That may be intentional for a near-term goal, or it may prompt a review of why the cash is being held. The calculator cannot decide which interpretation is right.</p></div>
+    <div class="example-card"><h3>Example 2: a more even five-part mix</h3><p>Another portfolio has $20,000 in each of the five categories. The total is $100,000 and every slice represents 20%. The concentration-based diversification score reaches its maximum for this five-category model. This does not imply that five equally sized categories are a recommended allocation; the holdings may still share underlying risks or be unsuitable for the owner's time frame.</p></div>
+    <div class="example-card"><h3>Example 3: a concentrated stock position</h3><p>A portfolio contains $80,000 in stocks, $10,000 in bonds, $5,000 cash, $4,000 property, and $1,000 in alternatives. The stock category represents 80% of the $100,000 total. The chart and score communicate category concentration, but they cannot tell whether the stock portion is one company, a broad index, or a mix of funds. Those details matter when assessing risk.</p></div>
+    <h2>Using allocation information thoughtfully</h2>
+    <p>Start by defining the purpose of the portfolio. Money needed next month, a future home purchase, a child's education, and retirement decades away may each have different time horizons. A short horizon can make a temporary decline harder to recover from before funds are needed. A longer horizon may permit more fluctuation, but it does not eliminate risk or guarantee recovery. Goals and responsibilities matter alongside age or a rule of thumb.</p>
+    <p>Next, examine concentration inside categories. A portfolio with 50% in stocks might be spread across many companies or dominated by one employer's shares. Property values may be concentrated in one location. Bond holdings can vary by issuer, maturity, and credit quality. Repeating a category label across several accounts does not ensure diversification if the holdings respond to the same factors. This calculator only sees the totals you type.</p>
+    <p>Rebalancing means returning a portfolio toward an intended allocation, often by directing new contributions or selling and buying assets. Rebalancing can have tax, transaction-cost, and timing consequences. A chart alone is not a reason to trade. Record a target allocation only after considering goals, risk tolerance, liquidity, fees, and applicable tax rules. If you need a personal investment recommendation, consult a qualified professional.</p>
+    <p>For more context, read <a href="../../blog/investing-for-beginners/">Investing for Beginners</a>, then model recurring savings in the <a href="../compound-interest/">compound interest calculator</a>. The <a href="../net-worth/">net worth calculator</a> includes liabilities and a broader household balance sheet. The <a href="../../investment-learning-center/#financial-journey-area">Financial Freedom Journey</a> lets beginners explore allocation choices in a fictional simulation; it is separate from real investments and from this chart.</p>
+    <h2>Limitations and risk language</h2>
+    <p>Category values can change at different speeds, and some values are estimates rather than quoted prices. The chart does not measure daily volatility, worst-case loss, expected return, inflation-adjusted return, tax treatment, liquidity, or probability of meeting a goal. The risk index is a teaching device, not a risk assessment. A lower score does not necessarily mean a safer portfolio, and a higher diversification score cannot prevent losses.</p>
+    <p>Use the result to ask questions and learn terminology. Consider how much cash is required for near-term needs, whether debt changes the household's overall exposure, and whether property or alternatives are difficult to sell. Avoid borrowing or changing an investment plan based only on a generic score. Any financial estimate depends on the quality of the input values and on assumptions that may not hold in the future.</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item"><h3>How is asset allocation calculated?</h3><p>Each category value is divided by the total entered portfolio value and multiplied by 100. If all categories are zero, the calculator asks for at least one positive amount so that percentages can be calculated.</p></div>
+    <div class="faq-item"><h3>What does the diversification score mean?</h3><p>It is a concentration-based illustration normalized across five categories. A more even split scores higher, but does not measure the quality, correlation, or true risk of the investments held within each category.</p></div>
+    <div class="faq-item"><h3>Does this calculator recommend an allocation?</h3><p>No. It summarizes values you provide and uses broad illustrative risk weights. It does not account for goals, time horizon, specific securities, taxes, or personal circumstances.</p></div>
+    <div class="faq-item"><h3>Should property be included?</h3><p>Include it if it belongs in the portfolio or household view you want to analyze. Use a reasonable current estimate, avoid double counting, and remember that property may be less liquid than marketable investments.</p></div>
+    <h2>Related calculators and articles</h2>
+    <div class="related-reading"><p><a href="../net-worth/">Net Worth Calculator</a> · <a href="../compound-interest/">Compound Interest Calculator</a> · <a href="../financial-freedom/">Financial Freedom Calculator</a></p><p><a href="../../blog/investing-for-beginners/">Investing for Beginners</a> · <a href="../../blog/what-is-compound-interest/">What Is Compound Interest?</a></p><p>Explore the <a href="../../investment-learning-center/">Investment Learning Center</a> and its <a href="../../investment-learning-center/#financial-journey-area">Financial Freedom Journey</a> for a simulated learning experience.</p></div>
+  </article></section>
+</main>
+<footer class="site-footer"><div class="container footer-bottom"><span>© 2026 Finance Tools</span><a href="../../privacy.html">Privacy policy</a></div></footer>
+</body>
+</html>

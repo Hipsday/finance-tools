@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare modeled rent payments with mortgage interest over a chosen period using a rent versus buy calculator and clear cost assumptions.">
+  <meta name="theme-color" content="#f5f8f6">
+  <title>Rent vs Buy Calculator | Finance Tools</title>
+  <link rel="canonical" href="https://hipsday.github.io/finance-tools/calculators/rent-vs-buy/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script defer src="../../app.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What costs does this rent versus buy comparison include?","acceptedAnswer":{"@type":"Answer","text":"It compares rent paid over the selected period with modeled mortgage interest over the same period, assuming a 30-year fixed mortgage and unchanged home value."}},{"@type":"Question","name":"Does this calculator include the home equity I build?","acceptedAnswer":{"@type":"Answer","text":"It treats principal repayment as equity rather than a housing cost. It assumes the home value stays flat and excludes maintenance, taxes, insurance, closing and sale costs, and down-payment opportunity cost."}},{"@type":"Question","name":"Does the result tell me whether I should buy or rent?","acceptedAnswer":{"@type":"Answer","text":"No. The summary compares only selected modeled costs. Lifestyle, location, time horizon, home value changes, transaction costs, and personal finances can change the decision."}}]}</script>
+</head>
+<body>
+<header class="site-header"><nav class="container nav" aria-label="Main navigation">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">F</span> Finance Tools</a>
+  <div class="nav-links" data-nav-links><a href="../../#calculators">Finance Calculators</a><a href="../../investment-learning-center/">Investment Learning Center</a><a href="../../market-survival-arena/">Market Survival Arena</a><a href="../../blog/">Blog</a><a href="../../about.html">About</a></div>
+  <div class="nav-actions"><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch color theme">☾</button><button class="menu-toggle" data-menu-toggle type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+</nav></header>
+<main>
+  <section class="container page-hero">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../../#calculators">Finance calculators</a> / Rent vs buy</div>
+    <span class="eyebrow">Compare a housing decision</span>
+    <h1>Rent vs buy calculator</h1>
+    <p class="lead">Compare rent with modeled mortgage interest over a time horizon, and understand what this simplified estimate leaves out.</p>
+  </section>
+  <section class="container calculator-layout">
+    <form class="panel" data-calculator="rent-vs-buy">
+      <h2>Rent and purchase assumptions</h2><p class="panel-intro">The model assumes a 30-year fixed mortgage and a flat home value.</p>
+      <div class="form-grid">
+        <div class="field"><label for="price">House price</label><input id="price" name="price" type="number" min="1" max="1000000000000" step="1000" value="350000" required></div>
+        <div class="field"><label for="down-payment">Down payment</label><input id="down-payment" name="down-payment" type="number" min="0" max="1000000000000" step="1000" value="70000" required></div>
+        <div class="field"><label for="rate">Mortgage interest rate (%)</label><input id="rate" name="rate" type="number" min="0" max="30" step="0.1" value="6.5" required></div>
+        <div class="field"><label for="rent">Monthly rent</label><input id="rent" name="rent" type="number" min="1" max="1000000000" step="50" value="2200" required></div>
+        <div class="field"><label for="years">Comparison period (years)</label><input id="years" name="years" type="number" min="1" max="30" step="1" value="7" required></div>
+        <div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div>
+      </div>
+      <p class="form-error" data-error role="alert"></p><div class="form-actions"><button type="submit">Compare costs</button></div>
+    </form>
+    <section class="panel result-panel" data-result aria-live="polite">
+      <h2>Modeled cost comparison</h2><p class="panel-intro">A narrow comparison, not a complete housing recommendation.</p>
+      <div class="result-amount" data-result-amount></div><div class="result-stat-grid" data-result-stats></div>
+      <p class="result-note" data-result-note></p>
+      <div class="result-actions"><button type="button" data-copy-results>Copy results</button><button type="button" data-share-results>Share</button></div>
+    </section>
+  </section>
+  <section class="article-section"><article class="container content-copy">
+    <h2>Renting and buying are more than monthly payments</h2>
+    <p>A rent-versus-buy decision includes money, time, flexibility, location, and personal preferences. Renting may offer mobility and reduce responsibility for some repairs, while buying may provide stability and a path to building home equity. Neither choice is always better. The answer depends on how long someone expects to stay, local prices and rents, financing terms, maintenance, taxes, insurance, investment alternatives, and the value a household places on control over its home.</p>
+    <p>This calculator isolates one narrow comparison to make the inputs understandable. It estimates rent paid over a selected period and compares that with mortgage interest paid over the same period. It assumes a 30-year fixed-rate mortgage, a home value that does not change, and no transaction or ongoing ownership expenses. Mortgage principal is treated as equity rather than as a cost in the simplified comparison. The displayed lower-cost summary is not a full buy-or-rent recommendation.</p>
+    <h2>How to choose the assumptions</h2>
+    <p><strong>House price</strong> is the estimated purchase price, not the total of all housing expenses. <strong>Down payment</strong> is the cash paid upfront toward the purchase. It cannot exceed the house price. A larger down payment reduces the amount borrowed, but money used for a purchase is no longer available for an emergency reserve or another goal. Closing costs and moving expenses are not included.</p>
+    <p><strong>Mortgage interest rate</strong> is held constant for the modeled 30-year loan. The rate offered to a buyer depends on many factors and may differ from a displayed market average. <strong>Monthly rent</strong> is assumed to remain unchanged during the comparison period. Real leases may include increases, fees, deposits, or utilities. <strong>Comparison period</strong> is the number of years used to total modeled costs, from one to thirty. Time horizon matters because purchase and sale costs are often spread over years of ownership.</p>
+    <h2>Formula and model boundaries</h2>
+    <div class="formula">Loan principal = house price − down payment<br>Mortgage payment = principal × monthly rate ÷ [1 − (1 + monthly rate)<sup>−360</sup>]<br>Rent cost = monthly rent × comparison months<br>Buy interest cost = mortgage payments during period − principal repaid<br>Cost difference = |rent cost − buy interest cost|</div>
+    <p>The mortgage payment formula uses 360 monthly payments, representing a 30-year term. With a zero rate, principal is divided evenly over those payments. The remaining loan balance is estimated after the selected number of payments; principal repaid is considered equity, and interest is counted as a financing cost. The model assumes a flat home value, so it does not calculate appreciation or depreciation.</p>
+    <p>Many important ownership costs are excluded: property taxes, homeowners insurance, repairs, maintenance, utilities, mortgage insurance, HOA fees, closing charges, and sale costs. The model also excludes rent increases, renter's insurance, moving expenses, tax effects, and the potential investment return on the down payment. These omissions can shift a comparison substantially. A real decision needs a fuller budget and local data.</p>
+    <h2>Three practical examples</h2>
+    <div class="example-card"><h3>Example 1: a shorter stay</h3><p>A household considers a $350,000 home, a $70,000 down payment, a 6.5% rate, and $2,200 monthly rent over seven years. The tool estimates mortgage interest and rent for that period under its fixed assumptions. A short stay may make transaction costs and moving flexibility especially important, even if the simplified modeled interest comparison favors one option.</p></div>
+    <div class="example-card"><h3>Example 2: a longer horizon</h3><p>A buyer expects to stay for 15 years and enters the same home price, down payment, and interest rate. The longer period includes more rent payments and more mortgage payments, while principal repayment builds home equity in the model. The output still assumes no home price change and omits ongoing homeowner expenses, so it should not be read as a forecast of eventual wealth.</p></div>
+    <div class="example-card"><h3>Example 3: a larger down payment</h3><p>A household compares a $50,000 down payment with a $100,000 down payment on the same property. The larger down payment reduces the mortgage principal, payment, and modeled interest. It also ties up more cash that could otherwise remain accessible or be used for other goals. The calculator does not assign an opportunity cost to that cash.</p></div>
+    <h2>Why principal is treated differently from interest</h2>
+    <p>A mortgage payment contains both interest and principal. Interest is the cost of borrowing; principal repays part of the loan and increases the owner's equity if the property value is unchanged. Counting every mortgage payment as a cost while comparing it with rent can make the purchase side appear more expensive without accounting for the value retained in the home. This tool therefore separates interest from principal for its narrow comparison.</p>
+    <p>That distinction is not enough to determine the true financial outcome. A homeowner must also pay upkeep and transaction costs, and a property's market value can fall or rise. Equity can be difficult to access without selling or borrowing. The opportunity cost of a down payment may be meaningful, especially over a long period. A rigorous comparison would use local taxes and fees, likely rent changes, investment assumptions, time horizon, and expected sale proceeds.</p>
+    <h2>Beyond the spreadsheet: flexibility and risk</h2>
+    <p>Renting can make it easier to relocate for work, family, or preference, but tenants may face lease changes, rent increases, and limits on customizing a home. Buying can offer more control, but it concentrates financial exposure in a large asset and can make moving expensive. A buyer should consider income stability, accessible savings after closing, likely repairs, and the possibility of needing to sell at an unfavorable time.</p>
+    <p>Neither option guarantees lower costs. Local housing markets differ dramatically, and two neighborhoods in the same city can have different price-to-rent relationships. Consider gathering actual listings, mortgage quotes, tax estimates, insurance prices, and maintenance information for the property and location. A lender's quote should include fees and assumptions; the calculator uses only the inputs shown and does not assess credit or eligibility.</p>
+    <p>Use the <a href="../mortgage-affordability/">mortgage affordability calculator</a> to explore an income-based payment guideline and the <a href="../budget/">monthly budget calculator</a> to consider household cash flow. The <a href="../net-worth/">net worth calculator</a> can help review a down payment's effect on assets and debt. Read <a href="../../blog/50-30-20-budget-rule/">the 50/30/20 budget guide</a> for a beginner framework, then adapt it to actual housing costs rather than treating a ratio as a rule.</p>
+    <h2>How to interpret the summary</h2>
+    <p>The summary compares rent paid with estimated mortgage interest for the entered period, using only the simplified assumptions. It identifies which modeled amount is lower and displays the difference. It does not declare that renting or buying is the right decision for you. If the result is close, small omitted costs or market changes can easily reverse it. If the result is far apart, the inputs still need to be checked before drawing conclusions.</p>
+    <p>Try several comparison periods and price or rent assumptions. Keep a note of each scenario so you can explain what changed. Compare monthly mortgage payment with actual rent and your budget, but remember that the mortgage payment is not the full cost of ownership. Add estimated maintenance, taxes, insurance, and fees externally for a more complete scenario. This page provides general education, not financial, legal, tax, or real-estate advice.</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item"><h3>What costs does this rent versus buy comparison include?</h3><p>It compares rent paid over the selected period with modeled mortgage interest over the same period, assuming a 30-year fixed mortgage and unchanged home value. Principal is treated as equity, not as an expense.</p></div>
+    <div class="faq-item"><h3>Does this calculator include the home equity I build?</h3><p>It treats principal repayment as equity rather than a housing cost. It assumes the home value stays flat and excludes maintenance, taxes, insurance, closing and sale costs, and down-payment opportunity cost.</p></div>
+    <div class="faq-item"><h3>Does the result tell me whether I should buy or rent?</h3><p>No. The summary compares only selected modeled costs. Lifestyle, location, time horizon, home value changes, transaction costs, and personal finances can change the decision.</p></div>
+    <div class="faq-item"><h3>Why is the mortgage term set to 30 years?</h3><p>The requested inputs do not include a loan term, so this estimate uses a clearly stated 30-year fixed mortgage assumption. A different term changes payments, interest, and remaining principal.</p></div>
+    <h2>Related calculators and articles</h2>
+    <div class="related-reading"><p><a href="../mortgage-affordability/">Mortgage Affordability Calculator</a> · <a href="../loan-repayment/">Loan Repayment Calculator</a> · <a href="../budget/">Monthly Budget Calculator</a> · <a href="../net-worth/">Net Worth Calculator</a></p><p><a href="../../blog/50-30-20-budget-rule/">50/30/20 Budget Rule</a> · <a href="../../blog/save-first-10000/">How to Save Your First $10,000</a></p><p>Explore the <a href="../../investment-learning-center/">Investment Learning Center</a> and practice decisions in the <a href="../../investment-learning-center/#financial-journey-area">Financial Freedom Journey</a>.</p></div>
+  </article></section>
+</main>
+<footer class="site-footer"><div class="container footer-bottom"><span>© 2026 Finance Tools</span><a href="../../privacy.html">Privacy policy</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Plan education savings with a future cost, time horizon, current balance, and monthly contributions, using a clear no-growth estimate.">
+  <meta name="theme-color" content="#f5f8f6">
+  <title>Education Fund Calculator | Finance Tools</title>
+  <link rel="canonical" href="https://hipsday.github.io/finance-tools/calculators/education-fund/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script defer src="../../app.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is required monthly education savings calculated?","acceptedAnswer":{"@type":"Answer","text":"The calculator subtracts current savings from the future cost and divides any remaining amount by the number of months until the goal."}},{"@type":"Question","name":"Does this estimate include investment growth?","acceptedAnswer":{"@type":"Answer","text":"No. It assumes current savings and monthly contributions do not earn returns, and does not model fees, taxes, withdrawals, or changing education costs."}},{"@type":"Question","name":"What if my current savings already cover the goal?","acceptedAnswer":{"@type":"Answer","text":"The required monthly savings estimate becomes zero. The projected value still reflects your existing savings and any monthly contributions you enter."}}]}</script>
+</head>
+<body>
+<header class="site-header"><nav class="container nav" aria-label="Main navigation">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">F</span> Finance Tools</a>
+  <div class="nav-links" data-nav-links><a href="../../#calculators">Finance Calculators</a><a href="../../investment-learning-center/">Investment Learning Center</a><a href="../../market-survival-arena/">Market Survival Arena</a><a href="../../blog/">Blog</a><a href="../../about.html">About</a></div>
+  <div class="nav-actions"><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch color theme">☾</button><button class="menu-toggle" data-menu-toggle type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+</nav></header>
+<main>
+  <section class="container page-hero">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../../#calculators">Finance calculators</a> / Education fund</div>
+    <span class="eyebrow">Plan for a future learning goal</span>
+    <h1>Education fund calculator</h1>
+    <p class="lead">Estimate a monthly savings pace and projected education fund value from your goal, time horizon, and current savings.</p>
+  </section>
+  <section class="container calculator-layout">
+    <form class="panel" data-calculator="education-fund">
+      <h2>Your education savings plan</h2><p class="panel-intro">This baseline estimate assumes no interest or investment growth.</p>
+      <div class="form-grid">
+        <div class="field"><label for="goal">Future education cost</label><input id="goal" name="goal" type="number" min="1" max="1000000000000" step="500" value="100000" required></div>
+        <div class="field"><label for="years">Years remaining</label><input id="years" name="years" type="number" min="1" max="80" step="1" value="18" required></div>
+        <div class="field"><label for="current">Current education savings</label><input id="current" name="current" type="number" min="0" max="1000000000000" step="100" value="10000" required></div>
+        <div class="field"><label for="monthly">Monthly contributions</label><input id="monthly" name="monthly" type="number" min="0" max="1000000000" step="25" value="300" required></div>
+        <div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div>
+      </div>
+      <p class="form-error" data-error role="alert"></p><div class="form-actions"><button type="submit">Update education plan</button></div>
+    </form>
+    <section class="panel result-panel" data-result aria-live="polite">
+      <h2>Estimated education savings</h2><p class="panel-intro">A simple contribution plan for your stated target.</p>
+      <div class="result-amount" data-result-amount></div><div class="result-stat-grid" data-result-stats></div>
+      <p class="result-note" data-result-note></p>
+      <div class="result-actions"><button type="button" data-copy-results>Copy results</button><button type="button" data-share-results>Share</button></div>
+    </section>
+  </section>
+  <section class="article-section"><article class="container content-copy">
+    <h2>Planning an education fund</h2>
+    <p>Education costs can arrive at a particular time and may be large relative to a household's regular budget. An education fund calculator helps translate a future cost into a monthly savings pace. Enter a target cost, the number of years remaining, current savings, and a planned monthly contribution. The result estimates the even monthly amount needed to close the gap and compares your planned deposits with the goal.</p>
+    <p>This calculator intentionally uses a no-growth baseline. It assumes that the current balance remains unchanged and that every monthly contribution adds dollar-for-dollar to the fund. It does not assume investment returns, savings interest, or inflation. This makes the arithmetic easy to understand, but means that the future cost you enter must already reflect the amount you want to plan for. Actual tuition, housing, books, fees, and living costs may change.</p>
+    <h2>Define the education goal first</h2>
+    <p>Education costs vary by country, institution, program, housing choice, duration, and whether a learner studies full time. A future target may include tuition and fees, books and equipment, transportation, housing, food, childcare, or time away from paid work. Some households plan to contribute only part of the total while expecting scholarships, grants, family support, student earnings, or other resources to cover the rest. The calculator does not determine eligibility for aid or project a specific institution's future price.</p>
+    <p>Choose whether your target represents one year or the full program. If costs will be paid over multiple years, a single goal amount can still be useful as an initial milestone, but it does not model the timing of withdrawals. A year-by-year plan may be more accurate when costs rise over time or several learners have different start dates. Record what you included so that future reviews use the same definition.</p>
+    <h2>Formula and assumptions</h2>
+    <div class="formula">Months remaining = years remaining × 12<br>Required monthly savings = max(0, future education cost − current savings) ÷ months remaining<br>Projected fund value = current savings + monthly contribution × months remaining</div>
+    <p>If current savings already equal or exceed the stated cost, required monthly savings is zero. The projected fund can still exceed the target if contributions continue. If contributions are below the required amount, the projected value displays the resulting shortfall. No return is assumed, so the estimate is not an account forecast and does not capture the possible effect of inflation on education prices.</p>
+    <h2>Three practical examples</h2>
+    <div class="example-card"><h3>Example 1: a long saving horizon</h3><p>A family estimates a future education goal of $100,000, has $10,000 saved, and has 18 years remaining. The no-growth calculation spreads the $90,000 gap across 216 months, or about $416.67 per month. If the family contributes $300 monthly instead, the projected balance is $74,800 and the simplified shortfall is $25,200.</p></div>
+    <div class="example-card"><h3>Example 2: a closer goal</h3><p>A student expects costs of $30,000 in five years and has $8,000 saved. The remaining $22,000 divided over 60 months is about $366.67 each month without growth. A shorter time frame means the same gap requires larger monthly deposits than it would with more time. Grants or lower costs could reduce the amount eventually needed.</p></div>
+    <div class="example-card"><h3>Example 3: savings already meet the estimate</h3><p>A household sets a $40,000 goal, has accumulated $42,000, and has three years remaining. The calculator reports zero required monthly savings for that goal. The household may still want to continue saving for higher costs, multiple years of study, inflation, or other education-related expenses not included in the original target.</p></div>
+    <h2>Make the monthly amount workable</h2>
+    <p>Compare the required amount with current income, regular bills, debt payments, emergency savings, and other goals. A monthly target should be sustainable rather than dependent on a perfect year. If the calculated amount is too high, possible planning questions include whether the goal can be phased, whether other funding sources are realistic, whether the program choice or timeline may change, and whether the household can raise contributions gradually. This calculator does not decide which trade-off is appropriate.</p>
+    <p>Automatic transfers can help maintain a routine, but the account type and investment choices depend on location, time horizon, risk tolerance, and applicable rules. Some education-specific accounts have tax treatment, contribution limits, or qualified-expense requirements. Read official plan documents and local guidance before choosing an account. The calculator does not recommend an account, security, or savings product.</p>
+    <p>Keep a reserve for emergencies separate from money committed to a future goal. A household may have a strong education fund but still need accessible funds for unexpected costs. The <a href="../emergency-fund/">emergency fund calculator</a> can help estimate a separate safety reserve. Use the <a href="../budget/">monthly budget calculator</a> to review cash flow and the <a href="../compound-interest/">compound interest calculator</a> to explore a separate hypothetical growth scenario.</p>
+    <h2>Inflation and investment growth</h2>
+    <p>Education prices may rise between today and the date funds are needed. Because this tool assumes no increase in prices, enter a future cost estimate if you want to plan for an expected higher price. A present-day tuition bill is not automatically a future target. The <a href="../inflation/">inflation calculator</a> can illustrate how a constant assumed rate changes a general amount over time, but real tuition inflation can differ from general consumer prices and vary by program.</p>
+    <p>Some families invest long-term savings, while others prioritize stability as a spending date approaches. Returns can be positive or negative, and the timing of a market decline matters when withdrawals are near. The calculator does not project investment growth because no return input was specified. If you explore a scenario with investment returns, use conservative assumptions and remember that a hypothetical projection is uncertain. Consider reducing exposure to unexpected losses as the goal date approaches, based on your own plan rather than a universal rule.</p>
+    <h2>Review the plan as circumstances change</h2>
+    <p>Education plans evolve. A learner may change interests, receive financial aid, choose a different location, study part time, or delay enrollment. Family income and savings capacity can also change. Revisiting the estimate once or twice a year, or after a significant change, can help keep the target aligned with current information. Update the cost, balance, and remaining years, then note which input changed and why.</p>
+    <p>Use a range of possible future costs rather than treating one number as certain. A lower-cost option, a middle estimate, and a higher-cost scenario can reveal how much flexibility the plan has. Avoid assuming that a scholarship or investment return will occur unless it is confirmed. The result is a planning worksheet, not an assurance that funds will be available or a recommendation about borrowing for education.</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item"><h3>How is required monthly education savings calculated?</h3><p>The calculator subtracts current savings from the future cost and divides any remaining amount by the number of months until the goal. It assumes no interest or investment return.</p></div>
+    <div class="faq-item"><h3>Does this estimate include investment growth?</h3><p>No. It assumes current savings and monthly contributions do not earn returns, and does not model fees, taxes, withdrawals, or changing education costs. It is a transparent baseline calculation.</p></div>
+    <div class="faq-item"><h3>What if my current savings already cover the goal?</h3><p>The required monthly savings estimate becomes zero. The projected value still reflects your existing savings and any monthly contributions you enter.</p></div>
+    <div class="faq-item"><h3>Should I enter today's cost or a future estimate?</h3><p>Enter the future amount you want the plan to cover. If you start with today's cost, consider that prices may change before enrollment; this calculator does not inflate the amount for you.</p></div>
+    <h2>Related calculators and articles</h2>
+    <div class="related-reading"><p><a href="../savings-goal/">Savings Goal Calculator</a> · <a href="../compound-interest/">Compound Interest Calculator</a> · <a href="../inflation/">Inflation Calculator</a> · <a href="../emergency-fund/">Emergency Fund Calculator</a></p><p><a href="../../blog/50-30-20-budget-rule/">50/30/20 Budget Rule</a> · <a href="../../blog/what-is-compound-interest/">What Is Compound Interest?</a></p><p>Learn financial basics at the <a href="../../investment-learning-center/">Investment Learning Center</a> and explore the <a href="../../investment-learning-center/#financial-journey-area">Financial Freedom Journey</a>.</p></div>
+  </article></section>
+</main>
+<footer class="site-footer"><div class="container footer-bottom"><span>© 2026 Finance Tools</span><a href="../../privacy.html">Privacy policy</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate a Financial Independence Retire Early target from annual expenses, current investments, monthly contributions, and an assumed return.">
+  <meta name="theme-color" content="#f5f8f6">
+  <title>FIRE Calculator | Financial Independence Retire Early | Finance Tools</title>
+  <link rel="canonical" href="https://hipsday.github.io/finance-tools/calculators/fire/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script defer src="../../app.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the 25 times FIRE rule work?","acceptedAnswer":{"@type":"Answer","text":"The calculator multiplies annual expenses by 25, which corresponds to an initial withdrawal rate of 4% in a simplified illustration. It does not guarantee a portfolio will last."}},{"@type":"Question","name":"Does this FIRE estimate include inflation?","acceptedAnswer":{"@type":"Answer","text":"No. The projection uses a constant nominal annual return and a fixed annual expense target. It does not inflate future spending or adjust returns for inflation."}},{"@type":"Question","name":"Are FIRE returns guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. Investment returns vary and can be negative. The displayed timeline is a mathematical scenario, not a forecast or personalized recommendation."}}]}</script>
+</head>
+<body>
+<header class="site-header"><nav class="container nav" aria-label="Main navigation">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">F</span> Finance Tools</a>
+  <div class="nav-links" data-nav-links><a href="../../#calculators">Finance Calculators</a><a href="../../investment-learning-center/">Investment Learning Center</a><a href="../../market-survival-arena/">Market Survival Arena</a><a href="../../blog/">Blog</a><a href="../../about.html">About</a></div>
+  <div class="nav-actions"><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch color theme">☾</button><button class="menu-toggle" data-menu-toggle type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+</nav></header>
+<main>
+  <section class="container page-hero">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../../#calculators">Finance calculators</a> / FIRE</div>
+    <span class="eyebrow">Financial independence, retire early</span>
+    <h1>FIRE calculator</h1>
+    <p class="lead">Estimate a spending-based financial independence target and explore how savings and assumed returns could affect your timeline.</p>
+  </section>
+  <section class="container calculator-layout">
+    <form class="panel" data-calculator="fire">
+      <h2>Your FIRE assumptions</h2><p class="panel-intro">The annual return is an assumption, not a promised investment result.</p>
+      <div class="form-grid">
+        <div class="field"><label for="expenses">Annual expenses</label><input id="expenses" name="expenses" type="number" min="1" max="1000000000" step="500" value="48000" required></div>
+        <div class="field"><label for="current">Current investments</label><input id="current" name="current" type="number" min="0" max="1000000000000" step="500" value="100000" required></div>
+        <div class="field"><label for="monthly">Monthly contributions</label><input id="monthly" name="monthly" type="number" min="0" max="1000000000" step="25" value="500" required></div>
+        <div class="field"><label for="rate">Assumed annual return (%)</label><input id="rate" name="rate" type="number" min="0" max="40" step="0.1" value="6" required></div>
+        <div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div>
+      </div>
+      <p class="form-error" data-error role="alert"></p><div class="form-actions"><button type="submit">Update FIRE estimate</button></div>
+    </form>
+    <section class="panel result-panel" data-result aria-live="polite">
+      <h2>Illustrative FIRE target</h2><p class="panel-intro">A simple 25-times-annual-expenses benchmark.</p>
+      <div class="result-amount" data-result-amount></div><div class="result-stat-grid" data-result-stats></div>
+      <div class="freedom-meter-wrap"><div class="freedom-meter-heading"><span>Current portfolio progress</span><strong data-progress-copy>0%</strong></div><progress class="freedom-meter" data-progress-meter max="100" value="0" aria-label="Current investments compared with FIRE target"></progress></div>
+      <p class="result-note" data-result-note></p>
+      <div class="result-actions"><button type="button" data-copy-results>Copy results</button><button type="button" data-share-results>Share</button></div>
+    </section>
+  </section>
+  <section class="article-section"><article class="container content-copy">
+    <h2>What FIRE means</h2>
+    <p>FIRE stands for Financial Independence, Retire Early. It describes a range of approaches to saving and investing with the aim of building enough resources to make work optional earlier than a traditional retirement age. People use the phrase differently: some want to stop paid work, some want to change careers, and others want more control over time while continuing to earn some income. The calculator does not prescribe a lifestyle or say when someone should retire.</p>
+    <p>This tool starts with annual expenses and estimates a portfolio target using the 25-times guideline. It then uses current investments, monthly contributions, and an assumed annual return to estimate how long a mathematical projection might take to reach that target. The output is sensitive to spending and return assumptions. Small adjustments to either can materially change the result over many years, so consider testing multiple scenarios.</p>
+    <h2>Understanding the 25-times rule</h2>
+    <div class="formula">FIRE number = annual expenses × 25<br>Equivalent initial withdrawal illustration = FIRE number × 4%</div>
+    <p>The multiplication by 25 is the inverse of 4%. If a household expects annual expenses of $48,000, multiplying by 25 gives a target of $1,200,000. Four percent of that amount is $48,000 in the first year. This arithmetic explains the rule; it does not prove that a portfolio can safely provide that amount every year for every retirement length, tax situation, or market environment.</p>
+    <p>Withdrawal research is based on historical periods and assumptions. Future markets may differ, and a long early retirement may last for decades. Spending may change with health, family, housing, inflation, or personal priorities. The calculator uses a fixed expense target and does not model withdrawals after reaching the target, so it only estimates the accumulation phase.</p>
+    <h2>How the projection works</h2>
+    <p>Current investments grow at the entered annual rate converted to a monthly rate. Each month, the model compounds the balance and then adds the contribution at month end. When the portfolio estimate meets the FIRE number, the calculator reports the modeled number of months as years. A zero return scenario still grows through contributions. If no contributions and no return can close the gap, the calculator reports that the assumptions do not reach the target within its 100-year horizon.</p>
+    <p>The calculation does not include fees, taxes, employer matching, account limits, contribution increases, changing asset allocation, withdrawals, or inflation. It treats the annual return as constant, while real investment returns fluctuate and can be negative. The estimate is nominal: a future dollar may buy less than a dollar today. Consider using the <a href="../inflation/">inflation calculator</a> to explore purchasing power, while remembering that this does not adjust the FIRE projection automatically.</p>
+    <h2>Three practical examples</h2>
+    <div class="example-card"><h3>Example 1: a $48,000 annual budget</h3><p>Annual expenses of $48,000 produce a $1.2 million 25-times target. With $100,000 invested and $500 contributed monthly, the calculator illustrates a possible accumulation path at the selected return. The displayed years are a scenario, not a date to make a career decision; expenses and returns can change before then.</p></div>
+    <div class="example-card"><h3>Example 2: lower planned spending</h3><p>A household with annual expenses of $36,000 has a $900,000 target using the same multiplier. A lower expense assumption reduces the target by $300,000 compared with a $48,000 budget. It is important to use realistic spending, including healthcare, repairs, taxes, family support, and irregular costs rather than selecting a low figure only to shorten the modeled timeline.</p></div>
+    <div class="example-card"><h3>Example 3: a larger monthly contribution</h3><p>Two people with the same current portfolio and expenses can see different projections if one contributes more each month. Contributions are added throughout the model, while earlier contributions have more time to compound. This does not mean every person should maximize contributions; near-term needs, debt, emergency savings, and workplace benefits can also matter.</p></div>
+    <h2>Set expenses before choosing a target</h2>
+    <p>Annual expenses should be an estimate of the spending a future portfolio may need to support. Begin with a recent year of actual household spending, then adjust for known changes. A paid-off mortgage could reduce one category, but property taxes, insurance, maintenance, and utilities may continue. A move, a dependent, or different healthcare coverage could raise costs. Separate one-time purchases from recurring expenses without forgetting to reserve for periodic costs.</p>
+    <p>Decide whether the annual figure is before or after taxes and apply that convention consistently. The simple 25-times rule does not add a separate tax allowance. Investment withdrawals can have different tax treatment depending on account type and jurisdiction. The calculator does not know your accounts, benefits, pension income, or tax status. If the estimate will influence a major decision, a qualified professional can help model those factors.</p>
+    <h2>Choose a return assumption carefully</h2>
+    <p>Past returns are not a guarantee of future performance. An average return hides the order and size of annual gains and losses. A portfolio can experience a decline early in a plan, and a smooth monthly model will not represent that path. Fees and taxes can reduce returns. Inflation affects both investment values and the cost of future living. Rather than relying on one optimistic rate, compare lower, middle, and higher scenarios and understand what would change if the outcome is worse.</p>
+    <p>Asset allocation can influence the range of possible outcomes and the level of fluctuation. Stocks, bonds, cash, property, and alternative investments have different risks; no generic allocation suits everyone. A diversified portfolio can still decline. The <a href="../asset-allocation/">asset allocation calculator</a> describes a portfolio mix but does not recommend one. The <a href="../compound-interest/">compound interest calculator</a> can help illustrate how recurring contributions and compounding interact in a separate scenario.</p>
+    <h2>FIRE is a flexible idea, not a finish line</h2>
+    <p>Some people pursue lean FIRE with a deliberately modest budget; others plan for higher spending or combine savings with part-time work. The names and categories are not standardized. A plan that depends on a very low expense target may be sensitive to unexpected costs. A larger target may create more margin but require more time or savings. The calculator cannot decide which trade-off is appropriate. Reflect on the activities, location, healthcare, family, and flexibility you want to support.</p>
+    <p>It can be useful to define intermediate milestones such as paying down expensive debt, building accessible savings, reaching a first portfolio threshold, or gaining the option to reduce work hours. Those milestones may improve resilience before a full FIRE number is reached. The <a href="../emergency-fund/">emergency fund calculator</a> can help with a cash reserve estimate, and the <a href="../financial-freedom/">financial freedom calculator</a> compares passive income with expenses.</p>
+    <p>For beginner-friendly context, read <a href="../../blog/investing-for-beginners/">Investing for Beginners</a> and <a href="../../blog/save-first-10000/">How to Save Your First $10,000</a>. You can also explore the <a href="../../investment-learning-center/">Investment Learning Center</a> and practice decisions in its <a href="../../investment-learning-center/#financial-journey-area">fictional Financial Freedom Journey</a>, which uses no real money or live securities.</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item"><h3>How does the 25 times FIRE rule work?</h3><p>The calculator multiplies annual expenses by 25, which corresponds to an initial withdrawal rate of 4% in a simplified illustration. It does not guarantee a portfolio will last, especially across different retirement lengths and market sequences.</p></div>
+    <div class="faq-item"><h3>Does this FIRE estimate include inflation?</h3><p>No. The projection uses a constant nominal annual return and a fixed annual expense target. It does not inflate future spending or adjust returns for inflation, so the real purchasing power may be different.</p></div>
+    <div class="faq-item"><h3>Are FIRE returns guaranteed?</h3><p>No. Investment returns vary and can be negative. The displayed timeline is a mathematical scenario, not a forecast, promise, or personalized recommendation.</p></div>
+    <div class="faq-item"><h3>Can I use a different FIRE multiplier?</h3><p>This calculator uses the requested 25-times guideline. You can compare a different target by interpreting another expense multiple outside the tool, but a suitable withdrawal plan depends on personal assumptions and professional context.</p></div>
+    <h2>Related calculators and articles</h2>
+    <div class="related-reading"><p><a href="../financial-freedom/">Financial Freedom Calculator</a> · <a href="../retirement/">Retirement Calculator</a> · <a href="../compound-interest/">Compound Interest Calculator</a> · <a href="../asset-allocation/">Asset Allocation Calculator</a></p><p><a href="../../blog/investing-for-beginners/">Investing for Beginners</a> · <a href="../../blog/save-first-10000/">How to Save Your First $10,000</a></p><p>Continue learning at the <a href="../../investment-learning-center/">Investment Learning Center</a> and try the <a href="../../investment-learning-center/#financial-journey-area">Financial Freedom Journey</a> with fictional assets.</p></div>
+  </article></section>
+</main>
+<footer class="site-footer"><div class="container footer-bottom"><span>© 2026 Finance Tools</span><a href="../../privacy.html">Privacy policy</a></div></footer>
+</body>
+</html>

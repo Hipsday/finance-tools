@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Measure financial freedom progress by comparing monthly passive income with expenses and estimating a 25-times-expenses portfolio goal.">
+  <meta name="theme-color" content="#f5f8f6">
+  <title>Financial Freedom Calculator | Finance Tools</title>
+  <link rel="canonical" href="https://hipsday.github.io/finance-tools/calculators/financial-freedom/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script defer src="../../app.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is financial freedom percentage calculated?","acceptedAnswer":{"@type":"Answer","text":"Monthly passive income is divided by monthly expenses and multiplied by 100. The result can exceed 100% when income is higher than expenses."}},{"@type":"Question","name":"What does remaining goal mean?","acceptedAnswer":{"@type":"Answer","text":"This estimate uses 25 times annual expenses as an illustrative portfolio target and subtracts current investments, with a floor of zero. It is not a guaranteed retirement target."}},{"@type":"Question","name":"What are the achievement levels?","acceptedAnswer":{"@type":"Answer","text":"The calculator marks Foundation, Momentum, Accelerating, and Financially independent milestones at 25%, 50%, 75%, and 100% of the estimated portfolio target."}}]}</script>
+</head>
+<body>
+<header class="site-header"><nav class="container nav" aria-label="Main navigation">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">F</span> Finance Tools</a>
+  <div class="nav-links" data-nav-links><a href="../../#calculators">Finance Calculators</a><a href="../../investment-learning-center/">Investment Learning Center</a><a href="../../market-survival-arena/">Market Survival Arena</a><a href="../../blog/">Blog</a><a href="../../about.html">About</a></div>
+  <div class="nav-actions"><button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch color theme">☾</button><button class="menu-toggle" data-menu-toggle type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>
+</nav></header>
+<main>
+  <section class="container page-hero">
+    <div class="breadcrumbs"><a href="../../">Home</a> / <a href="../../#calculators">Finance calculators</a> / Financial freedom</div>
+    <span class="eyebrow">Plan your independence journey</span>
+    <h1>Financial freedom calculator</h1>
+    <p class="lead">Compare monthly passive income with spending, track portfolio milestones, and estimate the investment goal that could support your plan.</p>
+  </section>
+  <section class="container calculator-layout">
+    <form class="panel" data-calculator="financial-freedom">
+      <h2>Your monthly plan</h2><p class="panel-intro">Use the same currency and realistic estimates. Update the figures as your goals change.</p>
+      <div class="form-grid">
+        <div class="field"><label for="expenses">Monthly expenses</label><input id="expenses" name="expenses" type="number" min="1" max="1000000000" step="50" value="4000" required></div>
+        <div class="field"><label for="income">Monthly passive income</label><input id="income" name="income" type="number" min="0" max="1000000000" step="10" value="1000" required></div>
+        <div class="field"><label for="investments">Current investments</label><input id="investments" name="investments" type="number" min="0" max="1000000000000" step="100" value="20000" required></div>
+        <div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option></select></div>
+      </div>
+      <p class="form-error" data-error role="alert"></p><div class="form-actions"><button type="submit">Update estimate</button></div>
+    </form>
+    <section class="panel result-panel" data-result aria-live="polite">
+      <h2>Your financial freedom snapshot</h2><p class="panel-intro">Two complementary estimates: income coverage and an illustrative portfolio goal.</p>
+      <div class="result-amount" data-result-amount></div><div class="result-stat-grid" data-result-stats></div>
+      <div class="freedom-meter-wrap"><div class="freedom-meter-heading"><span>Monthly expenses covered</span><strong data-progress-copy>0%</strong></div><progress class="freedom-meter" data-progress-meter max="100" value="0" aria-label="Monthly expenses covered by passive income"></progress></div>
+      <div class="finance-visual-card"><h3>Portfolio milestones</h3><ul class="milestone-list" data-milestones></ul><p class="panel-intro">Investment goal remaining: <strong data-goal-remaining></strong></p></div>
+      <p class="result-note" data-result-note></p>
+      <div class="result-actions"><button type="button" data-copy-results>Copy results</button><button type="button" data-share-results>Share</button></div>
+    </section>
+  </section>
+  <section class="article-section"><article class="container content-copy">
+    <h2>What financial freedom can mean</h2>
+    <p>Financial freedom is a personal goal, not a single account balance that fits everyone. For one household, it may mean having enough recurring income and savings to reduce dependence on a full-time job. For another, it may mean greater flexibility, the ability to change careers, or confidence that basic expenses can be met through a difficult period. This calculator offers two simple lenses: passive income as a share of monthly expenses, and current investments compared with a portfolio target based on annual spending.</p>
+    <p>The income percentage answers, “How much of the expenses I entered might current passive income cover?” The portfolio estimate answers, “How far are my investments from a commonly discussed 25-times annual spending benchmark?” These figures describe different things. Passive income can fluctuate. A portfolio benchmark does not guarantee that assets will generate a fixed withdrawal every year. Use both as prompts for a plan, not as a promise of future financial independence.</p>
+    <h2>Enter assumptions that reflect real spending</h2>
+    <p>Monthly expenses should represent the level of spending you want your future plan to support. Include housing, utilities, food, transport, insurance, health costs, debt payments, family support, and recurring subscriptions where relevant. People sometimes enter only essential bills and later discover that travel, home repairs, gifts, or periodic insurance premiums were left out. A monthly budget can help convert irregular annual bills into a monthly reserve so your estimate is less likely to understate costs.</p>
+    <p>Monthly passive income should use a realistic amount that is available after ordinary costs. Rental receipts, business distributions, dividends, and bond income can vary. Consider vacancies, maintenance, taxes, fees, changing rates, or reinvestment needs. Do not count a paycheck as passive income merely because it is reliable; this measure is intended for recurring sources that you choose to include separately. Current investments should be an approximate account value, not your hoped-for future balance.</p>
+    <h2>How the progress and remaining goal work</h2>
+    <div class="formula">Financial freedom percentage = monthly passive income ÷ monthly expenses × 100<br>Monthly income gap = max(0, monthly expenses − monthly passive income)<br>Illustrative portfolio target = annual expenses × 25 = monthly expenses × 300<br>Investment goal remaining = max(0, illustrative portfolio target − current investments)</div>
+    <p>The first percentage is not capped in the written result: if estimated income exceeds expenses, the ratio may be over 100%. The visual meter fills at 100%, while the exact percentage remains visible. The portfolio goal uses the 25-times rule, mathematically equivalent to dividing annual spending by a 4% initial withdrawal rate. It is a rough convention discussed in retirement planning, not a safe-withdrawal guarantee or a personalized recommendation.</p>
+    <p>Milestones in the dashboard mark 25%, 50%, 75%, and 100% of the illustrative investment target. They are progress markers, not achievement grades. The calculator does not forecast how long the goal may take because it does not ask for a contribution amount or return assumption. Use the <a href="../fire/">FIRE calculator</a> if you want to explore a time-to-target scenario using monthly savings and an assumed return.</p>
+    <h2>Three practical examples</h2>
+    <div class="example-card"><h3>Example 1: a first milestone</h3><p>Jordan estimates monthly expenses of $4,000, passive income of $1,000, and investments of $20,000. Income covers 25% of spending, leaving a $3,000 monthly gap. Annual expenses of $48,000 create a 25-times illustrative portfolio target of $1.2 million, so the remaining investment goal is $1.18 million. This is a snapshot, not a prediction of Jordan's timeline.</p></div>
+    <div class="example-card"><h3>Example 2: income close to spending</h3><p>Riley enters $3,200 of expenses and $2,400 of passive income. The calculated ratio is 75%, with an $800 monthly gap. If investments total $650,000, the simple portfolio benchmark is $960,000, leaving $310,000 to that target. The two percentages differ because one measures income coverage and the other measures assets against a spending-based benchmark.</p></div>
+    <div class="example-card"><h3>Example 3: coverage above one hundred percent</h3><p>Sam estimates $3,500 monthly expenses, $4,000 passive income, and $1.1 million invested. Income coverage is about 114.3%, so the monthly gap is zero. The portfolio target is $1.05 million, which the current investment estimate exceeds by $50,000. Taxes, lumpy costs, variable income, and future spending changes could still affect the real plan.</p></div>
+    <h2>Build a useful financial freedom plan</h2>
+    <p>Start by separating needs, wants, and periodic expenses. A stable monthly figure does not need to be perfect; it needs to be understandable and updated when your household changes. For example, a move, a new dependent, a change in healthcare coverage, or the end of a loan may alter spending. Review the assumptions at a reasonable interval and keep notes when you make a large change, so the next estimate can be compared on a consistent basis.</p>
+    <p>Then consider income quality. A bond payment and a rental estimate are not identical in stability or effort. Dividend policies can change, tenants may move, businesses can have uneven cash flow, and interest rates may reset. A plan that depends on one source can be more vulnerable than one with several independent resources, but adding categories does not eliminate risk. Consider reserves and the time needed to manage each source before treating its full amount as dependable household income.</p>
+    <p>Finally, distinguish invested assets from emergency savings and money reserved for a near-term goal. An account balance may be part of net worth but not appropriate to spend for long-term income. The <a href="../net-worth/">net worth calculator</a> can help organize assets and liabilities. The <a href="../passive-income/">passive income calculator</a> separates common monthly income sources, and the <a href="../budget/">monthly budget calculator</a> supports spending review.</p>
+    <h2>What this estimate cannot tell you</h2>
+    <p>The 25-times benchmark is not suitable for every person or time horizon. A shorter retirement, flexible spending, guaranteed income, taxes, investment fees, inflation, health costs, pension benefits, and asset allocation can all change what a household needs. Market returns do not arrive in a smooth line, and a portfolio can decline at an inconvenient time. The calculator does not use a Monte Carlo model, future return sequence, tax rates, or withdrawal strategy.</p>
+    <p>Likewise, passive income is not guaranteed. The tool does not verify assets or account statements and does not calculate the net proceeds from selling property or a business. Results are for learning and planning only. They are not financial, investment, tax, or legal advice. If you are making a major retirement decision, consider a qualified professional who can review your whole situation and explain the assumptions in a personalized plan.</p>
+    <h2>Frequently asked questions</h2>
+    <div class="faq-item"><h3>How is financial freedom percentage calculated?</h3><p>Monthly passive income is divided by monthly expenses and multiplied by 100. The result can exceed 100% when income is higher than expenses. It is a simple coverage ratio, not a guarantee of lifetime income.</p></div>
+    <div class="faq-item"><h3>What does remaining goal mean?</h3><p>This estimate uses 25 times annual expenses as an illustrative portfolio target and subtracts current investments, with a floor of zero. It is not a guaranteed retirement target or an amount that must be reached before a person can make choices.</p></div>
+    <div class="faq-item"><h3>What are the achievement levels?</h3><p>The calculator marks Foundation, Momentum, Accelerating, and Financially independent milestones at 25%, 50%, 75%, and 100% of the estimated portfolio target. The labels are motivational markers, not a judgment of financial success.</p></div>
+    <div class="faq-item"><h3>Does this tell me when I can stop working?</h3><p>No. It does not model a retirement date, taxes, portfolio returns, inflation, healthcare, or future spending. It provides a starting estimate to discuss and refine, not a personal decision.</p></div>
+    <h2>Related calculators and learning</h2>
+    <div class="related-reading"><p><a href="../passive-income/">Passive Income Calculator</a> · <a href="../fire/">FIRE Calculator</a> · <a href="../retirement/">Retirement Calculator</a> · <a href="../net-worth/">Net Worth Calculator</a></p><p><a href="../../blog/investing-for-beginners/">Investing for Beginners</a> · <a href="../../blog/save-first-10000/">How to Save Your First $10,000</a></p><p>Learn with the <a href="../../investment-learning-center/">Investment Learning Center</a>, then try the <a href="../../investment-learning-center/#financial-journey-area">Financial Freedom Journey</a> with fictional assets and no real money.</p></div>
